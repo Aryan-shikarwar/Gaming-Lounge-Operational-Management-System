@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#08090C" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#paint_border)" stroke-width="2" />
+  <path d="M18 36L26 22H38L46 36L38 42H26L18 36Z" fill="#12141C" stroke="url(#paint_accent)" stroke-width="2" />
+  <circle cx="27" cy="32" r="3" fill="#06B6D4" />
+  <circle cx="37" cy="32" r="3" fill="#A855F7" />
+  <path d="M32 26V38M26 32H38" stroke="#3B82F6" stroke-width="1.5" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="paint_border" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="0.5" stop-color="#8B5CF6" />
+      <stop offset="1" stop-color="#06B6D4" />
+    </linearGradient>
+    <linearGradient id="paint_accent" x1="18" y1="22" x2="46" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#EC4899" />
+    </linearGradient>
+  </defs>
+</svg>
