@@ -27,6 +27,7 @@ import { cancelPendingBooking, bypassPaymentAndConfirmBooking, type BookingDetai
 import { PaymentBoundaryService, type PaymentOrderResponse } from '../../services/paymentBoundaryService';
 import { formatINR } from '../../lib/utils';
 import { useToast } from '../../components/ui/useToast';
+import { ESPL_BUSINESS_INFO } from '../../config/esplData';
 
 interface BookingConfirmedPassProps {
   booking: BookingDetails;
@@ -385,11 +386,11 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               <span>ESPL Lounge Location</span>
             </div>
             <p className="leading-relaxed text-[11px]">
-              2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004
+              {ESPL_BUSINESS_INFO.fullAddress}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Shivam+Complex+Dhobi+Mor+B.Ed.+Road+near+Vidya+Bharati+Chinmaya+Vidyalaya+Birsanagar+Jamshedpur"
+                href={ESPL_BUSINESS_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-brand-cyan hover:bg-white/5 transition-colors"

@@ -1,6 +1,6 @@
 /**
  * Authoritative Referral Service
- * Phase 8.12: Unique Customer Referral Codes, Anti-Abuse Controls, and Conversion Tracking.
+ * Unique Customer Referral Codes, Anti-Abuse Controls, and Conversion Tracking.
  *
  * CRITICAL SAFETY RULES:
  * 1. Zero fake referral rewards awarded automatically.

@@ -58,7 +58,7 @@ export const ContactPage: React.FC = () => {
           badge="GET IN TOUCH"
           badgeVariant="blue"
           title="Contact & Location"
-          subtitle="Have a question about station availability, private lounge buyouts, or tournaments? Reach out or visit our 2nd floor desk in Birsanagar."
+          subtitle="Have a question about station availability, private lounge buyouts, or tournaments? Reach out or visit our front desk at the Flagship Lounge."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
@@ -67,13 +67,13 @@ export const ContactPage: React.FC = () => {
             <Card variant="elevated" className="p-6 border-border/80">
               <Badge variant="cyan" size="sm">PHYSICAL LOCATION</Badge>
               <h3 className="text-xl font-bold text-white mt-2 font-display">
-                ESPL Lounge
+                ESPL Flagship Lounge
               </h3>
               <div className="mt-3 text-sm text-foreground-muted leading-relaxed space-y-1">
-                <p className="text-white font-medium">2nd Floor, Shivam Complex, Dhobi Mor</p>
-                <p>B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya</p>
-                <p>Sadhudera, Birsanagar</p>
-                <p>Jamshedpur, Jharkhand 831004</p>
+                <p className="text-white font-medium">ESPL Flagship Lounge (2nd Floor)</p>
+                <p>Central Gaming Hub, Tech District</p>
+                <p>Near Central Esports Arena</p>
+                <p>City Center, Metro 831004</p>
               </div>
 
               <div className="mt-6">

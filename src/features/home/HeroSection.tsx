@@ -17,9 +17,9 @@ export const HeroSection: React.FC = () => {
             {/* Status & Location Pill */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-elevated border border-white/[0.08] text-xs text-slate-300 mb-8 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span className="font-semibold text-white">Live in Jamshedpur</span>
+              <span className="font-semibold text-white">ESPL Flagship Venue</span>
               <span className="text-slate-600">•</span>
-              <span className="text-slate-300">2nd Floor, Shivam Complex, Birsanagar</span>
+              <span className="text-slate-300">Central Gaming Hub, Tech District</span>
             </div>
 
             {/* Main Title Hierarchy */}
@@ -30,7 +30,7 @@ export const HeroSection: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mb-8 font-normal">
-              Step into Jamshedpur’s dedicated competitive gaming haven. Next-gen PlayStation 5 stations, tournament-spec 8-ball pool, and savory gamer chow built for serious squads.
+              Step into the dedicated competitive gaming haven. Next-gen PlayStation 5 stations, tournament-spec 8-ball pool, and savory gamer chow built for serious squads.
             </p>
 
             {/* Conversion Action Buttons */}

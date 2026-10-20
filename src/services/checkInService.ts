@@ -1,6 +1,6 @@
 /**
  * Authoritative Staff Check-In & Station Assignment Service
- * Phase 8.9: Implements server-authoritative QR digital ticket redemption
+ * Implements server-authoritative QR digital ticket redemption
  * and physical station assignment via Migration 06 RPC 'redeem_digital_ticket'.
  * 
  * SECURITY DIRECTIVES:

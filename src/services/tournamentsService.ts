@@ -1,6 +1,6 @@
 /**
  * Authoritative Tournaments Service
- * Phase 8.13: Tournaments, Squad Teams, Brackets, Match Results, and Leaderboards.
+ * Tournaments, Squad Teams, Brackets, Match Results, and Leaderboards.
  *
  * CRITICAL SAFETY RULES:
  * 1. Zero fake tournaments, participants, winners, or match scores seeded.

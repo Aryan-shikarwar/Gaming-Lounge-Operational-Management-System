@@ -138,7 +138,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
                   : 'Station will be assigned by ESPL staff'}
               </span>
               <p className="text-[11px] text-foreground-subtle mt-0.5">
-                2nd Floor, Shivam Complex, Dhobi Mor, Birsanagar, Jamshedpur
+                ESPL Flagship Lounge, Central Gaming Hub, Tech District
               </p>
             </div>
           </div>

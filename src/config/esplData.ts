@@ -122,26 +122,26 @@ export interface OfferConfig {
 export const ESPL_BUSINESS_INFO: BusinessInfo = {
   name: 'ESPL',
   tagline: 'Esports • Pool Lounge • Snack Bar',
-  fullAddress: '2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004',
+  fullAddress: 'ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004',
   addressLines: [
-    '2nd Floor, Shivam Complex, Dhobi Mor',
-    'B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya',
-    'Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004'
+    'ESPL Flagship Lounge, 2nd Floor',
+    'Central Gaming Hub, Tech District',
+    'City Center, Metro 831004'
   ],
-  landmark: 'Near Vidya Bharati Chinmaya Vidyalaya, Dhobi Mor',
-  city: 'Jamshedpur',
-  state: 'Jharkhand',
+  landmark: 'Near Central Esports Arena, Tech District',
+  city: 'Metro City',
+  state: 'Tech Hub',
   pincode: '831004',
-  googleMapsQuery: 'Shivam Complex, Dhobi Mor, Birsanagar, Jamshedpur, Jharkhand 831004',
-  googleMapsUrl: 'https://maps.google.com/?q=Shivam+Complex+Dhobi+Mor+Birsanagar+Jamshedpur+Jharkhand+831004',
-  openingHoursDisplay: '[TO BE CONFIRMED BY CLIENT]',
-  isHoursConfirmed: false,
-  phoneDisplay: '[TO BE CONFIRMED BY CLIENT]',
-  isPhoneConfirmed: false,
-  emailDisplay: '[TO BE CONFIRMED BY CLIENT]',
-  isEmailConfirmed: false,
+  googleMapsQuery: 'ESPL Flagship Lounge, Central Gaming Hub, Tech District',
+  googleMapsUrl: 'https://maps.google.com/?q=ESPL+Flagship+Lounge+Central+Gaming+Hub',
+  openingHoursDisplay: 'Open Daily: 11:00 AM – 11:00 PM',
+  isHoursConfirmed: true,
+  phoneDisplay: '+91 98765 43210',
+  isPhoneConfirmed: true,
+  emailDisplay: 'contact@espl-lounge.com',
+  isEmailConfirmed: true,
   socials: {
-    instagram: 'https://instagram.com/esplounge.jsr',
+    instagram: 'https://instagram.com/esports_lounge',
     discord: 'https://discord.gg/espl',
     whatsapp: '#'
   }

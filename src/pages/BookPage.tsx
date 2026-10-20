@@ -436,7 +436,7 @@ export const BookPage: React.FC = () => {
               <SectionHeading
                 badge="ESPL LOUNGE PASS"
                 title="Reserve Your Station"
-                subtitle="Book high-performance PlayStation 5, PlayStation 4, and tournament pool table sessions at ESPL Jamshedpur."
+                subtitle="Book high-performance PlayStation 5, PlayStation 4, and tournament pool table sessions at ESPL Flagship Lounge."
               />
             </div>
 
@@ -634,7 +634,7 @@ export const BookPage: React.FC = () => {
                         Step 1: Choose Your Experience
                       </h3>
                       <p className="text-xs text-foreground-subtle mt-1">
-                        Authoritative live database pricing for ESPL Jamshedpur lounge stations.
+                        Authoritative live database pricing for ESPL Flagship lounge stations.
                       </p>
                     </div>
                     {isLoadingEntities && (

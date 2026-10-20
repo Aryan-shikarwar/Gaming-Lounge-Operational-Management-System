@@ -32,7 +32,7 @@ export const AboutPage: React.FC = () => {
           badge="THE ESPL STORY"
           badgeVariant="blue"
           title="About ESPL Gaming Lounge"
-          subtitle="Elevating local gaming culture in Jamshedpur through world-class hardware, welcoming hospitality, and competitive community tournaments."
+          subtitle="Elevating competitive gaming culture through world-class hardware, welcoming hospitality, and community tournaments."
         />
 
         <div className="max-w-4xl mx-auto space-y-12">
@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
               A Modern Sanctuary for Gamers & Cue Enthusiasts
             </h3>
             <p className="text-sm sm:text-base text-foreground-muted leading-relaxed mb-4">
-              ESPL was created to bridge the gap between casual couch play and professional esports standards in Jamshedpur, Jharkhand. Located conveniently on the 2nd floor of Shivam Complex at Dhobi Mor, we provide a modern, hospitable venue where friends, college squads, and competitive players can play without friction.
+              ESPL was created to bridge the gap between casual couch play and professional esports standards. Located conveniently in the Central Gaming Hub of the Tech District, we provide a modern, hospitable venue where friends, college squads, and competitive players can play without friction.
             </p>
             <p className="text-sm sm:text-base text-foreground-muted leading-relaxed">
               Whether you are locking horns in a tight EA FC 24 derby on PS5, running a frame on our tournament slate pool tables, or enjoying a fresh Respawn Burger with golden fries, ESPL is built to be your second home.

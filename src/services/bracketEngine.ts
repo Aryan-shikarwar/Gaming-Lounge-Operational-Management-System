@@ -1,6 +1,6 @@
 /**
  * ESPL Single Elimination Bracket Engine
- * Phase 8.13: Deterministic tournament bracket calculation and round generation.
+ * Deterministic tournament bracket calculation and round generation.
  *
  * Handles:
  * - Deterministic seed placements

@@ -14,7 +14,7 @@ export const SiteFooter: React.FC = () => {
           <div className="lg:col-span-2 flex flex-col space-y-4">
             <BrandLogo />
             <p className="text-sm text-foreground-muted leading-relaxed max-w-sm">
-              Jamshedpur's premier esports, console gaming sanctuary, tournament-grade pool lounge, and artisan snack bar. Designed for competitive squads and casual hangouts.
+              The premier esports, console gaming sanctuary, tournament-grade pool lounge, and artisan snack bar. Designed for competitive squads and casual hangouts.
             </p>
             <div className="pt-2 text-xs text-foreground-subtle space-y-1">
               <p className="text-slate-300 font-medium flex items-center gap-2">
@@ -85,11 +85,10 @@ export const SiteFooter: React.FC = () => {
               Lounge Location
             </h4>
             <div className="text-xs text-foreground-muted leading-relaxed space-y-1">
-              <p className="font-semibold text-white">Shivam Complex (2nd Floor)</p>
-              <p>Dhobi Mor, B.Ed. Road</p>
-              <p>Near Vidya Bharati Chinmaya Vidyalaya</p>
-              <p>Sadhudera, Birsanagar</p>
-              <p>Jamshedpur, Jharkhand 831004</p>
+              <p className="font-semibold text-white">ESPL Flagship Lounge (2nd Floor)</p>
+              <p>Central Gaming Hub, Tech District</p>
+              <p>Near Central Esports Arena</p>
+              <p>City Center, Metro 831004</p>
             </div>
             <div className="pt-2">
               <a
@@ -119,7 +118,7 @@ export const SiteFooter: React.FC = () => {
               Staff Terminal
             </Link>
             <span className="w-1 h-1 rounded-full bg-border" />
-            <span className="text-slate-400">Jamshedpur, Jharkhand</span>
+            <span className="text-slate-400">Flagship Venue • Tech District</span>
           </div>
         </div>
       </div>

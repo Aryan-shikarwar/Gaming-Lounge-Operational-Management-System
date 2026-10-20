@@ -1,6 +1,6 @@
 /**
  * Authoritative Membership & Passes Service
- * Phase 8.12: Database-driven Membership Plans, Passes, and Customer Status.
+ * Database-driven Membership Plans, Passes, and Customer Status.
  *
  * CRITICAL SAFETY RULES:
  * 1. Zero fake membership plans seeded. Returns honest empty list if none in database.

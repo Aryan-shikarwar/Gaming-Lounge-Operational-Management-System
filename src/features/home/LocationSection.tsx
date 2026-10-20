@@ -11,8 +11,8 @@ export const LocationSection: React.FC = () => {
       <SectionHeading
         badge="VISIT US"
         badgeVariant="blue"
-        title="Find ESPL in Jamshedpur"
-        subtitle="Conveniently located at Dhobi Mor on B.Ed. Road, seconds away from Vidya Bharati Chinmaya Vidyalaya in Birsanagar."
+        title="Find ESPL Venue"
+        subtitle="Conveniently located in the Central Gaming Hub, minutes away from the Tech District transit center."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-6xl mx-auto">
@@ -32,13 +32,12 @@ export const LocationSection: React.FC = () => {
                   Physical Venue Address
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
-                  Shivam Complex (2nd Floor)
+                  ESPL Flagship Lounge (2nd Floor)
                 </h3>
                 <div className="mt-2 text-sm text-foreground-muted leading-relaxed space-y-0.5">
-                  <p>Dhobi Mor, B.Ed. Road</p>
-                  <p className="text-white font-medium">Near Vidya Bharati Chinmaya Vidyalaya</p>
-                  <p>Sadhudera, Birsanagar</p>
-                  <p>Jamshedpur, Jharkhand 831004</p>
+                  <p>Central Gaming Hub, Tech District</p>
+                  <p className="text-white font-medium">Near Central Esports Arena</p>
+                  <p>City Center, Metro 831004</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
@@ -81,10 +80,10 @@ export const LocationSection: React.FC = () => {
             <CardContent className="p-0 pt-4 space-y-3 text-xs sm:text-sm">
               <div className="flex justify-between items-center">
                 <span className="text-foreground-muted">Monday – Sunday:</span>
-                <span className="font-semibold text-white font-mono">11:00 AM – 10:30 PM</span>
+                <span className="font-semibold text-white font-mono">11:00 AM – 11:00 PM</span>
               </div>
               <p className="text-[11px] text-foreground-subtle italic border-t border-border/40 pt-2">
-                * Timings subject to official confirmation with lounge management. Walk-ins always welcome during open hours.
+                * Walk-ins always welcome during operating hours. Advance online bookings guaranteed priority.
               </p>
             </CardContent>
           </Card>
@@ -94,7 +93,7 @@ export const LocationSection: React.FC = () => {
               <CardTitle className="text-base">Front-Desk & Booking</CardTitle>
             </CardHeader>
             <CardContent className="p-0 text-xs sm:text-sm text-foreground-muted space-y-2">
-              <p>For urgent station queries or private group inquiries, visit our 2nd floor desk at Shivam Complex.</p>
+              <p>For urgent station queries or private group inquiries, visit our front desk at the Flagship Lounge.</p>
               <div className="pt-2">
                 <span className="text-[11px] font-mono text-brand-cyan bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20 inline-block">
                   Advance online booking opens at /book

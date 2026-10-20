@@ -90,7 +90,7 @@ export const DailyClosingReportModal: React.FC<DailyClosingReportModalProps> = (
                 <span>ESPL — ESPORTS | POOL LOUNGE | SNACK BAR</span>
               </div>
               <p className="text-[11px] text-foreground-subtle print:text-gray-700 leading-tight">
-                2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur 831004
+                ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004
               </p>
               <div className="text-[10px] uppercase font-bold tracking-widest text-brand-cyan print:text-black pt-1">
                 OFFICIAL DAILY FINANCIAL RECONCILIATION AUDIT

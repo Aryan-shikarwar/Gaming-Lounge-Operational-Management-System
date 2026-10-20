@@ -85,7 +85,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
                 Esports • Pool Lounge • Snack Bar
               </div>
               <div className="text-[9px] text-zinc-500 leading-tight max-w-xs mx-auto">
-                2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, Birsanagar, Jamshedpur 831004
+                ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004
               </div>
             </div>
 

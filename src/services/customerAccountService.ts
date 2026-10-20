@@ -1,6 +1,6 @@
 /**
  * Authoritative Customer Account Service
- * Phase 8.11: Customer account foundation, loyalty ledger, booking history,
+ * Customer account foundation, loyalty ledger, booking history,
  * active session monitoring, and authoritative session extension boundary.
  *
  * CRITICAL SAFETY RULES:

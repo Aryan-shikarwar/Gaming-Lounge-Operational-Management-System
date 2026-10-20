@@ -27,7 +27,7 @@ export const CommunitySection: React.FC = () => {
       <SectionHeading
         badge="THE ESPL STANDARD"
         badgeVariant="blue"
-        title="Built for Players in Jamshedpur"
+        title="Built for Esports & Competitive Players"
         subtitle="We built ESPL to deliver an authentic, elevated gaming lounge where players of all skill levels feel right at home."
       />
 

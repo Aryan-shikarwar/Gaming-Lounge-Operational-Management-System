@@ -41,12 +41,12 @@ export const AdminSettingsPage: React.FC = () => {
             <div>
               <div className="text-foreground-subtle text-[11px]">Physical Address:</div>
               <div className="font-mono text-foreground leading-relaxed">
-                2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004
+                ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004
               </div>
             </div>
             <div>
               <div className="text-foreground-subtle text-[11px]">Instagram Handle:</div>
-              <div className="font-mono text-brand-cyan">@esplounge.jsr</div>
+              <div className="font-mono text-brand-cyan">@esports_lounge</div>
             </div>
           </div>
         </Card>

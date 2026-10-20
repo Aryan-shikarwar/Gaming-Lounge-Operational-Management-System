@@ -95,7 +95,7 @@ export const EventsPage: React.FC = () => {
                 Venue Location
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Birsanagar, Jamshedpur.
+                ESPL Flagship Lounge, 2nd Floor, Central Gaming Hub, Tech District, City Center 831004.
               </p>
             </Card>
           </div>

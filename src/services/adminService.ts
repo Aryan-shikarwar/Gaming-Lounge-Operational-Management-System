@@ -1,6 +1,6 @@
 /**
  * Authoritative Admin Operations Service
- * Phase 8.10: Implements business configuration, physical station inventory,
+ * Implements business configuration, physical station inventory,
  * pricing control, manual booking overrides, kitchen orders, and audit logging.
  * 
  * SECURITY DIRECTIVES:
@@ -632,7 +632,7 @@ export async function fetchAuditLogs(limit: number = 20): Promise<AuditLogItem[]
 }
 
 // ==============================================================================
-// 8. DYNAMIC GAME LIBRARY & CATALOGUE OPERATIONS (PHASE 8.19)
+// 8. DYNAMIC GAME LIBRARY & CATALOGUE OPERATIONS 
 // ==============================================================================
 
 export interface CreateGamePayload {
@@ -1473,7 +1473,7 @@ export async function checkoutStationSession(
 }
 
 // ==============================================================================
-// 10. COUNTER POS, MANUAL BOOKING & BOOKING CANCELLATION (PHASE 8.18C)
+// 10. COUNTER POS, MANUAL BOOKING & BOOKING CANCELLATION 
 // ==============================================================================
 
 export interface AdminBookingItem {
@@ -3199,7 +3199,7 @@ export function exportAnalyticsToCSV(report: BusinessAnalyticsReport): string {
 
   // Section 1: Report Metadata
   lines.push(`${escapeCsvCell('ESPL DIGITAL PLATFORM — BUSINESS ANALYTICS REPORT')}`);
-  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell('2nd Floor, Shivam Complex, Dhobi Mor, Birsanagar, Jamshedpur 831004')}`);
+  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell('ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004')}`);
   lines.push(`${escapeCsvCell('Report Period')},${escapeCsvCell(`${report.startDate} to ${report.endDate}`)}`);
   lines.push(`${escapeCsvCell('Generated At (UTC)')},${escapeCsvCell(new Date().toISOString())}`);
   lines.push('');

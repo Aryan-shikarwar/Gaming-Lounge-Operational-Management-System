@@ -101,7 +101,7 @@ export const CustomerAccountPage: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  // Phase 8.12: Rewards, Offers, Membership, Referrals State
+  // Rewards, Offers, Membership, Referrals State
   const [rewardsList, setRewardsList] = useState<CustomerRewardItem[]>([]);
   const [redemptionsList, setRedemptionsList] = useState<RedemptionRecord[]>([]);
   const [offersList, setOffersList] = useState<OfferRow[]>([]);

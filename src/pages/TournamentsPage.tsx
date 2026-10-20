@@ -157,7 +157,7 @@ export const TournamentsPage: React.FC = () => {
           badge="COMPETITIVE ESPORTS & ARENA"
           badgeVariant="purple"
           title="ESPL Tournaments & Arena Cups"
-          subtitle="Battle for community supremacy, titles, and verified prizes hosted directly at ESPL lounge in Jamshedpur."
+          subtitle="Battle for community supremacy, titles, and verified prizes hosted directly at ESPL Flagship Lounge."
         />
 
         {/* Filter Navigation Bar */}

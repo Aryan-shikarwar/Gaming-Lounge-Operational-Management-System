@@ -79,7 +79,7 @@ export const GalleryPage: React.FC = () => {
           badge="VISUAL SHOWCASE"
           badgeVariant="blue"
           title="ESPL Atmosphere & Facilities"
-          subtitle="Take a visual tour through our gaming stations, tournament pool lounge, and artisan snack bar located in Birsanagar, Jamshedpur."
+          subtitle="Take a visual tour through our gaming stations, tournament pool lounge, and artisan snack bar located in the Central Gaming Hub."
         />
 
         <div className="flex justify-center mb-10">

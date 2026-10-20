@@ -1,6 +1,6 @@
 /**
  * Authoritative Rewards Service
- * Phase 8.12: Rewards Catalog, Eligibility Checking, and Atomic Redemption Boundary.
+ * Rewards Catalog, Eligibility Checking, and Atomic Redemption Boundary.
  *
  * CRITICAL SAFETY RULES:
  * 1. Zero fake rewards seeded. If none exist in the database, returns an honest empty list.

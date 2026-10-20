@@ -1,6 +1,6 @@
 /**
  * Authoritative Offers & Promotions Service
- * Phase 8.12: Database-driven Offers Catalog and Server-Authoritative Eligibility Engine.
+ * Database-driven Offers Catalog and Server-Authoritative Eligibility Engine.
  *
  * CRITICAL SAFETY RULES:
  * 1. Zero hardcoded offers in frontend code.

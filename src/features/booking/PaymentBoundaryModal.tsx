@@ -73,7 +73,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
           key: razorpayKey,
           amount: Math.round(booking.totalAmount * 100),
           currency: 'INR',
-          name: 'ESPL Lounge Jamshedpur',
+          name: 'ESPL Gaming Lounge',
           description: `${booking.categoryName} Reservation (${booking.durationMinutes}m)`,
           order_id: paymentOrder.gatewayOrderId,
           prefill: {
@@ -235,7 +235,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
           <div className="p-4 rounded-xl bg-brand-primary/10 border border-brand-primary/30 space-y-2">
             <div className="flex items-center gap-2 text-brand-primary text-xs font-bold font-heading">
               <CreditCard className="w-4 h-4 shrink-0" />
-              <span>Razorpay Integration Boundary (Phase 8 Architecture)</span>
+              <span>Razorpay Integration Boundary (Production Architecture)</span>
             </div>
             <p className="text-xs text-foreground-subtle leading-relaxed">
               {paymentOrder?.message ||

@@ -30,4 +30,9 @@ dist-ssr
 !.env.example
 .vercel
 cloudflared
+AGENTS.md
+.archive_reports/
+ESPL_PHASE_*.md
+ESPL_BUSINESS_*.md
+docs/ESPL_*.md
 

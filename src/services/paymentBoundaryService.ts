@@ -166,7 +166,7 @@ export class PaymentBoundaryService {
           bookingCode: request.bookingCode,
           status: 'gateway_pending',
           isLiveGatewayReady: false,
-          message: 'Online payment integration is scheduled for activation in Phase 8. Your 10-minute slot hold is active and secure.'
+          message: 'Online payment integration is scheduled for activation in production. Your 10-minute slot hold is active and secure.'
         }
       };
     }
