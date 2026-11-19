@@ -21,6 +21,7 @@ import { BookPage } from './pages/BookPage';
 import { StaffCheckInPage } from './pages/StaffCheckInPage';
 import { CustomerAccountPage } from './pages/account/CustomerAccountPage';
 import { CustomerRouteGuard } from './components/auth/CustomerRouteGuard';
+import { AdminRouteGuard } from './components/admin/AdminRouteGuard';
 import { KitchenPage } from './pages/KitchenPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -85,7 +86,14 @@ export const App: React.FC = () => {
             <Route path="pos" element={<AdminPosPage />} />
             <Route path="closing" element={<AdminClosingPage />} />
             <Route path="analytics" element={<AdminAnalyticsPage />} />
-            <Route path="stations" element={<AdminStationsPage />} />
+            <Route
+              path="stations"
+              element={
+                <AdminRouteGuard requiredRoles={['staff', 'manager', 'admin', 'owner']}>
+                  <AdminStationsPage />
+                </AdminRouteGuard>
+              }
+            />
             <Route path="pricing" element={<AdminPricingPage />} />
             <Route path="menu" element={<AdminMenuPage />} />
             <Route path="kitchen" element={<AdminKitchenPage />} />

@@ -198,6 +198,27 @@ export async function fetchStationCategories(): Promise<StationCategoryItem[]> {
   }
 }
 
+export async function fetchConfiguredStationCategories(): Promise<StationCategoryItem[]> {
+  if (!isSupabaseConfigured()) {
+    throw new Error('Station categories are unavailable because Supabase is not configured.');
+  }
+
+  const { data, error } = await db
+    .from('station_categories')
+    .select('id, slug, name, description, display_order')
+    .eq('is_active', true)
+    .order('display_order', { ascending: true });
+
+  if (error) {
+    throw new Error(`Failed to load configured station categories: ${error.message}`);
+  }
+  if (!data) {
+    throw new Error('Station category query returned no data.');
+  }
+
+  return data as StationCategoryItem[];
+}
+
 export async function fetchStationAddons(categorySlug?: string): Promise<PeripheralAddon[]> {
   const fallbackAddons: PeripheralAddon[] = [
     {
@@ -915,4 +936,3 @@ export async function bypassPaymentAndConfirmBooking(
     message: 'Booking not found.'
   };
 }
-

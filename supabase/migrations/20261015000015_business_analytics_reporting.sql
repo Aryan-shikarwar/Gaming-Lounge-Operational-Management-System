@@ -8,13 +8,23 @@
 --
 -- Security & Operational Guarantees:
 --   - Non-destructive schema evolution.
---   - Strict SECURITY DEFINER with fixed search_path = public, pg_temp.
+--   - SECURITY DEFINER functions use a fixed pg_catalog-only search_path.
 --   - Authoritative IST (Asia/Kolkata) date boundary calculations for multi-day periods.
 --   - Zero double-counting across combined bookings, add-ons, orders, and payments.
 --   - Server-side aggregation avoids browser over-fetching of historical tables.
 --   - Role validation restricts analytics access to manager, admin, and owner roles.
 --   - Least-privilege grants: Revoked from PUBLIC and anon.
 -- ==============================================================================
+
+-- Migration 13 records counter payments using these provider values; the initial
+-- payments constraint did not include them, which would reject counter UPI rows.
+ALTER TABLE public.payments
+    DROP CONSTRAINT IF EXISTS payments_provider_check,
+    ADD CONSTRAINT payments_provider_check
+    CHECK (provider IN ('razorpay', 'upi_qr', 'cash', 'card', 'counter_upi', 'counter')) NOT VALID;
+
+ALTER TABLE public.payments
+    VALIDATE CONSTRAINT payments_provider_check;
 
 -- 1. STORED PROCEDURE: OWNER DASHBOARD REAL-TIME METRICS
 CREATE OR REPLACE FUNCTION public.get_owner_dashboard_metrics(
@@ -23,13 +33,14 @@ CREATE OR REPLACE FUNCTION public.get_owner_dashboard_metrics(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp AS $$
+SET search_path = pg_catalog AS $$
 DECLARE
     v_caller_id UUID := auth.uid();
     v_caller_role TEXT;
-    v_now TIMESTAMPTZ := timezone('utc'::text, now());
-    v_ist_now TIMESTAMP := timezone('Asia/Kolkata', v_now);
+    v_now TIMESTAMPTZ := now();
     v_date DATE;
+    v_day_start TIMESTAMPTZ;
+    v_day_end TIMESTAMPTZ;
     v_total_sales NUMERIC(10, 2) := 0;
     v_gaming_sales NUMERIC(10, 2) := 0;
     v_food_sales NUMERIC(10, 2) := 0;
@@ -50,37 +61,74 @@ DECLARE
     v_recent_bookings JSONB := '[]'::jsonb;
     v_recent_orders JSONB := '[]'::jsonb;
 BEGIN
-    -- Verify staff permissions
-    IF v_caller_id IS NOT NULL THEN
-        SELECT role INTO v_caller_role FROM public.profiles WHERE id = v_caller_id;
-        IF v_caller_role NOT IN ('staff', 'manager', 'admin', 'owner') THEN
-            RETURN jsonb_build_object('success', false, 'error_code', 'UNAUTHORIZED', 'message', 'Unauthorized access.');
+    IF COALESCE(auth.role(), '') <> 'service_role' THEN
+        IF v_caller_id IS NULL THEN
+            RAISE EXCEPTION 'Authentication required to view owner dashboard metrics.'
+                USING ERRCODE = '42501';
+        END IF;
+
+        SELECT role
+        INTO v_caller_role
+        FROM public.profiles
+        WHERE id = v_caller_id;
+
+        IF NOT FOUND OR v_caller_role IS NULL OR v_caller_role NOT IN ('admin', 'owner') THEN
+            RAISE EXCEPTION 'Only administrators and owners can view owner dashboard metrics.'
+                USING ERRCODE = '42501';
         END IF;
     END IF;
 
-    v_date := COALESCE(p_business_date, v_ist_now::DATE);
+    v_date := COALESCE(p_business_date, (v_now AT TIME ZONE 'Asia/Kolkata')::DATE);
+    v_day_start := v_date::TIMESTAMP AT TIME ZONE 'Asia/Kolkata';
+    v_day_end := (v_date + 1)::TIMESTAMP AT TIME ZONE 'Asia/Kolkata';
 
-    -- 1. Today's Settled Revenue & Transaction Count
-    SELECT 
-        COALESCE(SUM(amount), 0),
-        COUNT(*)
+    SELECT
+        COALESCE(SUM(GREATEST(amount - LEAST(COALESCE(refund_amount, 0), amount), 0)), 0),
+        COUNT(*) FILTER (
+            WHERE GREATEST(amount - LEAST(COALESCE(refund_amount, 0), amount), 0) > 0
+        )
     INTO v_total_sales, v_tx_count
     FROM public.payments
-    WHERE timezone('Asia/Kolkata', created_at)::DATE = v_date
+    WHERE created_at >= v_day_start
+      AND created_at < v_day_end
       AND status = 'paid';
 
-    -- Gaming vs Food Categorical Breakdown
-    SELECT COALESCE(SUM(b.total_amount - COALESCE(b.food_amount, 0)), 0)
-    INTO v_gaming_sales
-    FROM public.bookings b
-    WHERE timezone('Asia/Kolkata', b.created_at)::DATE = v_date
-      AND b.status NOT IN ('cancelled', 'no_show');
-
-    SELECT COALESCE(SUM(o.total_amount), 0)
-    INTO v_food_sales
-    FROM public.orders o
-    WHERE timezone('Asia/Kolkata', o.created_at)::DATE = v_date
-      AND o.status != 'cancelled';
+    WITH paid_payments AS (
+        SELECT
+            p.booking_id,
+            p.order_id,
+            GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0) AS net_amount
+        FROM public.payments p
+        WHERE p.created_at >= v_day_start
+          AND p.created_at < v_day_end
+          AND p.status = 'paid'
+    ),
+    payment_components AS (
+        SELECT
+            pp.net_amount,
+            (o.id IS NOT NULL OR COALESCE(b.food_amount, 0) > 0) AS has_food,
+            CASE
+                WHEN b.id IS NOT NULL AND COALESCE(b.food_amount, 0) > 0 THEN
+                    CASE
+                        WHEN b.total_amount > 0 THEN
+                            ROUND(pp.net_amount * GREATEST(b.total_amount - b.food_amount, 0) / b.total_amount, 2)
+                        ELSE 0
+                    END
+                WHEN b.id IS NOT NULL AND o.id IS NOT NULL
+                     AND b.total_amount + o.total_amount > 0 THEN
+                    ROUND(pp.net_amount * b.total_amount / (b.total_amount + o.total_amount), 2)
+                WHEN b.id IS NOT NULL THEN pp.net_amount
+                ELSE 0
+            END AS gaming_amount
+        FROM paid_payments pp
+        LEFT JOIN public.bookings b ON b.id = pp.booking_id
+        LEFT JOIN public.orders o ON o.id = pp.order_id
+    )
+    SELECT
+        COALESCE(SUM(gaming_amount), 0),
+        COALESCE(SUM(CASE WHEN has_food THEN net_amount - gaming_amount ELSE 0 END), 0)
+    INTO v_gaming_sales, v_food_sales
+    FROM payment_components;
 
     -- 2. Today's Booking Counts & Breakdown
     SELECT 
@@ -96,20 +144,36 @@ BEGIN
         v_completed_bookings,
         v_cancelled_bookings
     FROM public.bookings
-    WHERE timezone('Asia/Kolkata', created_at)::DATE = v_date;
+    WHERE created_at >= v_day_start
+      AND created_at < v_day_end;
 
     -- 3. Station Inventory Occupancy & Health
-    SELECT 
+    WITH active_station_ids AS (
+        SELECT DISTINCT ci.station_id
+        FROM public.check_ins ci
+        JOIN public.bookings b ON b.id = ci.booking_id
+        WHERE ci.status IN ('active', 'overtime')
+          AND b.status = 'checked_in'
+    )
+    SELECT
         COUNT(*),
-        COUNT(*) FILTER (WHERE status = 'available' AND is_active = true),
-        COUNT(*) FILTER (WHERE status = 'occupied' AND is_active = true),
-        COUNT(*) FILTER (WHERE status = 'maintenance' OR is_active = false)
+        COUNT(*) FILTER (
+            WHERE s.status = 'available'
+              AND s.is_active = true
+              AND active_station_ids.station_id IS NULL
+        ),
+        COUNT(*) FILTER (WHERE active_station_ids.station_id IS NOT NULL),
+        COUNT(*) FILTER (
+            WHERE active_station_ids.station_id IS NULL
+              AND (s.status IN ('maintenance', 'offline') OR s.is_active = false)
+        )
     INTO 
         v_total_bays,
         v_available_bays,
         v_occupied_bays,
         v_maintenance_bays
-    FROM public.stations;
+    FROM public.stations s
+    LEFT JOIN active_station_ids ON active_station_ids.station_id = s.id;
 
     IF v_total_bays > 0 THEN
         v_occupancy_rate := ROUND((v_occupied_bays::NUMERIC / v_total_bays::NUMERIC) * 100, 2);
@@ -118,12 +182,22 @@ BEGIN
     END IF;
 
     -- 4. Outstanding Unresolved Items
-    SELECT COALESCE(SUM(total_amount), 0)
+    SELECT COALESCE(SUM(GREATEST(b.total_amount - COALESCE(paid.net_paid, 0), 0)), 0)
     INTO v_unpaid_amount
-    FROM public.bookings
-    WHERE timezone('Asia/Kolkata', created_at)::DATE = v_date
-      AND payment_status = 'unpaid'
-      AND status NOT IN ('cancelled', 'no_show');
+    FROM public.bookings b
+    LEFT JOIN (
+        SELECT
+            p.booking_id,
+            SUM(GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0)) AS net_paid
+        FROM public.payments p
+        WHERE p.status = 'paid'
+          AND p.booking_id IS NOT NULL
+        GROUP BY p.booking_id
+    ) paid ON paid.booking_id = b.id
+    WHERE b.created_at >= v_day_start
+      AND b.created_at < v_day_end
+      AND b.payment_status = 'unpaid'
+      AND b.status NOT IN ('cancelled', 'no_show');
 
     SELECT COUNT(*)
     INTO v_unpaid_orders_count
@@ -156,7 +230,8 @@ BEGIN
     ) INTO v_recent_bookings
     FROM (
         SELECT * FROM public.bookings
-        WHERE timezone('Asia/Kolkata', created_at)::DATE = v_date
+        WHERE created_at >= v_day_start
+          AND created_at < v_day_end
         ORDER BY created_at DESC
         LIMIT 5
     ) b
@@ -179,7 +254,8 @@ BEGIN
     ) INTO v_recent_orders
     FROM (
         SELECT * FROM public.orders
-        WHERE timezone('Asia/Kolkata', created_at)::DATE = v_date
+        WHERE created_at >= v_day_start
+          AND created_at < v_day_end
         ORDER BY created_at DESC
         LIMIT 5
     ) o;
@@ -239,10 +315,13 @@ CREATE OR REPLACE FUNCTION public.get_business_analytics_report(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public, pg_temp AS $$
+SET search_path = pg_catalog AS $$
 DECLARE
     v_caller_id UUID := auth.uid();
     v_caller_role TEXT;
+    v_is_service_role BOOLEAN := COALESCE(auth.role(), '') = 'service_role';
+    v_start TIMESTAMPTZ;
+    v_end TIMESTAMPTZ;
     v_revenue_trends JSONB := '[]'::jsonb;
     v_popular_food JSONB := '[]'::jsonb;
     v_closings_history JSONB := '[]'::jsonb;
@@ -263,105 +342,159 @@ DECLARE
     v_repeat_customers INT := 0;
     v_repeat_rate NUMERIC(5, 2) := 0.00;
 BEGIN
-    -- Verify authorized roles
-    IF v_caller_id IS NOT NULL THEN
-        SELECT role INTO v_caller_role FROM public.profiles WHERE id = v_caller_id;
-        IF v_caller_role NOT IN ('manager', 'admin', 'owner') THEN
-            RETURN jsonb_build_object('success', false, 'error_code', 'UNAUTHORIZED', 'message', 'Only managers, administrators, or owners can view business analytics.');
+    IF NOT v_is_service_role THEN
+        IF v_caller_id IS NULL THEN
+            RAISE EXCEPTION 'Authentication required to view business analytics.'
+                USING ERRCODE = '42501';
+        END IF;
+
+        SELECT role
+        INTO v_caller_role
+        FROM public.profiles
+        WHERE id = v_caller_id;
+
+        IF NOT FOUND OR v_caller_role IS NULL OR v_caller_role NOT IN ('manager', 'admin', 'owner') THEN
+            RAISE EXCEPTION 'Only managers, administrators, and owners can view business analytics.'
+                USING ERRCODE = '42501';
         END IF;
     END IF;
 
-    IF p_start_date > p_end_date THEN
-        RETURN jsonb_build_object('success', false, 'error_code', 'INVALID_DATE_RANGE', 'message', 'Start date cannot be after end date.');
+    IF p_start_date IS NULL OR p_end_date IS NULL OR p_start_date > p_end_date THEN
+        RETURN jsonb_build_object('success', false, 'error_code', 'INVALID_DATE_RANGE', 'message', 'Both dates are required and the start date cannot be after the end date.');
     END IF;
 
-    -- 1. Daily Revenue Trends
-    WITH daily_payments AS (
-        SELECT 
-            timezone('Asia/Kolkata', created_at)::DATE AS b_date,
-            COALESCE(SUM(amount) FILTER (WHERE status = 'paid'), 0) AS total_sales,
-            COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'cash'), 0) AS cash_sales,
-            COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider IN ('counter_upi', 'upi_qr')), 0) AS upi_sales,
-            COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'card'), 0) AS card_sales,
-            COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'razorpay'), 0) AS online_sales,
-            COUNT(*) FILTER (WHERE status = 'paid') AS tx_count
-        FROM public.payments
-        WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-          AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
-        GROUP BY timezone('Asia/Kolkata', created_at)::DATE
+    v_start := p_start_date::TIMESTAMP AT TIME ZONE 'Asia/Kolkata';
+    v_end := (p_end_date + 1)::TIMESTAMP AT TIME ZONE 'Asia/Kolkata';
+
+    WITH paid_payments AS (
+        SELECT
+            p.id,
+            p.booking_id,
+            p.order_id,
+            p.provider,
+            p.created_at,
+            GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0) AS net_amount
+        FROM public.payments p
+        WHERE p.created_at >= v_start
+          AND p.created_at < v_end
+          AND p.status = 'paid'
     ),
-    daily_gaming AS (
-        SELECT 
-            timezone('Asia/Kolkata', created_at)::DATE AS b_date,
-            COALESCE(SUM(total_amount - COALESCE(food_amount, 0)), 0) AS gaming_sales
-        FROM public.bookings
-        WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-          AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
-          AND status NOT IN ('cancelled', 'no_show')
-        GROUP BY timezone('Asia/Kolkata', created_at)::DATE
+    daily_payments AS (
+        SELECT
+            (pp.created_at AT TIME ZONE 'Asia/Kolkata')::DATE AS business_date,
+            SUM(pp.net_amount) AS total_sales,
+            SUM(pp.net_amount) FILTER (WHERE pp.provider = 'cash') AS cash_sales,
+            SUM(pp.net_amount) FILTER (WHERE pp.provider IN ('counter_upi', 'upi_qr')) AS upi_sales,
+            SUM(pp.net_amount) FILTER (WHERE pp.provider = 'card') AS card_sales,
+            SUM(pp.net_amount) FILTER (WHERE pp.provider = 'razorpay') AS online_sales,
+            COUNT(*) FILTER (WHERE pp.net_amount > 0) AS tx_count
+        FROM paid_payments pp
+        GROUP BY (pp.created_at AT TIME ZONE 'Asia/Kolkata')::DATE
     ),
-    daily_food AS (
-        SELECT 
-            timezone('Asia/Kolkata', created_at)::DATE AS b_date,
-            COALESCE(SUM(total_amount), 0) AS food_sales
-        FROM public.orders
-        WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-          AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
-          AND status != 'cancelled'
-        GROUP BY timezone('Asia/Kolkata', created_at)::DATE
+    payment_components AS (
+        SELECT
+            pp.id,
+            (pp.created_at AT TIME ZONE 'Asia/Kolkata')::DATE AS business_date,
+            pp.net_amount,
+            (o.id IS NOT NULL OR COALESCE(b.food_amount, 0) > 0) AS has_food,
+            CASE
+                WHEN b.id IS NOT NULL AND COALESCE(b.food_amount, 0) > 0 THEN
+                    CASE
+                        WHEN b.total_amount > 0 THEN
+                            ROUND(pp.net_amount * GREATEST(b.total_amount - b.food_amount, 0) / b.total_amount, 2)
+                        ELSE 0
+                    END
+                WHEN b.id IS NOT NULL AND o.id IS NOT NULL
+                     AND b.total_amount + o.total_amount > 0 THEN
+                    ROUND(pp.net_amount * b.total_amount / (b.total_amount + o.total_amount), 2)
+                WHEN b.id IS NOT NULL THEN pp.net_amount
+                ELSE 0
+            END AS gaming_amount
+        FROM paid_payments pp
+        LEFT JOIN public.bookings b ON b.id = pp.booking_id
+        LEFT JOIN public.orders o ON o.id = pp.order_id
+    ),
+    daily_categories AS (
+        SELECT
+            pc.business_date,
+            SUM(pc.gaming_amount) AS gaming_sales,
+            SUM(CASE WHEN pc.has_food THEN pc.net_amount - pc.gaming_amount ELSE 0 END) AS food_sales
+        FROM payment_components pc
+        GROUP BY pc.business_date
     )
     SELECT COALESCE(
         jsonb_agg(
             jsonb_build_object(
-                'date', dp.b_date,
+                'date', dp.business_date,
                 'total_sales', dp.total_sales,
-                'gaming_sales', COALESCE(dg.gaming_sales, 0),
-                'food_sales', COALESCE(df.food_sales, 0),
+                'gaming_sales', COALESCE(dc.gaming_sales, 0),
+                'food_sales', COALESCE(dc.food_sales, 0),
                 'cash_sales', dp.cash_sales,
                 'upi_sales', dp.upi_sales,
                 'card_sales', dp.card_sales,
                 'online_sales', dp.online_sales,
                 'tx_count', dp.tx_count
-            ) ORDER BY dp.b_date ASC
+            ) ORDER BY dp.business_date ASC
         ),
         '[]'::jsonb
     ) INTO v_revenue_trends
     FROM daily_payments dp
-    LEFT JOIN daily_gaming dg ON dg.b_date = dp.b_date
-    LEFT JOIN daily_food df ON df.b_date = dp.b_date;
+    LEFT JOIN daily_categories dc ON dc.business_date = dp.business_date;
 
-    -- 2. Aggregated Summary Totals
-    SELECT 
-        COALESCE(SUM(amount) FILTER (WHERE status = 'paid'), 0),
-        COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'cash'), 0),
-        COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider IN ('counter_upi', 'upi_qr')), 0),
-        COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'card'), 0),
-        COALESCE(SUM(amount) FILTER (WHERE status = 'paid' AND provider = 'razorpay'), 0),
-        COUNT(*) FILTER (WHERE status = 'paid')
-    INTO 
+    WITH paid_payments AS (
+        SELECT
+            p.id,
+            p.booking_id,
+            p.order_id,
+            p.provider,
+            GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0) AS net_amount
+        FROM public.payments p
+        WHERE p.created_at >= v_start
+          AND p.created_at < v_end
+          AND p.status = 'paid'
+    ),
+    payment_components AS (
+        SELECT
+            pp.id,
+            pp.net_amount,
+            (o.id IS NOT NULL OR COALESCE(b.food_amount, 0) > 0) AS has_food,
+            CASE
+                WHEN b.id IS NOT NULL AND COALESCE(b.food_amount, 0) > 0 THEN
+                    CASE
+                        WHEN b.total_amount > 0 THEN
+                            ROUND(pp.net_amount * GREATEST(b.total_amount - b.food_amount, 0) / b.total_amount, 2)
+                        ELSE 0
+                    END
+                WHEN b.id IS NOT NULL AND o.id IS NOT NULL
+                     AND b.total_amount + o.total_amount > 0 THEN
+                    ROUND(pp.net_amount * b.total_amount / (b.total_amount + o.total_amount), 2)
+                WHEN b.id IS NOT NULL THEN pp.net_amount
+                ELSE 0
+            END AS gaming_amount
+        FROM paid_payments pp
+        LEFT JOIN public.bookings b ON b.id = pp.booking_id
+        LEFT JOIN public.orders o ON o.id = pp.order_id
+    )
+    SELECT
+        COALESCE(SUM(pp.net_amount), 0),
+        COALESCE(SUM(pp.net_amount) FILTER (WHERE pp.provider = 'cash'), 0),
+        COALESCE(SUM(pp.net_amount) FILTER (WHERE pp.provider IN ('counter_upi', 'upi_qr')), 0),
+        COALESCE(SUM(pp.net_amount) FILTER (WHERE pp.provider = 'card'), 0),
+        COALESCE(SUM(pp.net_amount) FILTER (WHERE pp.provider = 'razorpay'), 0),
+        COUNT(*) FILTER (WHERE pp.net_amount > 0),
+        COALESCE(SUM(pc.gaming_amount), 0),
+        COALESCE(SUM(CASE WHEN pc.has_food THEN pc.net_amount - pc.gaming_amount ELSE 0 END), 0)
+    INTO
         v_total_revenue,
         v_total_cash,
         v_total_upi,
         v_total_card,
         v_total_online,
-        v_total_tx_count
-    FROM public.payments
-    WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-      AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date;
-
-    SELECT COALESCE(SUM(total_amount - COALESCE(food_amount, 0)), 0)
-    INTO v_total_gaming
-    FROM public.bookings
-    WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-      AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
-      AND status NOT IN ('cancelled', 'no_show');
-
-    SELECT COALESCE(SUM(total_amount), 0)
-    INTO v_total_food
-    FROM public.orders
-    WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-      AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
-      AND status != 'cancelled';
+        v_total_tx_count,
+        v_total_gaming,
+        v_total_food
+    FROM paid_payments pp
+    JOIN payment_components pc ON pc.id = pp.id;
 
     -- 3. Booking Metrics & Cancellation Rate
     SELECT 
@@ -375,8 +508,8 @@ BEGIN
         v_cancelled_bookings,
         v_avg_duration
     FROM public.bookings
-    WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-      AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date;
+    WHERE created_at >= v_start
+      AND created_at < v_end;
 
     IF v_total_bookings > 0 THEN
         v_cancellation_rate := ROUND((v_cancelled_bookings::NUMERIC / v_total_bookings::NUMERIC) * 100, 2);
@@ -385,6 +518,17 @@ BEGIN
     END IF;
 
     -- 4. Popular Food Items Ranking
+    WITH paid_order_totals AS (
+        SELECT
+            p.order_id,
+            SUM(GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0)) AS net_paid
+        FROM public.payments p
+        WHERE p.created_at >= v_start
+          AND p.created_at < v_end
+          AND p.status = 'paid'
+          AND p.order_id IS NOT NULL
+        GROUP BY p.order_id
+    )
     SELECT COALESCE(
         jsonb_agg(
             jsonb_build_object(
@@ -396,16 +540,22 @@ BEGIN
         '[]'::jsonb
     ) INTO v_popular_food
     FROM (
-        SELECT 
-            item_name_snapshot,
-            SUM(quantity) AS qty_sold,
-            SUM(total_price) AS rev_sold
+        SELECT
+            oi.item_name_snapshot,
+            SUM(oi.quantity) AS qty_sold,
+            SUM(
+                oi.total_price *
+                LEAST(pot.net_paid, o.total_amount) / NULLIF(o.total_amount, 0)
+            ) AS rev_sold
         FROM public.order_items oi
         JOIN public.orders o ON o.id = oi.order_id
-        WHERE timezone('Asia/Kolkata', o.created_at)::DATE >= p_start_date
-          AND timezone('Asia/Kolkata', o.created_at)::DATE <= p_end_date
+        JOIN paid_order_totals pot ON pot.order_id = o.id
+        WHERE o.created_at >= v_start
+          AND o.created_at < v_end
           AND o.status != 'cancelled'
-        GROUP BY item_name_snapshot
+          AND o.payment_status = 'paid'
+          AND pot.net_paid > 0
+        GROUP BY oi.item_name_snapshot
         ORDER BY qty_sold DESC
         LIMIT 10
     ) oi;
@@ -416,8 +566,8 @@ BEGIN
             COALESCE(customer_id::TEXT, guest_phone) AS patron_id,
             COUNT(*) AS booking_count
         FROM public.bookings
-        WHERE timezone('Asia/Kolkata', created_at)::DATE >= p_start_date
-          AND timezone('Asia/Kolkata', created_at)::DATE <= p_end_date
+        WHERE created_at >= v_start
+          AND created_at < v_end
           AND status NOT IN ('cancelled', 'no_show')
         GROUP BY COALESCE(customer_id::TEXT, guest_phone)
     )
@@ -490,10 +640,8 @@ END;
 $$;
 
 -- 3. LEAST PRIVILEGE PERMISSION GRANTS
-REVOKE ALL ON FUNCTION public.get_owner_dashboard_metrics FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.get_owner_dashboard_metrics FROM anon;
-GRANT EXECUTE ON FUNCTION public.get_owner_dashboard_metrics TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.get_owner_dashboard_metrics(DATE) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_owner_dashboard_metrics(DATE) TO authenticated, service_role;
 
-REVOKE ALL ON FUNCTION public.get_business_analytics_report FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.get_business_analytics_report FROM anon;
-GRANT EXECUTE ON FUNCTION public.get_business_analytics_report TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.get_business_analytics_report(DATE, DATE) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_business_analytics_report(DATE, DATE) TO authenticated, service_role;

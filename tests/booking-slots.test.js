@@ -149,13 +149,11 @@ test('Staff check-in demo pass verification and station allocation', () => {
   assert.ok(CHECKIN_SERVICE.includes("state: 'EXPIRED'"));
 });
 
-test('Admin dashboard metrics fallback for unapplied Migration 15 RPC', () => {
-  // When get_owner_dashboard_metrics RPC returns PGRST202 (missing on remote cluster),
-  // fallback queries stations and bookings directly without throwing unhandled exceptions.
-  assert.ok(ADMIN_SERVICE.includes("error.code === 'PGRST202'"));
-  assert.ok(ADMIN_SERVICE.includes("from('stations')"));
-  assert.ok(ADMIN_SERVICE.includes("from('bookings')"));
-  assert.ok(ADMIN_SERVICE.includes("isAvailable: true"));
+test('Admin dashboard does not disguise a missing metrics RPC with partial fallback values', () => {
+  assert.ok(ADMIN_SERVICE.includes("db.rpc('get_owner_dashboard_metrics'"));
+  assert.ok(ADMIN_SERVICE.includes('isAvailable: false'));
+  assert.ok(ADMIN_SERVICE.includes('errorMessage: error.message'));
+  assert.ok(!ADMIN_SERVICE.includes("error.code === 'PGRST202'"));
 });
 
 test('BookPage demo mode banner and toggle UI', () => {

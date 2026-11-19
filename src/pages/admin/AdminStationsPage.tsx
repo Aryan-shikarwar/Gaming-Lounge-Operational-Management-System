@@ -28,16 +28,19 @@ import {
   type AdminStationItem,
   type ActiveSessionItem
 } from '../../services/adminService';
-import { fetchStationCategories, type StationCategoryItem } from '../../services/bookingDomainService';
+import { fetchConfiguredStationCategories, type StationCategoryItem } from '../../services/bookingDomainService';
 import { CheckoutConfirmModal } from '../../components/admin/CheckoutConfirmModal';
 import { formatTimeDisplay } from '../../lib/utils';
 
 export const AdminStationsPage: React.FC = () => {
   const { showToast } = useToast();
   const [stations, setStations] = useState<AdminStationItem[]>([]);
+  const [stationsLoaded, setStationsLoaded] = useState(false);
   const [categories, setCategories] = useState<StationCategoryItem[]>([]);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [activeSessions, setActiveSessions] = useState<ActiveSessionItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedCategoryFilter, setSelectedCategoryFilter] = useState<string>('all');
   const [currentTimeMs, setCurrentTimeMs] = useState<number>(() => Date.now());
 
@@ -56,40 +59,50 @@ export const AdminStationsPage: React.FC = () => {
 
   const loadData = useCallback(async () => {
     setIsLoading(true);
-    const [stList, catList, sessionList] = await Promise.all([
+    setLoadError(null);
+    setStationsLoaded(false);
+    setCategoriesLoaded(false);
+    const results = await Promise.allSettled([
       fetchAdminStations(),
-      fetchStationCategories(),
+      fetchConfiguredStationCategories(),
       fetchActiveSessions()
     ]);
-    setStations(stList);
-    setCategories(catList);
-    setActiveSessions(sessionList);
-    if (catList.length > 0 && !newCategoryId) {
-      setNewCategoryId(catList[0].id);
+    const [stationsResult, categoriesResult, sessionsResult] = results;
+    const errors: string[] = [];
+
+    if (stationsResult.status === 'fulfilled') {
+      setStations(stationsResult.value);
+      setStationsLoaded(true);
+    } else {
+      setStations([]);
+      errors.push(stationsResult.reason instanceof Error ? stationsResult.reason.message : 'Station inventory query failed.');
     }
+
+    if (categoriesResult.status === 'fulfilled') {
+      setCategories(categoriesResult.value);
+      setCategoriesLoaded(true);
+      setNewCategoryId((currentCategoryId) =>
+        categoriesResult.value.some((category) => category.id === currentCategoryId)
+          ? currentCategoryId
+          : categoriesResult.value[0]?.id || ''
+      );
+    } else {
+      setCategories([]);
+      errors.push(categoriesResult.reason instanceof Error ? categoriesResult.reason.message : 'Station category query failed.');
+    }
+
+    if (sessionsResult.status === 'fulfilled') {
+      setActiveSessions(sessionsResult.value);
+    } else {
+      setActiveSessions([]);
+      errors.push(sessionsResult.reason instanceof Error ? sessionsResult.reason.message : 'Active session query failed.');
+    }
+    setLoadError(errors.length > 0 ? errors.join(' ') : null);
     setIsLoading(false);
-  }, [newCategoryId]);
+  }, []);
 
   useEffect(() => {
-    let isMounted = true;
-    Promise.all([
-      fetchAdminStations(),
-      fetchStationCategories(),
-      fetchActiveSessions()
-    ]).then(([stList, catList, sessionList]) => {
-      if (isMounted) {
-        setStations(stList || []);
-        setCategories(catList || []);
-        setActiveSessions(sessionList || []);
-        if (catList && catList.length > 0) {
-          setNewCategoryId(catList[0].id);
-        }
-        setIsLoading(false);
-      }
-    }).catch((err) => {
-      console.warn('Failed to load stations data:', err);
-      if (isMounted) setIsLoading(false);
-    });
+    void loadData();
 
     // Keep session countdown timers updated every 30s
     const ticker = setInterval(() => {
@@ -107,7 +120,6 @@ export const AdminStationsPage: React.FC = () => {
     window.addEventListener('focus', handleReconciliation);
 
     return () => {
-      isMounted = false;
       clearInterval(ticker);
       document.removeEventListener('visibilitychange', handleReconciliation);
       window.removeEventListener('focus', handleReconciliation);
@@ -216,6 +228,7 @@ export const AdminStationsPage: React.FC = () => {
             variant="primary"
             size="sm"
             onClick={() => setIsCreateModalOpen(true)}
+            disabled={isLoading || !stationsLoaded || !categoriesLoaded || categories.length === 0}
             className="text-xs gap-1.5 font-semibold"
           >
             <Plus className="w-3.5 h-3.5" />
@@ -223,6 +236,22 @@ export const AdminStationsPage: React.FC = () => {
           </Button>
         </div>
       </div>
+
+      {loadError && (
+        <div role="alert" className="p-4 rounded-2xl bg-status-error/10 border border-status-error/30 text-xs">
+          <p className="font-semibold text-status-error">Station inventory could not be loaded</p>
+          <p className="text-foreground-subtle mt-1">{loadError}</p>
+        </div>
+      )}
+
+      {!isLoading && categoriesLoaded && categories.length === 0 && (
+        <div role="status" className="p-4 rounded-2xl bg-status-warning/10 border border-status-warning/30 text-xs">
+          <p className="font-semibold text-status-warning">No active station categories are configured.</p>
+          <p className="text-foreground-subtle mt-1">
+            Confirm the station category schema and seed migration before registering physical stations.
+          </p>
+        </div>
+      )}
 
       {/* Active Lounge Sessions Overview Banner */}
       {activeSessions.length > 0 && (
@@ -352,7 +381,7 @@ export const AdminStationsPage: React.FC = () => {
           <RefreshCw className="w-6 h-6 animate-spin text-brand-cyan mx-auto" />
           <div>Loading physical station records and active sessions from Supabase...</div>
         </div>
-      ) : filteredStations.length === 0 ? (
+      ) : filteredStations.length === 0 && stationsLoaded ? (
         <Card variant="interactive" className="p-10 text-center space-y-4 max-w-lg mx-auto border-border/80">
           <div className="w-12 h-12 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 text-brand-cyan flex items-center justify-center mx-auto">
             <Monitor className="w-6 h-6" />
@@ -367,6 +396,7 @@ export const AdminStationsPage: React.FC = () => {
             variant="primary"
             size="sm"
             onClick={() => setIsCreateModalOpen(true)}
+            disabled={!categoriesLoaded || categories.length === 0}
             className="text-xs gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />

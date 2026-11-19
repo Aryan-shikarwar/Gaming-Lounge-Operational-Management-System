@@ -754,4 +754,25 @@ Migration 04 is currently live on the Mumbai Supabase database. During the Phase
   4. Station allocated via `redeem_digital_ticket`.
 - Online unpaid bookings are never treated as paid without payment record.
 
+---
 
+## 8. Owner Dashboard Metrics and Station Inventory (Production Apply Pending)
+
+Migration [`20261015000015_business_analytics_reporting.sql`](../supabase/migrations/20261015000015_business_analytics_reporting.sql) defines both reporting RPCs:
+
+```sql
+public.get_owner_dashboard_metrics(p_business_date DATE DEFAULT NULL) RETURNS JSONB
+public.get_business_analytics_report(p_start_date DATE, p_end_date DATE) RETURNS JSONB
+```
+
+The functions use fixed `pg_catalog` search paths, reject anonymous callers, and enforce profile roles: owner dashboard metrics require `admin`/`owner`; analytics requires `manager`/`admin`/`owner`. The trusted backend `service_role` is separately granted execution. Revenue comes from successful paid `payments`, net of any `refund_amount`; cancelled, pending, failed, and fully refunded payment rows are not counted. Date windows use half-open `Asia/Kolkata` boundaries. Revenue categories are derived from linked payment, booking, and order records rather than gross booking/order totals, so unpaid and partially paid order/booking totals are not treated as settled revenue. Where a booking payment contains multiple revenue components, the paid amount is apportioned by the booking's stored gaming/food amounts; no exact refund-to-component data exists in the schema. Unlinked payments remain in total revenue but are not assigned an invented category. The migration also extends the payments provider constraint for the `counter_upi`/`counter` values used by Migration 13.
+
+Migration [`20261020000020_owner_dashboard_station_metrics.sql`](../supabase/migrations/20261020000020_owner_dashboard_station_metrics.sql) replaces the dashboard RPC with the same PostgREST signature and response shape. It measures occupied stations from active check-ins joined to checked-in bookings, preserves station status distinctions, applies the same payment/refund accounting, and hardens `get_active_station_sessions()` so customers cannot read live session guest details. Its indexes are additive and non-destructive; standard `CREATE INDEX` may temporarily block writes while each new index is built. The existing orders-by-created-at index from Migration 10 is reused.
+
+Migration 15's provider constraint update does not rewrite payment rows, but it takes a table lock and validates existing provider values. Review the live constraint and payment values first; the validation will stop the migration if rows use providers outside the approved list. Schedule both migrations for a low-traffic window because of the constraint validation and index builds.
+
+The schema assumptions checked against Migrations 1–14 include `payments.refund_amount` (Migration 4), payment links and `payments.created_at` (Migration 1), `orders.payment_status` and `order_items.total_price` (Migration 1), `bookings.food_amount` and `bookings.category_id` (Migrations 1 and 4), and active `check_ins` fields/statuses (Migrations 4 and 12). Confirm the deployed schema and migration history before applying; local source cannot establish which migrations have actually run in production.
+
+**Production status:** These migrations are local deliverables only and have not been applied or tested against production. For a database that has applied only through Migration 14, review and apply Migration 15, then Migration 20, in filename order using the project's approved migration process. Migration 15 is independently role-restricted; Migration 20 then replaces its dashboard implementation. Do not reset the database. If Migration 15 is already recorded as applied in the target project's migration history, do not edit or rerun that historical migration; prepare a new forward corrective migration containing the reviewed changes instead. After applying, test the RPCs as allowed and disallowed roles, verify Asia/Kolkata date boundaries and refund scenarios, and confirm inventory stays empty until ESPL registers real physical stations.
+
+**Rollback considerations:** Prefer a forward corrective migration rather than dropping the RPCs or reverting to the older dashboard definition. Migration 15's provider constraint allows `counter_upi` and `counter`; reverting it to the initial constraint can reject valid payment rows and must not be done while those values exist. Review any index removal separately because index builds and drops affect table availability even though the migration does not rewrite business rows.

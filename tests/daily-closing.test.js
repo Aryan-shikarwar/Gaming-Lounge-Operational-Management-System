@@ -359,19 +359,18 @@ test('AdminClosingPage implements variance calculation, reopen protection, and u
   );
 });
 
-test('AdminDashboardPage reflects daily summary metrics and closing status', () => {
+test('AdminDashboardPage uses the owner metrics RPC for settled revenue and closing status', () => {
   assert.ok(
-    DASHBOARD_PAGE_CODE.includes('fetchDailySalesSummary'),
-    'AdminDashboardPage must load fetchDailySalesSummary'
+    DASHBOARD_PAGE_CODE.includes('fetchOwnerDashboardMetrics'),
+    'AdminDashboardPage must load the owner metrics RPC'
   );
   assert.ok(
-    DASHBOARD_PAGE_CODE.includes('dailySummary.totalSales') ||
-    DASHBOARD_PAGE_CODE.includes('dailySummary?.totalSales'),
-    'AdminDashboardPage must display live settled revenue from daily summary'
+    DASHBOARD_PAGE_CODE.includes('metrics.revenue.totalSales'),
+    'AdminDashboardPage must display settled revenue from the owner metrics RPC'
   );
   assert.ok(
-    DASHBOARD_PAGE_CODE.includes('dailySummary?.closingStatus'),
-    'AdminDashboardPage must display closing status badge'
+    DASHBOARD_PAGE_CODE.includes('metrics?.closing.status'),
+    'AdminDashboardPage must display closing status from the owner metrics RPC'
   );
   assert.ok(
     DASHBOARD_PAGE_CODE.includes("to=\"/admin/closing\""),

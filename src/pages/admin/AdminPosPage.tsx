@@ -39,6 +39,7 @@ export const AdminPosPage: React.FC = () => {
   const [categories, setCategories] = useState<StationCategoryItem[]>([]);
   const [stations, setStations] = useState<AdminStationItem[]>([]);
   const [isLoadingRefs, setIsLoadingRefs] = useState<boolean>(true);
+  const [referenceLoadError, setReferenceLoadError] = useState<string | null>(null);
 
   // Active View Tab on Left Panel
   const [activeTab, setActiveTab] = useState<'gaming' | 'food'>('gaming');
@@ -77,6 +78,7 @@ export const AdminPosPage: React.FC = () => {
       fetchAdminStations()
     ]).then(([cats, stList]) => {
       if (isMounted) {
+        setReferenceLoadError(null);
         setCategories(cats || []);
         setStations(stList || []);
         if (cats && cats.length > 0) {
@@ -86,7 +88,10 @@ export const AdminPosPage: React.FC = () => {
       }
     }).catch((err) => {
       console.warn('Failed to load POS categories or stations:', err);
-      if (isMounted) setIsLoadingRefs(false);
+      if (isMounted) {
+        setReferenceLoadError(err instanceof Error ? err.message : 'POS reference data could not be loaded.');
+        setIsLoadingRefs(false);
+      }
     });
     return () => {
       isMounted = false;
@@ -279,6 +284,13 @@ export const AdminPosPage: React.FC = () => {
           </Button>
         </div>
       </div>
+
+      {referenceLoadError && (
+        <div role="alert" className="p-4 rounded-2xl bg-status-error/10 border border-status-error/30 text-xs">
+          <p className="font-semibold text-status-error">POS station data could not be loaded</p>
+          <p className="text-foreground-subtle mt-1">{referenceLoadError}</p>
+        </div>
+      )}
 
       {/* Main Two-Column POS Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

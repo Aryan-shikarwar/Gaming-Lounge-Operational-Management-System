@@ -6,6 +6,8 @@ import path from 'node:path';
 // Load files for inspection and verification
 const MIGRATION_15_PATH = path.resolve('supabase/migrations/20261015000015_business_analytics_reporting.sql');
 const MIGRATION_15_SQL = fs.readFileSync(MIGRATION_15_PATH, 'utf-8');
+const MIGRATION_20_PATH = path.resolve('supabase/migrations/20261020000020_owner_dashboard_station_metrics.sql');
+const MIGRATION_20_SQL = fs.readFileSync(MIGRATION_20_PATH, 'utf-8');
 
 const ADMIN_SERVICE_PATH = path.resolve('src/services/adminService.ts');
 const ADMIN_SERVICE_CODE = fs.readFileSync(ADMIN_SERVICE_PATH, 'utf-8');
@@ -41,17 +43,16 @@ test('Migration 15 defines stored procedures with SECURITY DEFINER and sanitized
   // Security hardening against search-path hijacking
   assert.ok(
     MIGRATION_15_SQL.includes('SECURITY DEFINER') &&
-    (MIGRATION_15_SQL.includes('SET search_path = public, pg_temp') ||
-     MIGRATION_15_SQL.includes('SET search_path = public')),
-    'Both RPCs must execute as SECURITY DEFINER with fixed public search_path'
+    MIGRATION_15_SQL.includes('SET search_path = pg_catalog'),
+    'Both RPCs must execute as SECURITY DEFINER with a trusted fixed search_path'
   );
 });
 
 test('Role authorization and least privilege access controls in Migration 15', () => {
   // Verifies role check for get_owner_dashboard_metrics
   assert.ok(
-    MIGRATION_15_SQL.includes("v_caller_role NOT IN ('staff', 'manager', 'admin', 'owner')"),
-    'get_owner_dashboard_metrics must verify staff, manager, admin, or owner role'
+    MIGRATION_15_SQL.includes("v_caller_role NOT IN ('admin', 'owner')"),
+    'get_owner_dashboard_metrics must restrict access to admin and owner roles'
   );
 
   // Verifies restricted role check for get_business_analytics_report
@@ -67,24 +68,62 @@ test('Role authorization and least privilege access controls in Migration 15', (
     'Must revoke permissions from PUBLIC and anon'
   );
   assert.ok(
+    MIGRATION_15_SQL.includes('get_owner_dashboard_metrics(DATE) FROM PUBLIC, anon') &&
+    MIGRATION_15_SQL.includes('get_business_analytics_report(DATE, DATE) FROM PUBLIC, anon'),
+    'REVOKE statements must specify exact function signatures'
+  );
+  assert.ok(
     MIGRATION_15_SQL.includes('GRANT EXECUTE ON FUNCTION public.get_owner_dashboard_metrics') &&
     MIGRATION_15_SQL.includes('GRANT EXECUTE ON FUNCTION public.get_business_analytics_report'),
     'Must explicitly grant execution only to authenticated and service_role'
   );
 });
 
+test('Migration 20 restores the exact owner RPC signature with strict authorization and cache refresh', () => {
+  assert.ok(fs.existsSync(MIGRATION_20_PATH), 'Production repair migration must exist locally');
+  assert.match(
+    MIGRATION_20_SQL,
+    /CREATE OR REPLACE FUNCTION public\.get_owner_dashboard_metrics\(\s*p_business_date DATE DEFAULT NULL/s
+  );
+  assert.ok(
+    MIGRATION_20_SQL.includes("v_caller_role NOT IN ('admin', 'owner')"),
+    'Only profiles with admin or owner roles may read owner dashboard metrics'
+  );
+  assert.ok(
+    MIGRATION_20_SQL.includes('REVOKE ALL ON FUNCTION public.get_owner_dashboard_metrics(DATE) FROM PUBLIC, anon') &&
+    MIGRATION_20_SQL.includes('GRANT EXECUTE ON FUNCTION public.get_owner_dashboard_metrics(DATE) TO authenticated, service_role'),
+    'Owner metrics RPC must retain least-privilege execute grants'
+  );
+  assert.ok(
+    MIGRATION_20_SQL.includes("NOTIFY pgrst, 'reload schema'"),
+    'Migration must refresh the PostgREST schema cache after creating the RPC'
+  );
+});
+
+test('Migration 20 uses paid payment rows, IST date boundaries, and real active sessions', () => {
+  assert.ok(MIGRATION_20_SQL.includes("v_now AT TIME ZONE 'Asia/Kolkata'"));
+  assert.ok(MIGRATION_20_SQL.includes("v_date::TIMESTAMP AT TIME ZONE 'Asia/Kolkata'"));
+  assert.ok(MIGRATION_20_SQL.includes("p.status = 'paid'"));
+  assert.ok(MIGRATION_20_SQL.includes('p.refund_amount'));
+  assert.ok(MIGRATION_20_SQL.includes('public.payments p'));
+  assert.ok(MIGRATION_20_SQL.includes('public.check_ins ci'));
+  assert.ok(MIGRATION_20_SQL.includes("ci.status IN ('active', 'overtime')"));
+  assert.ok(MIGRATION_20_SQL.includes("b.status = 'checked_in'"));
+  assert.ok(MIGRATION_20_SQL.includes("s.status IN ('maintenance', 'offline')"));
+});
+
 test('Revenue partition prevents double-counting and adheres to IST boundaries', () => {
   // Asia/Kolkata timezone boundary check
   assert.ok(
-    MIGRATION_15_SQL.includes("timezone('Asia/Kolkata', created_at)::DATE") ||
-    MIGRATION_15_SQL.includes("timezone('Asia/Kolkata', b.created_at)::DATE"),
-    'Must calculate business dates using Asia/Kolkata timezone'
+    MIGRATION_15_SQL.includes("p_start_date::TIMESTAMP AT TIME ZONE 'Asia/Kolkata'") &&
+    MIGRATION_15_SQL.includes("(p_end_date + 1)::TIMESTAMP AT TIME ZONE 'Asia/Kolkata'"),
+    'Must use half-open Asia/Kolkata date boundaries'
   );
 
   // Double-counting prevention: Gaming sales subtracts combo food
   assert.ok(
-    MIGRATION_15_SQL.includes('b.total_amount - COALESCE(b.food_amount, 0)'),
-    'Gaming sales must deduct embedded food_amount from combo bookings to prevent double-counting'
+    MIGRATION_15_SQL.includes('GREATEST(b.total_amount - b.food_amount, 0)'),
+    'Gaming sales must deduct embedded food_amount from linked booking payments'
   );
 
   // Settled payment status constraint
@@ -95,8 +134,12 @@ test('Revenue partition prevents double-counting and adheres to IST boundaries',
 
   // Invalid date range validation in multi-day reporting
   assert.ok(
-    MIGRATION_15_SQL.includes('p_start_date > p_end_date'),
+    MIGRATION_15_SQL.includes('p_start_date IS NULL OR p_end_date IS NULL OR p_start_date > p_end_date'),
     'get_business_analytics_report must validate start date <= end date'
+  );
+  assert.ok(
+    MIGRATION_15_SQL.includes('GREATEST(p.amount - LEAST(COALESCE(p.refund_amount, 0), p.amount), 0)'),
+    'Revenue must be based on net paid payment amounts after refunds'
   );
 });
 

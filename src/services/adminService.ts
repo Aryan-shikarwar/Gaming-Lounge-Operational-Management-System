@@ -150,37 +150,36 @@ export async function logAdminAction(
 
 export async function fetchAdminStations(): Promise<AdminStationItem[]> {
   if (!isSupabaseConfigured()) {
-    return [];
+    throw new Error('Station inventory is unavailable because Supabase is not configured.');
   }
 
-  try {
-    const { data, error } = await db
-      .from('stations')
-      .select('*, station_categories(name, slug)')
-      .order('display_order', { ascending: true })
-      .order('station_code', { ascending: true });
+  const { data, error } = await db
+    .from('stations')
+    .select('*, station_categories(name, slug)')
+    .order('display_order', { ascending: true })
+    .order('station_code', { ascending: true });
 
-    if (error || !data) {
-      return [];
-    }
-
-    return data.map((d: any) => ({
-      id: d.id,
-      categoryId: d.category_id,
-      categoryName: d.station_categories?.name || 'Unassigned Category',
-      categorySlug: d.station_categories?.slug || 'ps5',
-      stationCode: d.station_code,
-      name: d.name,
-      status: d.status,
-      hardwareNotes: d.hardware_notes,
-      isActive: d.is_active,
-      displayOrder: d.display_order,
-      createdAt: d.created_at,
-      updatedAt: d.updated_at
-    }));
-  } catch {
-    return [];
+  if (error) {
+    throw new Error(`Failed to load station inventory: ${error.message}`);
   }
+  if (!data) {
+    throw new Error('Station inventory query returned no data.');
+  }
+
+  return data.map((d: any) => ({
+    id: d.id,
+    categoryId: d.category_id,
+    categoryName: d.station_categories?.name || 'Unassigned Category',
+    categorySlug: d.station_categories?.slug || 'ps5',
+    stationCode: d.station_code,
+    name: d.name,
+    status: d.status,
+    hardwareNotes: d.hardware_notes,
+    isActive: d.is_active,
+    displayOrder: d.display_order,
+    createdAt: d.created_at,
+    updatedAt: d.updated_at
+  }));
 }
 
 export async function createStation(payload: CreateStationPayload): Promise<{ success: boolean; station?: AdminStationItem; error?: string }> {
@@ -1151,7 +1150,7 @@ export function calculateSessionTimeRemaining(
  */
 export async function fetchActiveSessions(): Promise<ActiveSessionItem[]> {
   if (!isSupabaseConfigured()) {
-    return [];
+    throw new Error('Active station sessions are unavailable because Supabase is not configured.');
   }
 
   try {
@@ -1214,8 +1213,13 @@ export async function fetchActiveSessions(): Promise<ActiveSessionItem[]> {
       .in('status', ['active', 'overtime'])
       .order('checked_in_at', { ascending: true });
 
-    if (error || !data) {
-      return [];
+    if (error) {
+      throw new Error(
+        `Failed to load active station sessions: ${rpcError?.message || 'session RPC unavailable'}; ${error.message}`
+      );
+    }
+    if (!data) {
+      throw new Error('Active station session query returned no data.');
     }
 
     const now = Date.now();
@@ -1255,8 +1259,8 @@ export async function fetchActiveSessions(): Promise<ActiveSessionItem[]> {
 
     return activeList;
   } catch (err) {
-    console.warn('Failed to load active station sessions:', err);
-    return [];
+    const message = err instanceof Error ? err.message : 'Unknown database error.';
+    throw new Error(`Failed to load active station sessions: ${message}`);
   }
 }
 
@@ -2795,78 +2799,6 @@ export async function fetchOwnerDashboardMetrics(businessDate?: string): Promise
     });
 
     if (error) {
-      if (error.code === 'PGRST202' || error.message?.includes('get_owner_dashboard_metrics')) {
-        try {
-          const [stationsRes, bookingsRes] = await Promise.all([
-            db.from('stations').select('id, status, is_active'),
-            db.from('bookings').select('id, total_amount, base_station_amount, food_amount, status, payment_status, created_at, start_time, guest_name, booking_code')
-              .gte('created_at', `${targetDate}T00:00:00`)
-              .lte('created_at', `${targetDate}T23:59:59`)
-          ]);
-
-          const stationsData = stationsRes.data || [];
-          const bookingsData = bookingsRes.data || [];
-
-          const totalStations = stationsData.length;
-          const availableStations = stationsData.filter((s: any) => s.status === 'available' && s.is_active).length;
-          const occupiedStations = stationsData.filter((s: any) => s.status === 'occupied').length;
-          const maintenanceStations = stationsData.filter((s: any) => s.status === 'maintenance' || !s.is_active).length;
-
-          const paidBookings = bookingsData.filter((b: any) => b.payment_status === 'paid');
-          const totalSales = paidBookings.reduce((sum: number, b: any) => sum + Number(b.total_amount || 0), 0);
-          const gamingSales = paidBookings.reduce((sum: number, b: any) => sum + Number(b.base_station_amount || 0), 0);
-          const foodSales = paidBookings.reduce((sum: number, b: any) => sum + Number(b.food_amount || 0), 0);
-
-          return {
-            businessDate: targetDate,
-            timezone: 'Asia/Kolkata',
-            serverTimestamp: new Date().toISOString(),
-            isAvailable: true,
-            errorMessage: null,
-            revenue: {
-              totalSales,
-              gamingSales,
-              foodSales,
-              transactionCount: paidBookings.length
-            },
-            bookings: {
-              total: bookingsData.length,
-              confirmed: bookingsData.filter((b: any) => b.status === 'confirmed').length,
-              checkedIn: bookingsData.filter((b: any) => b.status === 'checked_in').length,
-              completed: bookingsData.filter((b: any) => b.status === 'completed').length,
-              cancelled: bookingsData.filter((b: any) => b.status === 'cancelled').length
-            },
-            stations: {
-              total: totalStations,
-              available: availableStations,
-              occupied: occupiedStations,
-              maintenance: maintenanceStations,
-              occupancyRate: totalStations > 0 ? Math.round((occupiedStations / totalStations) * 100) : 0
-            },
-            unresolved: {
-              activeSessionsCount: occupiedStations,
-              unpaidOrdersCount: 0,
-              unpaidAmount: 0
-            },
-            closing: { status: 'in_progress', cashVariance: null, varianceNotes: null },
-            recentBookings: bookingsData.slice(0, 5).map((b: any) => ({
-              id: b.id,
-              bookingCode: b.booking_code,
-              guestName: b.guest_name,
-              categoryName: 'Gaming Bay',
-              stationCode: 'Unallocated',
-              status: b.status,
-              totalAmount: Number(b.total_amount || 0),
-              startTime: b.start_time,
-              createdAt: b.created_at
-            })),
-            recentOrders: []
-          };
-        } catch {
-          // If direct query fails, fall through to return error object
-        }
-      }
-
       return {
         businessDate: targetDate,
         timezone: 'Asia/Kolkata',
@@ -3293,5 +3225,3 @@ export function exportAnalyticsToCSV(report: BusinessAnalyticsReport): string {
 
   return BOM + lines.join('\r\n');
 }
-
-

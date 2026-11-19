@@ -69,22 +69,30 @@ export const AdminBookingsPage: React.FC = () => {
 
   const loadData = useCallback(async () => {
     setIsLoading(true);
-    const [stList, catList, bList] = await Promise.all([
-      fetchAdminStations(),
-      fetchStationCategories(),
-      fetchAdminBookings({ status: statusFilter })
-    ]);
-    setStations(stList);
-    setCategories(catList);
-    setBookings(bList);
-    if (catList.length > 0 && !overrideCategory) {
-      setOverrideCategory(catList[0].id);
+    try {
+      const [stList, catList, bList] = await Promise.all([
+        fetchAdminStations(),
+        fetchStationCategories(),
+        fetchAdminBookings({ status: statusFilter })
+      ]);
+      setStations(stList);
+      setCategories(catList);
+      setBookings(bList);
+      if (catList.length > 0 && !overrideCategory) {
+        setOverrideCategory(catList[0].id);
+      }
+      const now = new Date();
+      setOverrideStartTime(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16));
+    } catch (err) {
+      showToast({
+        type: 'error',
+        title: 'Unable to load booking operations',
+        message: err instanceof Error ? err.message : 'Station and booking data could not be loaded.'
+      });
+    } finally {
+      setIsLoading(false);
     }
-    // Default start time to now
-    const now = new Date();
-    setOverrideStartTime(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16));
-    setIsLoading(false);
-  }, [overrideCategory, statusFilter]);
+  }, [overrideCategory, showToast, statusFilter]);
 
   useEffect(() => {
     let isMounted = true;
@@ -106,12 +114,19 @@ export const AdminBookingsPage: React.FC = () => {
       }
     }).catch((err) => {
       console.warn('Failed to load admin bookings data:', err);
-      if (isMounted) setIsLoading(false);
+      if (isMounted) {
+        showToast({
+          type: 'error',
+          title: 'Unable to load booking operations',
+          message: err instanceof Error ? err.message : 'Station and booking data could not be loaded.'
+        });
+        setIsLoading(false);
+      }
     });
     return () => {
       isMounted = false;
     };
-  }, [statusFilter]);
+  }, [showToast, statusFilter]);
 
   // Selected Category Info for Live Pricing
   const selectedCategoryObj = categories.find((c) => c.id === overrideCategory);

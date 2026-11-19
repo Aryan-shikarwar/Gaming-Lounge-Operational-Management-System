@@ -155,8 +155,15 @@ test('Zero physical stations state handled gracefully without fabricated data', 
   // When stations array is empty, UI must show appropriate empty state
   assert.match(ADMIN_STATIONS, /No stations configured yet/);
   assert.match(ADMIN_DASHBOARD, /No stations registered/);
-  // Production DB has 0 stations; system must NOT mock fallback stations in adminService
-  assert.match(ADMIN_SERVICE, /return \[\]/);
+  // Empty inventory must only be reported after a successful database query.
+  const stationFetcher = ADMIN_SERVICE.match(
+    /export async function fetchAdminStations\(\): Promise<AdminStationItem\[\]> \{[\s\S]*?\n\}/
+  )?.[0];
+  assert.ok(stationFetcher, 'Admin service must expose the station inventory query');
+  assert.match(stationFetcher, /throw new Error/);
+  assert.doesNotMatch(stationFetcher, /if \(error \|\| !data\)\s*\{\s*return \[\]/);
+  assert.match(ADMIN_STATIONS, /fetchConfiguredStationCategories/);
+  assert.match(ADMIN_STATIONS, /loadError/);
 });
 
 // Test H: Pricing Retrieval & Authoritative Rates
@@ -281,9 +288,11 @@ test('No fake physical stations are seeded into production', () => {
 
 // Test T: Zero Fake Analytics
 test('Admin dashboard renders honest zero/empty states with no fabricated metrics', () => {
-  // Zero fake revenue or footfall
-  assert.match(ADMIN_DASHBOARD, /formatINR\(0\)/);
+  // Offline metrics must be distinguished from actual zero-valued business data.
+  assert.match(ADMIN_DASHBOARD, /metrics && !metrics\.isAvailable/);
+  assert.match(ADMIN_DASHBOARD, /stationsLoaded && stations\.length === 0/);
   assert.match(ADMIN_DASHBOARD, /No stations registered/);
+  assert.match(ADMIN_DASHBOARD, /Not configured/);
   assert.match(ADMIN_DASHBOARD, /Kitchen standby/);
   assert.ok(!ADMIN_DASHBOARD.includes('Math.random()'));
   assert.ok(!ADMIN_DASHBOARD.includes('12,450')); // No hardcoded fake revenue

@@ -23,13 +23,11 @@ import {
   fetchAdminStations,
   fetchKitchenOrders,
   fetchActiveSessions,
-  fetchDailySalesSummary,
   getLoungeBusinessDate,
   type OwnerDashboardMetrics,
   type AdminStationItem,
   type KitchenOrderItem,
-  type ActiveSessionItem,
-  type DailySalesSummary
+  type ActiveSessionItem
 } from '../../services/adminService';
 import { formatINR } from '../../lib/utils';
 
@@ -38,64 +36,70 @@ export const AdminDashboardPage: React.FC = () => {
 
   const [metrics, setMetrics] = useState<OwnerDashboardMetrics | null>(null);
   const [stations, setStations] = useState<AdminStationItem[]>([]);
+  const [stationsLoaded, setStationsLoaded] = useState(false);
   const [kitchenOrders, setKitchenOrders] = useState<KitchenOrderItem[]>([]);
   const [activeSessions, setActiveSessions] = useState<ActiveSessionItem[]>([]);
-  const [dailySummary, setDailySummary] = useState<DailySalesSummary | null>(null);
+  const [sessionsLoaded, setSessionsLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [lastRefreshed, setLastRefreshed] = useState<Date>(() => new Date());
 
   const loadMetrics = useCallback(async () => {
     setIsLoading(true);
-    try {
-      const [m, st, ko, sessions, summaryData] = await Promise.all([
-        fetchOwnerDashboardMetrics(currentBusinessDate),
-        fetchAdminStations(),
-        fetchKitchenOrders(),
-        fetchActiveSessions(),
-        fetchDailySalesSummary()
-      ]);
-      setMetrics(m);
-      setStations(st);
-      setKitchenOrders(ko);
-      setActiveSessions(sessions);
-      setDailySummary(summaryData);
-      setLastRefreshed(new Date());
-    } catch {
-      // Safe fallback handled in respective services
-    } finally {
-      setIsLoading(false);
-    }
-  }, [currentBusinessDate]);
-
-  useEffect(() => {
-    let isMounted = true;
-    Promise.all([
+    setLoadError(null);
+    setStationsLoaded(false);
+    setSessionsLoaded(false);
+    const results = await Promise.allSettled([
       fetchOwnerDashboardMetrics(currentBusinessDate),
       fetchAdminStations(),
       fetchKitchenOrders(),
-      fetchActiveSessions(),
-      fetchDailySalesSummary()
-    ]).then(([m, st, ko, sessions, summaryData]) => {
-      if (isMounted) {
-        setMetrics(m);
-        setStations(st);
-        setKitchenOrders(ko);
-        setActiveSessions(sessions);
-        setDailySummary(summaryData);
-        setLastRefreshed(new Date());
-        setIsLoading(false);
-      }
-    });
-    return () => {
-      isMounted = false;
-    };
+      fetchActiveSessions()
+    ]);
+    const [metricsResult, stationsResult, kitchenResult, sessionsResult] = results;
+    const errors: string[] = [];
+
+    if (metricsResult.status === 'fulfilled') {
+      setMetrics(metricsResult.value);
+    } else {
+      setMetrics(null);
+      errors.push(metricsResult.reason instanceof Error ? metricsResult.reason.message : 'Owner metrics could not be loaded.');
+    }
+
+    if (stationsResult.status === 'fulfilled') {
+      setStations(stationsResult.value);
+      setStationsLoaded(true);
+    } else {
+      setStations([]);
+      errors.push(stationsResult.reason instanceof Error ? stationsResult.reason.message : 'Station inventory could not be loaded.');
+    }
+
+    if (kitchenResult.status === 'fulfilled') {
+      setKitchenOrders(kitchenResult.value);
+    } else {
+      setKitchenOrders([]);
+      errors.push(kitchenResult.reason instanceof Error ? kitchenResult.reason.message : 'Kitchen orders could not be loaded.');
+    }
+
+    if (sessionsResult.status === 'fulfilled') {
+      setActiveSessions(sessionsResult.value);
+      setSessionsLoaded(true);
+    } else {
+      setActiveSessions([]);
+      errors.push(sessionsResult.reason instanceof Error ? sessionsResult.reason.message : 'Active sessions could not be loaded.');
+    }
+
+    setLoadError(errors.length > 0 ? errors.join(' ') : null);
+    setLastRefreshed(new Date());
+    setIsLoading(false);
   }, [currentBusinessDate]);
+
+  useEffect(() => {
+    void loadMetrics();
+  }, [loadMetrics]);
 
   // Derived metrics and display values
   const availableStationsCount = stations.filter((s) => s.status === 'available' && s.isActive).length;
   const maintenanceStationsCount = stations.filter((s) => s.status === 'maintenance' || !s.isActive).length;
-  const settledRevenueDisplay = dailySummary ? formatINR(dailySummary?.totalSales || 0) : formatINR(0);
-
   const totalCategorySales = (metrics?.revenue.gamingSales || 0) + (metrics?.revenue.foodSales || 0);
   const gamingPercent = totalCategorySales > 0
     ? Math.round(((metrics?.revenue.gamingSales || 0) / totalCategorySales) * 100)
@@ -171,8 +175,15 @@ export const AdminDashboardPage: React.FC = () => {
         </div>
       )}
 
+      {loadError && !isLoading && (
+        <div role="alert" className="p-4 rounded-2xl bg-status-error/10 border border-status-error/30 text-xs">
+          <p className="font-semibold text-status-error">Dashboard data could not be loaded</p>
+          <p className="text-foreground-subtle mt-1">{loadError}</p>
+        </div>
+      )}
+
       {/* Unconfigured Bays Notice (Regression compatibility) */}
-      {stations.length === 0 && !isLoading && (
+      {stationsLoaded && stations.length === 0 && !isLoading && (
         <div className="p-4 rounded-2xl bg-brand-cyan/5 border border-brand-cyan/20 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-brand-cyan font-medium">
             <AlertTriangle className="w-4 h-4 shrink-0" />
@@ -227,19 +238,19 @@ export const AdminDashboardPage: React.FC = () => {
                 ? '—'
                 : metrics
                 ? formatINR(metrics.revenue.totalSales)
-                : settledRevenueDisplay}
+                : '—'}
             </div>
             <div className="text-[11px] text-foreground-subtle flex items-center justify-between">
               <span>
-                {metrics && !metrics.isAvailable
-                  ? 'Metrics Offline'
-                  : `${dailySummary?.transactionCount || metrics?.revenue.transactionCount || 0} Transactions`}
+                {metrics?.isAvailable
+                  ? `${metrics.revenue.transactionCount} Transactions`
+                  : 'Metrics Offline'}
               </span>
               <Badge
-                variant={metrics && !metrics.isAvailable ? 'muted' : dailySummary?.closingStatus === 'closed' ? 'success' : 'cyan'}
+                variant={!metrics?.isAvailable ? 'muted' : metrics.closing.status === 'closed' ? 'success' : 'cyan'}
                 className="text-[9px] py-0 px-1 font-mono uppercase"
               >
-                {metrics && !metrics.isAvailable ? 'Offline' : dailySummary?.closingStatus === 'closed' ? 'Closed' : 'Paid Only'}
+                {!metrics?.isAvailable ? 'Offline' : metrics.closing.status === 'closed' ? 'Closed' : 'Paid Only'}
               </Badge>
             </div>
           </Card>
@@ -280,21 +291,27 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
             <div className="text-2xl sm:text-3xl font-bold font-mono text-foreground">
               {metrics && metrics.isAvailable
-                ? `${metrics.stations.occupancyRate}%`
+                ? metrics.stations.total > 0
+                  ? `${metrics.stations.occupancyRate}%`
+                  : 'Not configured'
                 : stations.length > 0
                 ? `${stations.length} Bays`
-                : metrics && !metrics.isAvailable
-                ? '—'
-                : '0 Bays'}
+                : stationsLoaded
+                ? 'Not configured'
+                : '—'}
             </div>
             <div className="text-[11px] text-foreground-subtle flex items-center justify-between">
-              <span>{availableStationsCount || metrics?.stations.available || 0} Available</span>
+              <span>
+                {metrics?.isAvailable
+                  ? metrics.stations.available
+                  : stationsLoaded ? availableStationsCount : '—'} Available
+              </span>
               {activeSessions.length > 0 ? (
                 <span className="text-brand-cyan font-semibold">{activeSessions.length} In Session</span>
               ) : maintenanceStationsCount > 0 ? (
                 <span className="text-status-warning">{maintenanceStationsCount} Maint/Offline</span>
               ) : (
-                <span>0 In Session</span>
+                <span>{sessionsLoaded ? '0 In Session' : 'Session data unavailable'}</span>
               )}
             </div>
           </Card>
@@ -308,15 +325,15 @@ export const AdminDashboardPage: React.FC = () => {
               <Scale className="w-4 h-4 text-brand-cyan" />
             </div>
             <div className="text-2xl sm:text-3xl font-bold font-mono capitalize text-foreground">
-              {metrics?.closing.status === 'closed' || dailySummary?.closingStatus === 'closed' ? 'Closed' : 'Active'}
+              {metrics?.closing.status === 'closed' ? 'Closed' : 'Active'}
             </div>
             <div className="text-[11px] text-foreground-subtle flex items-center justify-between">
               <span>{kitchenOrders.length > 0 ? `${kitchenOrders.length} in kitchen` : 'Kitchen standby'}</span>
               <Badge
-                variant={metrics?.closing.status === 'closed' || dailySummary?.closingStatus === 'closed' ? 'success' : 'cyan'}
+                variant={metrics?.closing.status === 'closed' ? 'success' : 'cyan'}
                 className="text-[9px] py-0 px-1 font-mono uppercase"
               >
-                {metrics?.closing.status === 'closed' || dailySummary?.closingStatus === 'closed' ? 'Closed' : 'In Progress'}
+                {metrics?.closing.status === 'closed' ? 'Closed' : 'In Progress'}
               </Badge>
             </div>
           </Card>
@@ -422,7 +439,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="p-3.5 rounded-xl bg-status-success/10 border border-status-success/30 font-mono">
               <div className="text-xs text-status-success uppercase font-semibold">Available</div>
               <div className="text-2xl font-bold text-foreground mt-1">
-                {metrics?.stations.available ?? availableStationsCount}
+                {metrics?.isAvailable ? metrics.stations.available : stationsLoaded ? availableStationsCount : '—'}
               </div>
               <div className="text-[10px] text-foreground-subtle mt-0.5">Ready for walk-in</div>
             </div>
@@ -430,7 +447,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="p-3.5 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 font-mono">
               <div className="text-xs text-brand-cyan uppercase font-semibold">Occupied</div>
               <div className="text-2xl font-bold text-foreground mt-1">
-                {metrics?.stations.occupied ?? activeSessions.length}
+                {metrics?.isAvailable ? metrics.stations.occupied : sessionsLoaded ? activeSessions.length : '—'}
               </div>
               <div className="text-[10px] text-foreground-subtle mt-0.5">Active sessions</div>
             </div>
@@ -438,15 +455,25 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="p-3.5 rounded-xl bg-status-warning/10 border border-status-warning/30 font-mono">
               <div className="text-xs text-status-warning uppercase font-semibold">Maint / Off</div>
               <div className="text-2xl font-bold text-foreground mt-1">
-                {metrics?.stations.maintenance ?? maintenanceStationsCount}
+                {metrics?.isAvailable ? metrics.stations.maintenance : stationsLoaded ? maintenanceStationsCount : '—'}
               </div>
               <div className="text-[10px] text-foreground-subtle mt-0.5">Hardware hold</div>
             </div>
           </div>
 
           <div className="text-xs text-foreground-subtle flex items-center justify-between border-t border-border/40 pt-3">
-            <span>Total registered bays: <strong>{metrics?.stations.total ?? stations.length}</strong></span>
-            <span>Floor utilization: <strong>{metrics?.stations.occupancyRate ?? 0}%</strong></span>
+            <span>
+              Total registered bays:{' '}
+              <strong>{metrics?.isAvailable ? metrics.stations.total : stationsLoaded ? stations.length : '—'}</strong>
+            </span>
+            <span>
+              Floor utilization:{' '}
+              <strong>
+                {metrics?.isAvailable
+                  ? metrics.stations.total > 0 ? `${metrics.stations.occupancyRate}%` : 'Not configured'
+                  : '—'}
+              </strong>
+            </span>
           </div>
         </Card>
       </div>
