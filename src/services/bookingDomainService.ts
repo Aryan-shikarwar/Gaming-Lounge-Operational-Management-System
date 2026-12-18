@@ -888,7 +888,7 @@ export async function cancelPendingBooking(
 
 export async function bypassPaymentAndConfirmBooking(
   bookingCode: string,
-  guestPhone?: string
+  _guestPhone?: string
 ): Promise<{ success: boolean; booking?: BookingDetails; message: string }> {
   // This helper is for local demo bookings only. It must never mark a real
   // database booking as paid: only a verified payment-provider webhook may do that.
