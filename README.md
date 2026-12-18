@@ -1,5 +1,7 @@
 # ArenaOS — Gaming Lounge Operational Management System
 
+**Live demo:** [ArenaOS demo](https://arenaos-lounge.vercel.app/)
+
 [![React](https://img.shields.io/badge/React-19-2563EB.svg?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev)
