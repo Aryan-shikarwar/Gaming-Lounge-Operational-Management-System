@@ -37,7 +37,7 @@ export const LoyaltyPreview: React.FC = () => {
   return (
     <Section background="gradient">
       <SectionHeading
-        badge="ESPL XP REWARDS"
+        badge="LOUNGE XP REWARDS"
         badgeVariant="gold"
         title="Play • Earn • Level Up • Redeem"
         subtitle="Every hour you game and every snack you order earns XP points. Turn your match time into free station extensions, food perks, and exclusive tournament entry."

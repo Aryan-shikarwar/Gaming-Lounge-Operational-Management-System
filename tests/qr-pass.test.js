@@ -93,12 +93,12 @@ function sha256Hex(msg) {
 
 test('Customer Ticket Rendering: Authoritative Pass Display', () => {
   // Pass contains branding, booking code, category, date, time, arrival instructions, directions, and support
-  assert.ok(CONFIRMED_PASS.includes('ESPL DIGITAL PASS'), 'Must display ESPL branding');
+  assert.ok(CONFIRMED_PASS.includes('LOUNGE DIGITAL PASS'), 'Must display lounge pass branding');
   assert.ok(CONFIRMED_PASS.includes('currentBooking.categoryName'), 'Must display experience category');
   assert.ok(CONFIRMED_PASS.includes('currentBooking.bookingCode'), 'Must display booking reference code');
   assert.ok(CONFIRMED_PASS.includes('currentBooking.guestName'), 'Must display player name');
   assert.ok(CONFIRMED_PASS.includes('formatINR(currentBooking.totalAmount)'), 'Must display total amount formatted');
-  assert.ok(CONFIRMED_PASS.includes('Scan at the ESPL lounge reception desk upon arrival'), 'Must provide clear arrival instructions');
+  assert.ok(CONFIRMED_PASS.includes('Scan at the lounge reception desk upon arrival'), 'Must provide clear arrival instructions');
   assert.ok(CONFIRMED_PASS.includes('Get Directions'), 'Must provide physical lounge directions option');
   assert.ok(CONFIRMED_PASS.includes('ESPL_BUSINESS_INFO.fullAddress'), 'Must include verified lounge address');
 });

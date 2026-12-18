@@ -52,7 +52,7 @@ export const MembershipPage: React.FC = () => {
         <SectionHeading
           badge="PASSES & SUBSCRIPTIONS"
           badgeVariant="gold"
-          title="ESPL Membership & Pre-paid Passes"
+          title="Lounge Memberships & Pre-paid Passes"
           subtitle="Frequent players save on hourly console and pool time with prepaid multi-hour passes and monthly club memberships."
         />
 

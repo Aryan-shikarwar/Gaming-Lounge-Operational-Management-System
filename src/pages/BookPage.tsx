@@ -434,9 +434,9 @@ export const BookPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border/60 pb-6">
             <div>
               <SectionHeading
-                badge="ESPL LOUNGE PASS"
+                badge="LOUNGE RESERVATION PASS"
                 title="Reserve Your Station"
-                subtitle="Book high-performance PlayStation 5, PlayStation 4, and tournament pool table sessions at ESPL Flagship Lounge."
+                subtitle="Book high-performance PlayStation 5, PlayStation 4, and tournament pool table sessions with real-time bay allocation."
               />
             </div>
 
@@ -634,7 +634,7 @@ export const BookPage: React.FC = () => {
                         Step 1: Choose Your Experience
                       </h3>
                       <p className="text-xs text-foreground-subtle mt-1">
-                        Authoritative live database pricing for ESPL Flagship lounge stations.
+                        Authoritative live pricing for lounge console bays and tournament pool tables.
                       </p>
                     </div>
                     {isLoadingEntities && (
@@ -1297,7 +1297,7 @@ export const BookPage: React.FC = () => {
 
                   {/* Loyalty XP Preview Badge */}
                   <div className="flex justify-between items-center pt-1">
-                    <span className="text-xs text-foreground-subtle">Estimated ESPL Loyalty XP:</span>
+                    <span className="text-xs text-foreground-subtle">Estimated Lounge Loyalty XP:</span>
                     <XpPreviewBadge amount={estimatedPrice.totalAmount} />
                   </div>
 

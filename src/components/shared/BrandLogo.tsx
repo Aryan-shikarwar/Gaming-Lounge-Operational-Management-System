@@ -15,7 +15,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className, showSubtitle = 
         'group inline-flex items-center gap-3 transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan rounded-lg p-1 -m-1',
         className
       )}
-      aria-label="ESPL Home - Esports, Pool Lounge & Snack Bar"
+      aria-label="ArenaOS Home - Gaming Lounge Operational Management System"
     >
       {/* Brand Icon */}
       <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-surface-elevated border border-white/[0.12] flex items-center justify-center overflow-hidden shadow-sm group-hover:border-white/[0.25] group-hover:bg-surface-hover transition-all">
@@ -40,7 +40,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ className, showSubtitle = 
       {/* Brand Text */}
       <div className="flex flex-col text-left">
         <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white font-display leading-none">
-          ESPL
+          ArenaOS
         </span>
         {showSubtitle && (
           <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400 tracking-wider uppercase mt-1 leading-none">

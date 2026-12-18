@@ -25,10 +25,10 @@ export const CommunitySection: React.FC = () => {
   return (
     <Section background="surface">
       <SectionHeading
-        badge="THE ESPL STANDARD"
+        badge="PLATFORM STANDARD"
         badgeVariant="blue"
-        title="Built for Esports & Competitive Players"
-        subtitle="We built ESPL to deliver an authentic, elevated gaming lounge where players of all skill levels feel right at home."
+        title="Built for Esports Lounges & Players"
+        subtitle="Engineered for any modern gaming cafe or cue-sports venue to deliver seamless bookings, sanitized hardware, and fast kitchen-to-bay service."
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">

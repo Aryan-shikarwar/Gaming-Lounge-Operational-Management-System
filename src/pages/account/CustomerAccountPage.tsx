@@ -82,7 +82,7 @@ export const CustomerAccountPage: React.FC = () => {
       showToast({
         type: 'success',
         title: 'Account Verified',
-        message: 'Your email address has been verified successfully. Welcome to ESPL!'
+        message: 'Your email address has been verified successfully. Welcome to ArenaOS!'
       });
       setSearchParams((prev) => {
         const next = new URLSearchParams(prev);
@@ -203,7 +203,7 @@ export const CustomerAccountPage: React.FC = () => {
     showToast({
       type: 'info',
       title: 'Signed Out',
-      message: 'You have been signed out of your ESPL account.'
+      message: 'You have been signed out of your lounge account.'
     });
     navigate('/');
   };
@@ -255,7 +255,7 @@ export const CustomerAccountPage: React.FC = () => {
           <Gamepad2 className="w-6 h-6 text-brand-primary animate-pulse" />
         </div>
         <p className="text-xs font-mono uppercase tracking-widest text-brand-cyan">
-          Loading ESPL Dashboard...
+          Loading Lounge Dashboard...
         </p>
       </div>
     );
@@ -269,7 +269,7 @@ export const CustomerAccountPage: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-sans uppercase tracking-widest text-slate-400 font-semibold">
-                ESPL Gamer Command Center
+                Gamer Command Center
               </span>
               <Badge variant="blue" className="text-[10px] uppercase font-sans">
                 {profile?.role || 'customer'}
@@ -693,7 +693,7 @@ export const CustomerAccountPage: React.FC = () => {
                   No Active Session
                 </h3>
                 <p className="text-xs text-foreground-muted">
-                  You do not currently have a session checked in or running at ESPL.
+                  You do not currently have a session checked in or running at the lounge.
                 </p>
               </div>
               <Link to="/book">
@@ -927,7 +927,7 @@ export const CustomerAccountPage: React.FC = () => {
       )}
 
       {/* TAB 4: XP & REWARDS DASHBOARD */}
-      {/* Rewards are being configured. Keep earning XP at ESPL */}
+      {/* Rewards are being configured. Keep earning XP at the lounge */}
       {activeTab === 'loyalty' && (
         <AccountLoyaltyTab
           loyalty={loyalty}

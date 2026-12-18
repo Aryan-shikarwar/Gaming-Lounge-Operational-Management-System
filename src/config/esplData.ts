@@ -1,8 +1,8 @@
 /**
- * ESPL Platform Authoritative Client Configuration & Content Data Layer
- * 
- * NOTE: This data layer provides verified client-provided business data and structured
- * fallbacks. In later phases, dynamic overrides will load directly from Supabase.
+ * Gaming Lounge Platform — Configurable Venue & Content Data Layer
+ *
+ * NOTE: Provides structured default catalog & template configuration for any gaming lounge.
+ * In connected mode, dynamic overrides load directly from Supabase `business_settings`.
  */
 
 export interface PricingOption {
@@ -75,6 +75,7 @@ export const ESPL_GAMES = ESPL_SUPPORTED_TITLES;
 
 export interface BusinessInfo {
   name: string;
+  venueName: string;
   tagline: string;
   fullAddress: string;
   addressLines: string[];
@@ -90,6 +91,7 @@ export interface BusinessInfo {
   isPhoneConfirmed: boolean;
   emailDisplay: string;
   isEmailConfirmed: boolean;
+  instagramHandle: string;
   socials: {
     instagram: string;
     discord: string;
@@ -120,32 +122,36 @@ export interface OfferConfig {
 }
 
 export const ESPL_BUSINESS_INFO: BusinessInfo = {
-  name: 'ESPL',
+  name: 'ArenaOS',
+  venueName: 'Flagship Gaming Lounge',
   tagline: 'Esports • Pool Lounge • Snack Bar',
-  fullAddress: 'ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004',
+  fullAddress: 'Suite 200, Central Gaming Hub, Tech District, Metro City 100001',
   addressLines: [
-    'ESPL Flagship Lounge, 2nd Floor',
+    'Flagship Gaming Lounge, Level 2',
     'Central Gaming Hub, Tech District',
-    'City Center, Metro 831004'
+    'Metro City 100001'
   ],
-  landmark: 'Near Central Esports Arena, Tech District',
+  landmark: 'Central Transit & Esports Plaza',
   city: 'Metro City',
-  state: 'Tech Hub',
-  pincode: '831004',
-  googleMapsQuery: 'ESPL Flagship Lounge, Central Gaming Hub, Tech District',
-  googleMapsUrl: 'https://maps.google.com/?q=ESPL+Flagship+Lounge+Central+Gaming+Hub',
+  state: 'Tech District',
+  pincode: '100001',
+  googleMapsQuery: 'Central Gaming Hub, Tech District',
+  googleMapsUrl: 'https://maps.google.com/?q=Central+Gaming+Hub+Tech+District',
   openingHoursDisplay: 'Open Daily: 11:00 AM – 11:00 PM',
   isHoursConfirmed: true,
-  phoneDisplay: '+91 98765 43210',
+  phoneDisplay: '+1 (555) 010-4820',
   isPhoneConfirmed: true,
-  emailDisplay: 'contact@espl-lounge.com',
+  emailDisplay: 'hello@arenaos-lounge.example',
   isEmailConfirmed: true,
+  instagramHandle: '@arenaos.lounge',
   socials: {
-    instagram: 'https://instagram.com/esports_lounge',
-    discord: 'https://discord.gg/espl',
+    instagram: 'https://instagram.com/arenaos.lounge',
+    discord: 'https://discord.gg/arenaos',
     whatsapp: '#'
   }
 };
+
+export const LOUNGE_BUSINESS_INFO = ESPL_BUSINESS_INFO;
 
 export const ESPL_EXPERIENCES: StationExperience[] = [
   {
@@ -376,7 +382,7 @@ export const ESPL_TOURNAMENTS_PLACEHOLDER: TournamentItem[] = [
   },
   {
     id: 't-8ball-pool',
-    title: 'ESPL 8-Ball Master Series',
+    title: '8-Ball Master Series',
     game: 'Tournament Slate Pool',
     format: 'Race to 3 Frames',
     dateStatus: 'Weekend Evening Bracket',
@@ -390,7 +396,7 @@ export const ESPL_TOURNAMENTS_PLACEHOLDER: TournamentItem[] = [
 export const ESPL_OFFERS_PLACEHOLDER: OfferConfig[] = [
   {
     id: 'welcome-squad',
-    code: 'WELCOME-ESPL',
+    code: 'WELCOME-LOUNGE',
     title: 'Squad Power Hour',
     description: 'Special introductory combo offers for multi-hour console & pool sessions. Managed dynamically via lounge admin.',
     discountBadge: 'DYNAMIC PROMO',
@@ -411,9 +417,11 @@ export const ESPL_OFFERS_PLACEHOLDER: OfferConfig[] = [
 export const ESPL_NAV_LINKS = [
   { label: 'Experiences', href: '/games' },
   { label: 'Pricing', href: '/pricing' },
-  { label: 'Gamer Chow', href: '/food' },
+  { label: 'Snack Bar', href: '/food' },
   { label: 'Tournaments', href: '/tournaments' },
-  { label: 'ESPL XP', href: '/rewards' },
+  { label: 'Lounge XP', href: '/rewards' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' }
 ];
+
+export const LOUNGE_NAV_LINKS = ESPL_NAV_LINKS;

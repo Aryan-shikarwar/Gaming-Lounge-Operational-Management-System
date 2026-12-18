@@ -105,10 +105,10 @@ test('Backend Foundation: Seed Data contains Exact Authoritative ESPL Pricing', 
   assert.ok(seedSql.includes("'Steering Wheel Rig'") && seedSql.includes("50.00"), 'Steering wheel must be ₹50');
 });
 
-test('Backend Foundation: Seed Data contains Authoritative 12 Menu Items & Jamshedpur Identity', () => {
+test('Backend Foundation: Seed Data contains Authoritative 13 Menu Items & Configurable Venue Identity', () => {
   const seedSql = fs.readFileSync(path.join(MIGRATIONS_DIR, '20261007000002_seed_data.sql'), 'utf-8');
 
-  // Check 12 Menu Items
+  // Check 13 Menu Items
   const authoritativeMenuItems = [
     { name: 'Respawn Burger & Fries', price: '140.00' },
     { name: 'OP Burger & Fries', price: '160.00' },
@@ -132,10 +132,10 @@ test('Backend Foundation: Seed Data contains Authoritative 12 Menu Items & Jamsh
     );
   }
 
-  // Check verified Instagram handle and physical address
-  assert.ok(seedSql.includes('@esplounge.jsr'), 'Seed data must include verified Instagram handle');
-  assert.ok(seedSql.includes('Shivam Complex'), 'Seed data must include Shivam Complex address');
-  assert.ok(seedSql.includes('831004'), 'Seed data must include pin code 831004');
+  // Check configurable venue identity keys in business_settings seed
+  assert.ok(seedSql.includes("'venue_identity'"), 'Seed data must include venue_identity key');
+  assert.ok(seedSql.includes("'instagram'"), 'Seed data must include configurable instagram handle');
+  assert.ok(seedSql.includes("'pincode'"), 'Seed data must include configurable pincode');
 });
 
 test('Backend Foundation: Storage Buckets Migration covers All Required Asset Types', () => {

@@ -94,7 +94,10 @@ export const AdminDashboardPage: React.FC = () => {
   }, [currentBusinessDate]);
 
   useEffect(() => {
-    void loadMetrics();
+    const timer = setTimeout(() => {
+      void loadMetrics();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [loadMetrics]);
 
   // Derived metrics and display values

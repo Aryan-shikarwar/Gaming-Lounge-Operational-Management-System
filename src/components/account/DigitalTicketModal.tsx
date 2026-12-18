@@ -4,6 +4,7 @@ import { QrCodeView } from '../ui/QrCodeView';
 import { Badge } from '../ui/Badge';
 import { formatDateDisplay, formatTimeDisplay } from '../../lib/utils';
 import type { CustomerBookingRecord } from '../../services/customerAccountService';
+import { ESPL_BUSINESS_INFO } from '../../config/esplData';
 
 export interface DigitalTicketModalProps {
   isOpen: boolean;
@@ -51,7 +52,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
           <div className="border-b border-border/60 pb-4">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-widest text-brand-cyan font-semibold">
-                ESPL VERIFIED PASS
+                LOUNGE VERIFIED PASS
               </span>
               <Badge variant={isCheckedIn ? 'blue' : 'success'} className="font-mono text-xs">
                 {isCheckedIn ? 'IN SESSION' : 'VALID PASS'}
@@ -135,10 +136,10 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
               <span className="text-white font-medium">
                 {booking.checkIn?.stationName
                   ? `Assigned: ${booking.checkIn.stationName}`
-                  : 'Station will be assigned by ESPL staff'}
+                  : 'Station will be assigned by lounge staff'}
               </span>
               <p className="text-[11px] text-foreground-subtle mt-0.5">
-                ESPL Flagship Lounge, Central Gaming Hub, Tech District
+                {ESPL_BUSINESS_INFO.venueName}, {ESPL_BUSINESS_INFO.addressLines[1]}
               </p>
             </div>
           </div>

@@ -108,7 +108,7 @@ All automated tests execute via Node.js native test runner (`node --test tests/*
 10. **J. Payment Pending Boundary State:** Verifies clean `gateway_pending` handoff descriptor with zero fake payment success.
 11. **K. Payment Failure State:** Verifies rejection of client-side payment self-certification; server webhook required.
 12. **L. Confirmation State:** Verifies confirmed pass view is rendered strictly when backend reports `status === 'confirmed'`.
-13. **M. Ticket Presentation & Arrival Instructions:** Verifies official physical address (Shivam Complex, Dhobi Mor, Birsanagar 831004) and 10-minute early arrival instruction.
+13. **M. Ticket Presentation & Arrival Instructions:** Verifies configurable venue address from `LOUNGE_BUSINESS_INFO` / `ESPL_BUSINESS_INFO` and 10-minute early arrival instruction.
 14. **N. QR Code Presentation:** Generates valid high-contrast base64 vector QR matrix for opaque ticket token payload.
 15. **O. Zero Fake Payment Success:** Verifies that payment boundary service contains zero client-side confirmation or auto-paid mutations.
 16. **P. Security Boundaries:** Verifies QR payload guard rejects embedding customer emails, phone numbers, or private API secrets.

@@ -105,7 +105,7 @@ test('Customers are strictly forbidden from Admin Panel (403)', () => {
   // Customer role triggers 403 Access Forbidden screen
   assert.match(ADMIN_GUARD, /403 — Access Forbidden/);
   assert.match(ADMIN_GUARD, /registered as a <span className="font-mono text-brand-cyan font-bold">customer<\/span>/);
-  assert.match(ADMIN_GUARD, /Access to the ESPL Business Control Center is prohibited/);
+  assert.match(ADMIN_GUARD, /Access to the Lounge Business Control Center is prohibited/);
   // Navigation guard does not allow customer
   assert.ok(!ADMIN_GUARD.includes("requiredRoles = ['customer']"));
 });

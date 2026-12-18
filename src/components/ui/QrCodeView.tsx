@@ -134,7 +134,7 @@ export const QrCodeView: React.FC<QrCodeViewProps> = ({
         )}
 
         <p className="text-[11px] text-foreground-subtle max-w-xs leading-relaxed">
-          Present this pass to the gaming master at the ESPL lounge counter for one-time station allocation.
+          Present this pass to the staff member at the lounge counter for one-time station allocation.
         </p>
       </div>
     </div>

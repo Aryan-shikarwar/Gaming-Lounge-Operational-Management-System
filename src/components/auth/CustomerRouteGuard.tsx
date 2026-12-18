@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Shield, Lock, ArrowRight, UserPlus, LogIn } from 'lucide-react';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuth, enterPreviewRole } from '../../hooks/useAuth';
+import { isSupabaseConfigured } from '../../lib/supabase/client';
 import { Button } from '../ui/Button';
 import { AuthModal } from './AuthModal';
 
@@ -23,7 +24,7 @@ export const CustomerRouteGuard: React.FC<CustomerRouteGuardProps> = ({ children
         </div>
         <div className="text-center space-y-1">
           <p className="text-xs font-mono tracking-widest uppercase text-brand-cyan font-bold">
-            ESPL VERIFICATION
+            LOUNGE VERIFICATION
           </p>
           <p className="text-sm text-foreground-muted">Checking customer authentication...</p>
         </div>
@@ -49,7 +50,7 @@ export const CustomerRouteGuard: React.FC<CustomerRouteGuardProps> = ({ children
               Sign In to View Your Account
             </h2>
             <p className="text-xs text-foreground-muted leading-relaxed">
-              Track your upcoming reservations, access cryptographically verified digital passes, monitor live gaming sessions, and view your earned ESPL XP.
+              Track your upcoming reservations, access cryptographically verified digital passes, monitor live gaming sessions, and view your earned Lounge XP.
             </p>
           </div>
 
@@ -77,6 +78,16 @@ export const CustomerRouteGuard: React.FC<CustomerRouteGuardProps> = ({ children
               <UserPlus className="w-4 h-4" />
               <span>Create New Gamer Account</span>
             </Button>
+
+            {!isSupabaseConfigured() && (
+              <Button
+                variant="outline"
+                className="w-full py-2.5 text-xs font-semibold border-amber-500/40 text-amber-300 hover:bg-amber-500/10"
+                onClick={() => enterPreviewRole('customer')}
+              >
+                Explore Gamer Portal (Preview Sandbox)
+              </Button>
+            )}
           </div>
 
           <div className="pt-4 border-t border-border/40 flex items-center justify-between text-xs text-foreground-subtle">

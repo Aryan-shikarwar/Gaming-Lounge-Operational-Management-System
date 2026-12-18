@@ -588,16 +588,16 @@ test('21. Explicit Secure search_path Configured on All SECURITY DEFINER Functio
   }
 });
 
-// 22. Check-in rules documented as pending client confirmation
-test('22. Check-in Settings Documented as Pending Client Confirmation', () => {
+// 22. Check-in rules documented as configurable per venue
+test('22. Check-in Settings Documented as Configurable Per Venue', () => {
   const sql = fs.readFileSync(MIGRATION_04, 'utf-8');
   assert.ok(
-    sql.includes("'status', '[TO BE CONFIRMED BY CLIENT]'"),
-    'Check-in rules in business_settings must be explicitly marked [TO BE CONFIRMED BY CLIENT]'
+    sql.includes("'status', 'CONFIGURABLE'"),
+    'Check-in rules in business_settings must be explicitly marked CONFIGURABLE'
   );
   assert.ok(
-    sql.includes('Configurable check-in operational parameters [TO BE CONFIRMED BY CLIENT]'),
-    'Check-in rules description must note pending confirmation'
+    sql.includes('Configurable check-in operational parameters'),
+    'Check-in rules description must note configurable parameters'
   );
 });
 

@@ -262,7 +262,7 @@ export const FoodPage: React.FC = () => {
             Fast Kitchen-to-Station & Counter Service
           </h3>
           <p className="text-sm text-foreground-muted leading-relaxed">
-            Order directly to your gaming bay or counter. All food orders are freshly prepared in the ESPL snack bar kitchen and settled at the desk upon pickup.
+            Order directly to your gaming bay or counter. All food orders are freshly prepared in the lounge snack bar kitchen and settled at the desk upon pickup.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             {itemCount > 0 && (

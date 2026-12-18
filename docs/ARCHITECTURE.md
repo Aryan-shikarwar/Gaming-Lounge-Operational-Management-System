@@ -1,8 +1,8 @@
 # PROJECT ARCHITECTURE & SYSTEM DESIGN
 ## ESPL — Esports | Pool Lounge | Snack Bar
 **Document Version:** 1.0.0  
-**Status:** Approved Architectural Blueprint  
-**Location:** 2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004
+**Status:** Platform Architectural Blueprint  
+**Scope:** Multi-Venue Gaming Lounge Operational Management System
 
 ---
 

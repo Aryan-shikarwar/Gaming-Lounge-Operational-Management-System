@@ -28,7 +28,7 @@ export const TournamentPreview: React.FC = () => {
               <CardTitle className="text-lg">{t.title}</CardTitle>
               <p className="text-xs font-medium text-indigo-300 mt-1">{t.game}</p>
               <CardDescription className="text-xs text-slate-300 mt-2">
-                Community tournament hosted at ESPL Lounge. Verified brackets and official prizes.
+                Community tournament hosted with verified brackets, match seeding, and live leaderboards.
               </CardDescription>
             </CardHeader>
 

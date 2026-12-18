@@ -1,14 +1,14 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
-## ESPL — Esports | Pool Lounge | Snack Bar
+## ArenaOS — Gaming Lounge Operational Management System
 **Document Version:** 1.0.0  
-**Status:** Approved Product Specification  
-**Location:** 2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004
+**Status:** Platform Specification  
+**Scope:** Multi-Venue Configurable Gaming Lounge, Pool Club & Snack Bar Platform
 
 ---
 
 ## 1. Product Vision & Value Proposition
 
-ESPL is a premier hospitality and competitive gaming sanctuary in Jamshedpur, Jharkhand. The platform elevates the physical gaming lounge experience into a seamless digital product. 
+ArenaOS is a full-stack hospitality and competitive gaming operational platform built for modern gaming lounges, cue sports clubs, and snack bars. It transforms physical lounge operations into a seamless digital product.
 
 ### Core Business Objectives:
 1. **Acquire & Convert:** Turn casual visitors into booked players through effortless station selection and transparent pricing.
@@ -35,7 +35,7 @@ ESPL is a premier hospitality and competitive gaming sanctuary in Jamshedpur, Jh
 ### Module 1: Premium Public-Facing Website
 * **1.1 Hero Experience:** Immersive dark-aesthetic brand showcase featuring authentic lounge vibe, clear tagline, live operational status badge (Open / Busy / Closed), and quick CTAs ("Book a Station", "Explore Menu", "Upcoming Tournaments").
 * **1.2 Atmosphere Showcase:** Interactive highlights for Console Zone (PS5/PS4), Cue Sports (Pool), and Gamer Chow (Snack Bar).
-* **1.3 Local Discovery:** Interactive location card with address, landmark references (near Vidya Bharati Chinmaya Vidyalaya), opening hours, and one-tap Google Maps directions.
+* **1.3 Local Discovery:** Interactive location card with configurable address, landmark references, opening hours, and one-tap Google Maps directions.
 
 ### Module 2: Gaming & Service Catalogue
 * **2.1 Station Categories:** PlayStation 5, PlayStation 4, Tournament Pool.
@@ -84,7 +84,7 @@ ESPL is a premier hospitality and competitive gaming sanctuary in Jamshedpur, Jh
   8. *Payment Gateway Order:* Transition to `payment_pending`, initiating Indian gateway order.
   9. *Cryptographic Verification:* Backend verifies HMAC-SHA256 signature, amount, and currency; transitions to `confirmed`.
   10. *Digital Ticket Generation:* Unique high-entropy ticket and QR pass issued (`booking_tickets`).
-  11. *Lounge Arrival & QR Scan:* Staff scans QR pass at 2nd Floor Shivam Complex counter.
+  11. *Lounge Arrival & QR Scan:* Staff scans QR pass at the lounge reception counter.
   12. *Atomic Check-in:* System verifies pass, prevents double redemption, assigns physical hardware bay, and transitions to `checked_in`.
   13. *Active Session & Completion:* Session runs (`in_progress`) and concludes (`completed`), releasing station for sanitization.
 * **5.2 Booking State Machine (9 Explicit States):**
@@ -244,9 +244,9 @@ ESPL is a premier hospitality and competitive gaming sanctuary in Jamshedpur, Jh
 
 ## 4. Confirmed Client Data vs. Configurable Items
 
-### 4.1 Confirmed Client Data (Non-Negotiable Defaults)
-* **Brand Name:** ESPL — Esports | Pool Lounge | Snack Bar
-* **Physical Address:** 2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004.
+### 4.1 Configurable Venue Defaults
+* **Platform Name:** ArenaOS — Esports | Pool Lounge | Snack Bar
+* **Venue Address:** Configurable via `business_settings` / `src/config/esplData.ts` (default template: Level 2, Central Gaming Hub, Tech District, Metro City 100001).
 * **Base Console & Pool Rates:**
   * PS5: 30m = ₹70 | 1h = ₹120
   * PS4: 30m = ₹60 | 1h = ₹100

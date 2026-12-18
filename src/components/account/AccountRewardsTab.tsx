@@ -100,7 +100,7 @@ export const AccountRewardsTab: React.FC<AccountRewardsTabProps> = ({
             {lifetimeXp}
           </div>
           <p className="text-[11px] text-foreground-muted">
-            Lifetime status progression at ESPL.
+            Lifetime status progression across sessions.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export const AccountRewardsTab: React.FC<AccountRewardsTabProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold font-heading text-white">
-              ESPL Loyalty Store
+              Lounge Loyalty Store
             </h2>
             <p className="text-xs text-foreground-muted">
               Redeem your hard-earned match XP for verified treats and extra console minutes.
@@ -276,7 +276,7 @@ export const AccountRewardsTab: React.FC<AccountRewardsTabProps> = ({
             </div>
 
             <p className="text-[11px] text-foreground-subtle">
-              An opaque voucher code valid for 30 days will be credited to your account. Present this code at the ESPL counter to claim.
+              An opaque voucher code valid for 30 days will be credited to your account. Present this code at the lounge counter to claim.
             </p>
 
             <div className="flex items-center justify-end gap-3 pt-2">

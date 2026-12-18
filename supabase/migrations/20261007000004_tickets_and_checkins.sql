@@ -887,22 +887,22 @@ CREATE POLICY "Only staff and admins can view payment events"
 ON public.payment_events FOR SELECT
 USING (public.is_staff_or_admin());
 
--- 11. CONFIGURE CHECK-IN BUSINESS RULES IN SETTINGS (PENDING CLIENT CONFIRMATION)
+-- 11. CONFIGURE CHECK-IN BUSINESS RULES IN SETTINGS (CONFIGURABLE PER VENUE)
 INSERT INTO public.business_settings (key, value, description)
 VALUES (
     'checkin_rules',
     jsonb_build_object(
-        'status', '[TO BE CONFIRMED BY CLIENT]',
+        'status', 'CONFIGURABLE',
         'early_checkin_window_minutes', 15,
-        'early_checkin_note', 'Configurable preview default (15 min); pending ESPL client confirmation',
+        'early_checkin_note', 'Configurable default (15 min) per venue',
         'late_checkin_grace_minutes', 20,
-        'late_checkin_note', 'Configurable preview default (20 min); pending ESPL client confirmation',
+        'late_checkin_note', 'Configurable default (20 min) per venue',
         'buffer_turnover_minutes', 10,
-        'buffer_turnover_note', 'Configurable turnover buffer for station sanitization (10 min); pending ESPL client confirmation',
+        'buffer_turnover_note', 'Configurable turnover buffer for station sanitization (10 min) per venue',
         'qr_expiration_grace_minutes', 30,
-        'qr_expiration_note', 'Configurable grace period past session end for digital QR pass validity (30 min); pending ESPL client confirmation',
+        'qr_expiration_note', 'Configurable grace period past session end for digital QR pass validity (30 min) per venue',
         'allow_station_swap_at_checkin', true
     ),
-    'Configurable check-in operational parameters [TO BE CONFIRMED BY CLIENT]'
+    'Configurable check-in operational parameters'
 )
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;

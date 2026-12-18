@@ -23,7 +23,7 @@ import {
   ShoppingCart,
   Scale
 } from 'lucide-react';
-import { useAuth } from '../hooks/useAuth';
+import { useAuth, enterPreviewRole, exitPreviewRole, type PreviewRole } from '../hooks/useAuth';
 import { Badge } from '../components/ui/Badge';
 import { AdminRouteGuard } from '../components/admin/AdminRouteGuard';
 import { AdminErrorBoundary } from '../components/admin/AdminErrorBoundary';
@@ -31,7 +31,7 @@ import { cn } from '../lib/utils';
 import { isSupabaseConfigured } from '../lib/supabase/client';
 
 export const AdminLayout: React.FC = () => {
-  const { profile, role, isAdmin } = useAuth();
+  const { profile, role, isAdmin, isPreviewAuth } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -156,11 +156,11 @@ export const AdminLayout: React.FC = () => {
           <div className="p-5 border-b border-border/60 flex items-center justify-between">
             <Link to="/admin/dashboard" className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-primary flex items-center justify-center font-bold text-black font-mono text-sm shadow-md">
-                ES
+                AO
               </div>
               <div>
                 <div className="font-bold font-heading text-sm text-foreground tracking-wide">
-                  ESPL ADMIN
+                  ARENAOS ADMIN
                 </div>
                 <div className="text-[10px] font-mono text-brand-cyan uppercase tracking-wider font-semibold">
                   Control Center
@@ -173,15 +173,47 @@ export const AdminLayout: React.FC = () => {
             </Badge>
           </div>
 
-          {/* Preview Mode Staging Badge */}
+          {/* Preview Mode Staging Badge & RBAC Role Switcher */}
           {!isSupabaseConfigured() && (
             <div
               role="status"
               aria-label="Admin Control Center operating in Preview Mode with demo data"
-              className="px-4 py-2 bg-amber-500/10 border-b border-amber-500/20 text-[11px] font-mono text-amber-300 flex items-center gap-2"
+              className="px-4 py-2.5 bg-amber-500/10 border-b border-amber-500/20 text-[11px] font-mono text-amber-300 space-y-2"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" aria-hidden="true" />
-              <span className="font-semibold">Preview Mode — Demo Data</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse shrink-0" aria-hidden="true" />
+                  <span className="font-semibold">Preview Mode</span>
+                </div>
+                {isPreviewAuth && (
+                  <button
+                    type="button"
+                    onClick={exitPreviewRole}
+                    className="text-[10px] underline hover:text-white"
+                  >
+                    Exit
+                  </button>
+                )}
+              </div>
+              {isPreviewAuth && (
+                <div className="flex items-center gap-1 flex-wrap">
+                  {(['admin', 'staff', 'kitchen'] as PreviewRole[]).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => enterPreviewRole(r)}
+                      className={cn(
+                        'px-1.5 py-0.5 rounded text-[9px] uppercase border transition-colors',
+                        role === r
+                          ? 'bg-amber-400 text-black font-bold border-amber-400'
+                          : 'border-amber-500/30 text-amber-300 hover:bg-amber-500/20'
+                      )}
+                    >
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -274,9 +306,9 @@ export const AdminLayout: React.FC = () => {
         <header className="lg:hidden sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-border/80 px-4 py-3 flex items-center justify-between">
           <Link to="/admin/dashboard" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-brand-cyan flex items-center justify-center font-bold text-black font-mono text-xs">
-              ES
+              AO
             </div>
-            <span className="font-bold font-heading text-sm text-foreground">ESPL ADMIN</span>
+            <span className="font-bold font-heading text-sm text-foreground">ARENAOS ADMIN</span>
           </Link>
 
           <div className="flex items-center gap-2">

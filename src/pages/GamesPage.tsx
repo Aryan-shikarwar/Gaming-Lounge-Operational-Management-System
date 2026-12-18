@@ -215,7 +215,7 @@ export const GamesPage: React.FC = () => {
             <Info className="w-4 h-4 text-brand-cyan shrink-0 mt-0.5" />
             <div>
               <span className="font-semibold text-foreground">Catalogue Verification Notice: </span>
-              Titles shown represent supported competitive and co-op games in the ESPL lounge catalog. Physical console disc and digital installation on specific individual station bays are verified at the check-in desk upon arrival.
+              Titles shown represent supported competitive and co-op games in the lounge catalog. Physical console disc and digital installation on specific individual station bays are verified at the check-in desk upon arrival.
             </div>
           </div>
 
@@ -379,7 +379,7 @@ export const GamesPage: React.FC = () => {
                       {game.title}
                     </h4>
                     <p className="text-xs text-foreground-subtle line-clamp-2 leading-relaxed">
-                      {game.description || `${game.tag} multiplayer game available at ESPL console bays.`}
+                      {game.description || `${game.tag} multiplayer game available at lounge console bays.`}
                     </p>
                   </div>
 
@@ -456,7 +456,7 @@ export const GamesPage: React.FC = () => {
                 Gameplay Overview & Highlights
               </h5>
               <p className="text-foreground-subtle text-xs leading-relaxed">
-                {activeGameModal.description || 'Experience intense next-gen console gaming on dedicated 4K displays with DualSense wireless controllers at ESPL.'}
+                {activeGameModal.description || 'Experience intense next-gen console gaming on dedicated 4K displays with DualSense wireless controllers.'}
               </p>
             </div>
 

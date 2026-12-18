@@ -51,7 +51,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         if (res.error) {
           setErrorMsg(res.error.message);
         } else {
-          setSuccessMsg('Signed in successfully! Loading your ESPL dashboard...');
+          setSuccessMsg('Signed in successfully! Loading your lounge dashboard...');
           setTimeout(() => {
             onSuccess?.();
             onClose();
@@ -130,10 +130,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* Header */}
           <div className="space-y-1 text-center sm:text-left">
             <div className="text-[11px] font-mono uppercase tracking-widest text-brand-cyan font-semibold">
-              ESPL MEMBER ACCESS
+              LOUNGE MEMBER ACCESS
             </div>
             <h2 id="auth-modal-title" className="text-2xl font-bold font-heading text-white">
-              {mode === 'signin' && 'Sign in to ESPL'}
+              {mode === 'signin' && 'Sign in to ArenaOS'}
               {mode === 'signup' && 'Create Gamer Account'}
               {mode === 'forgot' && 'Reset Password'}
             </h2>

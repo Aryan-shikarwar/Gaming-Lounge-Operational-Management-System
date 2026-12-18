@@ -25,8 +25,10 @@ function getSafeEnv() {
   return { url, key };
 }
 
-test('Live Supabase Connection: Can read pricing tiers from live database', async () => {
-  const credentials = getSafeEnv();
+const credentials = getSafeEnv();
+const liveSkip = !credentials ? 'Live Supabase credentials not configured in .env' : false;
+
+test('Live Supabase Connection: Can read pricing tiers from live database', { skip: liveSkip }, async () => {
   assert.ok(credentials, 'Local .env must be configured with live credentials');
 
   const supabase = createClient(credentials.url, credentials.key);
@@ -39,8 +41,7 @@ test('Live Supabase Connection: Can read pricing tiers from live database', asyn
   assert.ok(Array.isArray(data) && data.length >= 6, 'Must read at least 6 live pricing tiers');
 });
 
-test('Live Supabase Connection: Can read menu items from live database', async () => {
-  const credentials = getSafeEnv();
+test('Live Supabase Connection: Can read menu items from live database', { skip: liveSkip }, async () => {
   assert.ok(credentials, 'Local .env must be configured with live credentials');
 
   const supabase = createClient(credentials.url, credentials.key);
@@ -53,8 +54,7 @@ test('Live Supabase Connection: Can read menu items from live database', async (
   assert.ok(Array.isArray(data) && data.length >= 12, 'Must read at least 12 live menu items');
 });
 
-test('Live Supabase Connection: Can read business settings from live database', async () => {
-  const credentials = getSafeEnv();
+test('Live Supabase Connection: Can read business settings from live database', { skip: liveSkip }, async () => {
   assert.ok(credentials, 'Local .env must be configured with live credentials');
 
   const supabase = createClient(credentials.url, credentials.key);
@@ -67,8 +67,7 @@ test('Live Supabase Connection: Can read business settings from live database', 
   assert.ok(Array.isArray(data) && data.length >= 1, 'Must read live business settings');
 });
 
-test('Live Supabase Connection: Can read station categories from live database', async () => {
-  const credentials = getSafeEnv();
+test('Live Supabase Connection: Can read station categories from live database', { skip: liveSkip }, async () => {
   assert.ok(credentials, 'Local .env must be configured with live credentials');
 
   const supabase = createClient(credentials.url, credentials.key);

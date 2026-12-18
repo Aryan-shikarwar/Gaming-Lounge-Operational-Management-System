@@ -290,7 +290,7 @@ export const AdminClosingPage: React.FC = () => {
             Daily Closing & Cash Balancing
           </h1>
           <p className="text-xs text-foreground-subtle mt-1">
-            Authoritative sales summaries, shift handovers, and cash drawer reconciliation for ESPL lounge.
+            Authoritative sales summaries, shift handovers, and cash drawer reconciliation for your gaming lounge.
           </p>
         </div>
 

@@ -30,7 +30,7 @@ export const AccountMembershipTab: React.FC<AccountMembershipTabProps> = ({
       {/* Active Membership Status Card */}
       <div>
         <h2 className="text-xl font-bold font-heading text-white mb-1">
-          ESPL PRO & Pass Standing
+          Lounge PRO & Pass Standing
         </h2>
         <p className="text-xs text-foreground-muted mb-4">
           Pre-paid gaming bundles and lounge club membership status.
@@ -104,7 +104,7 @@ export const AccountMembershipTab: React.FC<AccountMembershipTabProps> = ({
             Available Pass & Membership Options
           </h2>
           <p className="text-xs text-foreground-muted">
-            Official pass plans configured by ESPL lounge management.
+            Official pass plans configured by lounge management.
           </p>
         </div>
 

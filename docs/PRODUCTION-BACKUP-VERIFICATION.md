@@ -6,9 +6,8 @@
 This report records read-only inspection only. No backup, restore, project setting,
 database object, or production record was changed.
 
-Evidence was inspected for Supabase project `ecjxhqwncgdayuyxjafh` on
-2026-11-19. The local backup inventory is
-[backup_inventory.json](./production-evidence/20261119T124631+0530/backup_inventory.json).
+Evidence was inspected for the target Supabase project (`<supabase-project-ref>`) on
+2026-11-19 against the local backup inventory snapshot (private raw evidence removed from public repository).
 
 ## Verification results
 

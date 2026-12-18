@@ -112,7 +112,7 @@ function getFallbackCategoryName(categoryId: string, slug?: string): string {
   if (slug === 'ps5' || categoryId.toLowerCase().includes('ps5')) return 'PlayStation 5 Lounge';
   if (slug === 'ps4' || categoryId.toLowerCase().includes('ps4')) return 'PlayStation 4 Arena';
   if (slug === 'pool' || categoryId.toLowerCase().includes('pool')) return 'Tournament Pool Table';
-  return 'ESPL Gaming Session';
+  return 'Lounge Gaming Session';
 }
 
 /**
@@ -442,7 +442,7 @@ export function resolveActiveSession(
       const remainingMinutes = Math.max(0, Math.round((endMs - nowMs) / (60 * 1000)));
       const progressPercent = Math.min(100, Math.max(0, Math.round((elapsedMinutes / totalMinutes) * 100)));
 
-      let stationDisplay = 'Station will be assigned by ESPL staff';
+      let stationDisplay = 'Station will be assigned by lounge staff';
       if (b.checkIn?.stationName) {
         stationDisplay = b.checkIn.stationName;
       } else if (b.ticket?.assignedResourceId) {

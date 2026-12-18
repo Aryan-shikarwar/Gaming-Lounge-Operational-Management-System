@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuth, enterPreviewRole } from '../../hooks/useAuth';
+import { isSupabaseConfigured } from '../../lib/supabase/client';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { ShieldAlert, RefreshCw, Lock } from 'lucide-react';
@@ -42,12 +43,22 @@ export const AdminRouteGuard: React.FC<AdminRouteGuardProps> = ({
           </div>
           <h2 className="text-lg font-bold font-heading text-foreground">Staff Login Required</h2>
           <p className="text-xs text-foreground-subtle leading-relaxed">
-            Administrative and operational portals are restricted to authorized ESPL team members.
+            Administrative and operational portals are restricted to authorized lounge team members.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-col gap-2">
             <Button variant="primary" size="sm" onClick={() => setAuthModalOpen(true)}>
               Sign In to Staff Account
             </Button>
+            {!isSupabaseConfigured() && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => enterPreviewRole('admin')}
+                className="border-amber-500/40 text-amber-300 hover:bg-amber-500/10"
+              >
+                Explore Admin Control Center (Preview Sandbox)
+              </Button>
+            )}
           </div>
         </Card>
         <AuthModal
@@ -72,7 +83,7 @@ export const AdminRouteGuard: React.FC<AdminRouteGuardProps> = ({
           </div>
           <h2 className="text-lg font-bold font-heading text-foreground">403 — Access Forbidden</h2>
           <p className="text-xs text-foreground-subtle leading-relaxed">
-            Your account ({user?.email}) is registered as a <span className="font-mono text-brand-cyan font-bold">customer</span>. Access to the ESPL Business Control Center is prohibited.
+            Your account ({user?.email}) is registered as a <span className="font-mono text-brand-cyan font-bold">customer</span>. Access to the Lounge Business Control Center is prohibited.
           </p>
           <div className="pt-2">
             <Button variant="outline" size="sm" onClick={() => (window.location.href = '/')}>
@@ -97,7 +108,7 @@ export const AdminRouteGuard: React.FC<AdminRouteGuardProps> = ({
           </div>
           <h2 className="text-lg font-bold font-heading text-foreground">Restricted Module</h2>
           <p className="text-xs text-foreground-subtle leading-relaxed">
-            Your role (<span className="font-mono text-brand-cyan font-semibold">{userRole}</span>) does not have permission to view or modify this configuration module. Please contact an ESPL Owner or Administrator.
+            Your role (<span className="font-mono text-brand-cyan font-semibold">{userRole}</span>) does not have permission to view or modify this configuration module. Please contact a Lounge Owner or Administrator.
           </p>
           <div className="pt-2">
             <Button variant="outline" size="sm" onClick={() => (window.location.href = '/admin')}>

@@ -147,7 +147,7 @@ export const AdminMembershipsPage: React.FC = () => {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div>
           <div className="text-[11px] font-mono uppercase tracking-widest text-brand-primary font-semibold">
-            ESPL PRO & PASSES
+            LOUNGE PRO & PASSES
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white mt-0.5">
             Membership Plans Management

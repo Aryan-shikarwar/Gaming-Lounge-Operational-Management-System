@@ -27,7 +27,7 @@ test('Referrals: Unconfigured reward rule returns REFERRAL_REWARD_NOT_CONFIGURED
   );
   assert.ok(
     REFERRAL_TAB.includes('Program Status:') &&
-    REFERRAL_TAB.includes('Referral reward rates pending configuration by ESPL management'),
+    REFERRAL_TAB.includes('Referral reward rates are configurable in the Lounge Admin Control Center'),
     'UI handles unconfigured reward rules honestly without fabricating bonus amounts'
   );
 });

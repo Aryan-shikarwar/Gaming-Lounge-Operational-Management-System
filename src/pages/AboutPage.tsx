@@ -29,10 +29,10 @@ export const AboutPage: React.FC = () => {
     <div className="flex flex-col w-full py-6 sm:py-10">
       <Section background="transparent">
         <SectionHeading
-          badge="THE ESPL STORY"
+          badge="PLATFORM VISION"
           badgeVariant="blue"
-          title="About ESPL Gaming Lounge"
-          subtitle="Elevating competitive gaming culture through world-class hardware, welcoming hospitality, and community tournaments."
+          title="About ArenaOS Gaming Lounges"
+          subtitle="Built to elevate gaming lounge hospitality through world-class hardware management, frictionless booking, and community tournaments."
         />
 
         <div className="max-w-4xl mx-auto space-y-12">
@@ -42,10 +42,10 @@ export const AboutPage: React.FC = () => {
               A Modern Sanctuary for Gamers & Cue Enthusiasts
             </h3>
             <p className="text-sm sm:text-base text-foreground-muted leading-relaxed mb-4">
-              ESPL was created to bridge the gap between casual couch play and professional esports standards. Located conveniently in the Central Gaming Hub of the Tech District, we provide a modern, hospitable venue where friends, college squads, and competitive players can play without friction.
+              ArenaOS was engineered to bridge the gap between casual couch play and professional esports lounge operations. Built as a customizable platform for gaming lounges, cue clubs, and snack bars, it lets players book stations, earn XP, and order food without friction.
             </p>
             <p className="text-sm sm:text-base text-foreground-muted leading-relaxed">
-              Whether you are locking horns in a tight EA FC 24 derby on PS5, running a frame on our tournament slate pool tables, or enjoying a fresh Respawn Burger with golden fries, ESPL is built to be your second home.
+              Whether a venue hosts intense EA FC 24 derbies on PS5, tournament-grade 8-ball pool brackets, or serves fresh burgers and fries straight to a gaming bay, ArenaOS connects every counter, kitchen screen, and player pass in real time.
             </p>
           </Card>
 
@@ -54,7 +54,7 @@ export const AboutPage: React.FC = () => {
             <div className="text-center mb-6">
               <Badge variant="cyan" size="sm">FACILITY STANDARDS</Badge>
               <h3 className="text-xl font-bold text-white mt-1 font-display">
-                What Sets ESPL Apart
+                What Sets Our Platform Apart
               </h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -74,10 +74,10 @@ export const AboutPage: React.FC = () => {
           {/* Location Verification Card */}
           <Card variant="elevated" className="p-6 sm:p-8 border-border/80">
             <h4 className="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
-              Official Physical Address
+              Configured Venue Template
             </h4>
             <div className="text-sm text-foreground-muted space-y-1">
-              <p className="text-white font-bold text-base">{ESPL_BUSINESS_INFO.name}</p>
+              <p className="text-white font-bold text-base">{ESPL_BUSINESS_INFO.name} — {ESPL_BUSINESS_INFO.venueName}</p>
               <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
               <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
               <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>

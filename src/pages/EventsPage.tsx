@@ -9,6 +9,7 @@ import { Select } from '../components/ui/Select';
 import { FormField } from '../components/ui/FormField';
 import { Badge } from '../components/ui/Badge';
 import { useToast } from '../components/ui/useToast';
+import { ESPL_BUSINESS_INFO } from '../config/esplData';
 
 export const EventsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -59,7 +60,7 @@ export const EventsPage: React.FC = () => {
           badge="GROUP EXPERIENCES"
           badgeVariant="purple"
           title="Private Lounge Events & Clan Tournaments"
-          subtitle="Host your next birthday celebration, college squad showdown, or private esports competition at ESPL."
+          subtitle="Host your next birthday celebration, college squad showdown, or private esports competition at any ArenaOS-powered lounge."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
@@ -85,7 +86,7 @@ export const EventsPage: React.FC = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-brand-cyan font-bold">✓</span>
-                  <span>Optional bracket coordination by ESPL referees for custom tournaments</span>
+                  <span>Optional bracket coordination by lounge referees for custom tournaments</span>
                 </li>
               </ul>
             </Card>
@@ -95,7 +96,7 @@ export const EventsPage: React.FC = () => {
                 Venue Location
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                ESPL Flagship Lounge, 2nd Floor, Central Gaming Hub, Tech District, City Center 831004.
+                {ESPL_BUSINESS_INFO.venueName}, {ESPL_BUSINESS_INFO.fullAddress}.
               </p>
             </Card>
           </div>

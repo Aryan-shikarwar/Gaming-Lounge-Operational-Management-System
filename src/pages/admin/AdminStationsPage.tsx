@@ -102,7 +102,9 @@ export const AdminStationsPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    void loadData();
+    const timer = setTimeout(() => {
+      void loadData();
+    }, 0);
 
     // Keep session countdown timers updated every 30s
     const ticker = setInterval(() => {
@@ -120,6 +122,7 @@ export const AdminStationsPage: React.FC = () => {
     window.addEventListener('focus', handleReconciliation);
 
     return () => {
+      clearTimeout(timer);
       clearInterval(ticker);
       document.removeEventListener('visibilitychange', handleReconciliation);
       window.removeEventListener('focus', handleReconciliation);

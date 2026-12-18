@@ -11,7 +11,7 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_GAMES, ESPL_MENU_ITEMS, type GameItem, type MenuItem } from '../config/esplData';
+import { ESPL_BUSINESS_INFO, ESPL_GAMES, ESPL_MENU_ITEMS, type GameItem, type MenuItem } from '../config/esplData';
 import { AUTHORITATIVE_RATES, ADDON_RATES } from './bookingDomainService';
 
 // Safe wrapper for database dynamic queries & RPC execution
@@ -3130,8 +3130,8 @@ export function exportAnalyticsToCSV(report: BusinessAnalyticsReport): string {
   const BOM = '\uFEFF';
 
   // Section 1: Report Metadata
-  lines.push(`${escapeCsvCell('ESPL DIGITAL PLATFORM — BUSINESS ANALYTICS REPORT')}`);
-  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell('ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004')}`);
+  lines.push(`${escapeCsvCell(`${ESPL_BUSINESS_INFO.name.toUpperCase()} PLATFORM — BUSINESS ANALYTICS REPORT`)}`);
+  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell(ESPL_BUSINESS_INFO.fullAddress)}`);
   lines.push(`${escapeCsvCell('Report Period')},${escapeCsvCell(`${report.startDate} to ${report.endDate}`)}`);
   lines.push(`${escapeCsvCell('Generated At (UTC)')},${escapeCsvCell(new Date().toISOString())}`);
   lines.push('');

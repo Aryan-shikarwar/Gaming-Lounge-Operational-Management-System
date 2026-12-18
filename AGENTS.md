@@ -1,7 +1,7 @@
-# AGENTS.MD — PERMANENT ENGINEERING RULES FOR ESPL
+# AGENTS.MD — ENGINEERING RULES FOR GAMING LOUNGE PLATFORM
 
-**Project:** ESPL — Esports | Pool Lounge | Snack Bar  
-**Physical Address:** 2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004  
+**Project:** ArenaOS — Gaming Lounge Operational Management System (Esports | Pool Lounge | Snack Bar)  
+**Scope:** Multi-venue configurable gaming lounge operations platform  
 **Architectural Baseline:** React 19/18 + TypeScript + Vite + Tailwind CSS + Supabase (PostgreSQL 16, Auth, Storage, RLS)
 
 ---
@@ -26,10 +26,10 @@ Never invent:
 - Unconfirmed telephone numbers or email addresses
 - Fabricated customer testimonials or star ratings
 - Imaginary awards, certifications, or statistics
-If a data point has not been verified by the client, it MUST be marked as configurable / `[TO BE CONFIRMED BY CLIENT]`.
+If a data point has not been configured by the venue operator, it MUST be marked as configurable.
 
-### Rule 5: Client-Provided Content is Authoritative
-Always use the verified pricing and menu items provided by ESPL:
+### Rule 5: Config-Driven Pricing and Menu Catalog
+Default showcase pricing and menu items are defined in `src/config/esplData.ts` and database seed migrations:
 - **PS5 Gaming:** 30 min: ₹70 | 1 hr: ₹120
 - **PS4 Gaming:** 30 min: ₹60 | 1 hr: ₹100
 - **Pool Table:** 30 min: ₹100 | 1 hr: ₹180

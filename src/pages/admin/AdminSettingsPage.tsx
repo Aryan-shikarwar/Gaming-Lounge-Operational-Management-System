@@ -3,11 +3,11 @@ import {
   MapPin,
   Clock,
   ShieldCheck,
-  AlertTriangle,
   Coins
 } from 'lucide-react';
 import { Card } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
+import { ESPL_BUSINESS_INFO } from '../../config/esplData';
 
 export const AdminSettingsPage: React.FC = () => {
   return (
@@ -36,17 +36,17 @@ export const AdminSettingsPage: React.FC = () => {
           <div className="space-y-2.5 text-xs">
             <div>
               <div className="text-foreground-subtle text-[11px]">Venue Name:</div>
-              <div className="font-semibold text-foreground">ESPL — Esports | Pool Lounge | Snack Bar</div>
+              <div className="font-semibold text-foreground">{ESPL_BUSINESS_INFO.name} — {ESPL_BUSINESS_INFO.venueName}</div>
             </div>
             <div>
-              <div className="text-foreground-subtle text-[11px]">Physical Address:</div>
+              <div className="text-foreground-subtle text-[11px]">Configured Address:</div>
               <div className="font-mono text-foreground leading-relaxed">
-                ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004
+                {ESPL_BUSINESS_INFO.fullAddress}
               </div>
             </div>
             <div>
               <div className="text-foreground-subtle text-[11px]">Instagram Handle:</div>
-              <div className="font-mono text-brand-cyan">@esports_lounge</div>
+              <div className="font-mono text-brand-cyan">{ESPL_BUSINESS_INFO.instagramHandle}</div>
             </div>
           </div>
         </Card>
@@ -58,18 +58,18 @@ export const AdminSettingsPage: React.FC = () => {
               <Clock className="w-5 h-5 text-status-warning" />
               <h3 className="text-base font-bold text-foreground">Operating Schedule</h3>
             </div>
-            <Badge variant="warning" className="text-[10px] font-mono">
-              UNCONFIRMED
+            <Badge variant="success" className="text-[10px] font-mono">
+              CONFIGURABLE
             </Badge>
           </div>
 
-          <div className="p-4 rounded-xl bg-status-warning/10 border border-status-warning/30 space-y-2 text-xs">
-            <div className="flex items-center gap-2 font-bold text-status-warning">
-              <AlertTriangle className="w-4 h-4 shrink-0" />
-              <span>[TO BE CONFIRMED BY CLIENT]</span>
+          <div className="p-4 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 space-y-2 text-xs">
+            <div className="flex items-center justify-between font-bold text-brand-cyan">
+              <span>Active Default Window</span>
+              <span className="font-mono">{ESPL_BUSINESS_INFO.openingHoursDisplay}</span>
             </div>
             <p className="text-foreground-subtle leading-relaxed text-[11px]">
-              Exact opening hours, closing hours, and last-booking call times have not been officially confirmed by ESPL lounge management. To prevent fictional operations, hours are displayed as unconfigured.
+              Opening hours, last-booking cutoffs, and holiday overrides are managed via <code className="font-mono text-foreground">business_settings</code> in Supabase so any gaming lounge can customize its schedule.
             </p>
           </div>
         </Card>
@@ -92,7 +92,7 @@ export const AdminSettingsPage: React.FC = () => {
             </div>
             <div className="flex justify-between pt-1">
               <span className="text-foreground-subtle">Payment Gateway:</span>
-              <span className="text-status-warning">Razorpay (Parked for KYC)</span>
+              <span className="text-brand-cyan">Razorpay (Test / Live via Env)</span>
             </div>
           </div>
         </Card>

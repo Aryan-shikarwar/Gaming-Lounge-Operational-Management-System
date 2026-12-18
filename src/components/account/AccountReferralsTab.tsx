@@ -32,7 +32,7 @@ export const AccountReferralsTab: React.FC<AccountReferralsTabProps> = ({
   const [inputCode, setInputCode] = useState('');
   const [isClaiming, setIsClaiming] = useState(false);
 
-  const referralCode = summary?.referralCode || 'ESPL-PLAYER';
+  const referralCode = summary?.referralCode || 'LOUNGE-PLAYER';
   const referralLink = summary?.referralLink || `${window.location.origin}/book?ref=${referralCode}`;
 
   const handleCopyLink = () => {
@@ -76,10 +76,10 @@ export const AccountReferralsTab: React.FC<AccountReferralsTabProps> = ({
             </Badge>
           </div>
           <h2 className="text-2xl font-bold font-heading text-white">
-            Invite Friends to ESPL
+            Invite Friends & Squadmates
           </h2>
           <p className="text-xs text-foreground-muted max-w-xl">
-            Give gaming friends your personal invite link. When they play their first session at ESPL, both of you earn exclusive lounge standing.
+            Give gaming friends your personal invite link. When they play their first session at the lounge, both of you earn exclusive XP standing.
           </p>
         </div>
 
@@ -136,7 +136,7 @@ export const AccountReferralsTab: React.FC<AccountReferralsTabProps> = ({
                 <span className="text-[10px] font-mono text-brand-cyan">Referral Reward Eligibility & XP Preview</span>
               </div>
               <p className="leading-relaxed mt-0.5">
-                {summary?.rewardDescription || 'Referral reward rates pending configuration by ESPL management.'}
+                {summary?.rewardDescription || 'Referral reward rates are configurable in the Lounge Admin Control Center.'}
               </p>
               <div className="pt-1 text-[11px] text-foreground-muted">
                 {summary?.isRewardConfigured
@@ -232,14 +232,14 @@ export const AccountReferralsTab: React.FC<AccountReferralsTabProps> = ({
           Were you referred by a friend?
         </h4>
         <p className="text-xs text-foreground-muted">
-          If an ESPL member shared their invite code with you, link it to your account here.
+          If a lounge member shared their invite code with you, link it to your account here.
         </p>
 
         <form onSubmit={handleClaimCode} className="flex flex-wrap items-center gap-3">
           <input
             type="text"
             required
-            placeholder="Enter Friend's Code (e.g. ESPL-GAMER-123)"
+            placeholder="Enter Friend's Code (e.g. LOUNGE-GAMER-123)"
             value={inputCode}
             onChange={(e) => setInputCode(e.target.value.toUpperCase())}
             className="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-surface-subtle border border-border/80 text-white font-mono uppercase text-xs focus:border-brand-primary outline-none"

@@ -45,7 +45,7 @@ export const RewardsPage: React.FC = () => {
         'VIP priority on all PS5 stations',
         'Free entry into monthly cup',
         'Complimentary dessert on visit',
-        'Official ESPL Gamer Jersey'
+        'Official Lounge Member Jersey'
       ]
     }
   ];
@@ -62,9 +62,9 @@ export const RewardsPage: React.FC = () => {
     <div className="flex flex-col w-full py-6 sm:py-10">
       <Section background="transparent">
         <SectionHeading
-          badge="ESPL LOYALTY ARCHITECTURE"
+          badge="LOYALTY ARCHITECTURE"
           badgeVariant="gold"
-          title="ESPL XP & Player Progression"
+          title="Lounge XP & Player Progression"
           subtitle="Transform your lounge sessions into tangible perks. Earn points automatically on every console booking, pool game, and snack order."
         />
 

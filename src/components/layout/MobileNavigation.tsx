@@ -104,7 +104,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onCl
                 <span>Preview Mode — Demo Data</span>
               </div>
             )}
-            <p className="font-medium text-foreground-muted">ESPL Gaming Lounge</p>
+            <p className="font-medium text-foreground-muted">{ESPL_BUSINESS_INFO.name} • {ESPL_BUSINESS_INFO.venueName}</p>
             <p className="line-clamp-2">{ESPL_BUSINESS_INFO.addressLines[0]}</p>
             <p>{ESPL_BUSINESS_INFO.city}, {ESPL_BUSINESS_INFO.state}</p>
           </div>

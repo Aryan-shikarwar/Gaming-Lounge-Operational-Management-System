@@ -9,10 +9,10 @@ export const LocationSection: React.FC = () => {
   return (
     <Section background="gradient">
       <SectionHeading
-        badge="VISIT US"
+        badge="MULTI-VENUE READY"
         badgeVariant="blue"
-        title="Find ESPL Venue"
-        subtitle="Conveniently located in the Central Gaming Hub, minutes away from the Tech District transit center."
+        title="Configurable Lounge Identity"
+        subtitle="Designed to power any gaming lounge — customize venue address, operating hours, station bays, and Google Maps routing from settings."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-6xl mx-auto">
@@ -29,15 +29,15 @@ export const LocationSection: React.FC = () => {
 
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-display">
-                  Physical Venue Address
+                  Sample Venue Template
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
-                  ESPL Flagship Lounge (2nd Floor)
+                  {ESPL_BUSINESS_INFO.venueName}
                 </h3>
                 <div className="mt-2 text-sm text-foreground-muted leading-relaxed space-y-0.5">
-                  <p>Central Gaming Hub, Tech District</p>
-                  <p className="text-white font-medium">Near Central Esports Arena</p>
-                  <p>City Center, Metro 831004</p>
+                  <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
+                  <p className="text-white font-medium">{ESPL_BUSINESS_INFO.landmark}</p>
+                  <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">

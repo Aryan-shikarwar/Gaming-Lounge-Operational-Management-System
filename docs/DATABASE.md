@@ -7,13 +7,13 @@
 ---
 
 ## 1. Schema Design Principles & Migration Reference**Implemented Migrations in Workspace:**
-* Primary DDL, Atomic Constraints & RLS: [`supabase/migrations/20261007000001_initial_schema.sql`](file:///Users/aryan/Desktop/webd/supabase/migrations/20261007000001_initial_schema.sql)
-* Authoritative Seed Data: [`supabase/migrations/20261007000002_seed_data.sql`](file:///Users/aryan/Desktop/webd/supabase/migrations/20261007000002_seed_data.sql)
-* Storage Buckets & Policies: [`supabase/migrations/20261007000003_storage_buckets.sql`](file:///Users/aryan/Desktop/webd/supabase/migrations/20261007000003_storage_buckets.sql)
-* Digital Tickets, Check-ins & Payments (Phase 5 Architectural Migration): [`supabase/migrations/20261007000004_tickets_and_checkins.sql`](file:///Users/aryan/Desktop/webd/supabase/migrations/20261007000004_tickets_and_checkins.sql)
-* Client Type Definitions: [`src/types/database.types.ts`](file:///Users/aryan/Desktop/webd/src/types/database.types.ts)
-* Data Access Layer: [`src/services/`](file:///Users/aryan/Desktop/webd/src/services/) (`stationsService.ts`, `menuService.ts`, `bookingService.ts`, `businessService.ts`, `authService.ts`)
-* Automated Verification Test Suites: [`tests/backend-foundation.test.js`](file:///Users/aryan/Desktop/webd/tests/backend-foundation.test.js), [`tests/phase5-tickets-checkins.test.js`](file:///Users/aryan/Desktop/webd/tests/phase5-tickets-checkins.test.js) (`npm test`)
+* Primary DDL, Atomic Constraints & RLS: [`supabase/migrations/20261007000001_initial_schema.sql`](../supabase/migrations/20261007000001_initial_schema.sql)
+* Authoritative Seed Data: [`supabase/migrations/20261007000002_seed_data.sql`](../supabase/migrations/20261007000002_seed_data.sql)
+* Storage Buckets & Policies: [`supabase/migrations/20261007000003_storage_buckets.sql`](../supabase/migrations/20261007000003_storage_buckets.sql)
+* Digital Tickets, Check-ins & Payments (Phase 5 Architectural Migration): [`supabase/migrations/20261007000004_tickets_and_checkins.sql`](../supabase/migrations/20261007000004_tickets_and_checkins.sql)
+* Client Type Definitions: [`src/types/database.types.ts`](../src/types/database.types.ts)
+* Data Access Layer: [`src/services/`](../src/services/) (`stationsService.ts`, `menuService.ts`, `bookingService.ts`, `businessService.ts`, `authService.ts`)
+* Automated Verification Test Suites: [`tests/backend-foundation.test.js`](../tests/backend-foundation.test.js), [`tests/tickets-checkin.test.js`](../tests/tickets-checkin.test.js) (`npm test`)
 
 1. **Database as Single Source of Truth:** Business rules, availability checks, and price integrity are enforced at the database layer via constraints, foreign keys, and atomic stored procedures. The frontend can never invent or spoof prices.
 2. **Strict Double-Booking Prevention:** Time slot conflicts are guarded against by overlapping time range constraints and atomic lock procedures (`FOR UPDATE`).
@@ -634,8 +634,8 @@ CREATE TABLE public.audit_logs (
 
 ```json
 [
-  { "key": "lounge_name", "value": "ESPL — Esports | Pool Lounge | Snack Bar" },
-  { "key": "address", "value": "2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004" },
+  { "key": "lounge_name", "value": "ArenaOS — Flagship Gaming Lounge" },
+  { "key": "address", "value": "Level 2, Central Gaming Hub, Tech District, Metro City 100001" },
   { "key": "operating_hours", "value": { "open": "11:00", "close": "23:00", "timezone": "Asia/Kolkata" } },
   { "key": "slot_buffer_minutes", "value": 5 },
   { "key": "hold_timeout_minutes", "value": 10 },

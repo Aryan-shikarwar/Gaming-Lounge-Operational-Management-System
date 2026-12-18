@@ -74,7 +74,7 @@ export const AdminReferralsPage: React.FC = () => {
           <span>Referral Program Reward Configuration: <strong>[PENDING CLIENT CONFIRMATION]</strong></span>
         </div>
         <p className="text-foreground-muted text-[11px]">
-          Referral tracking is active. Automated XP rewards will remain uncommitted until confirmed by ESPL lounge management.
+          Referral tracking is active. Automated XP reward rates can be customized by lounge administrators.
         </p>
       </div>
 

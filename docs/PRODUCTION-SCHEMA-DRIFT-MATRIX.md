@@ -2,8 +2,7 @@
 
 ## Evidence and status convention
 
-This comparison uses the read-only catalog capture at
-[production-evidence/20261119T124631+0530](./production-evidence/20261119T124631+0530),
+This comparison uses the read-only catalog capture methodology (raw evidence excluded from public repo),
 the 22 SELECT statements in
 [production_schema_snapshot.sql](../supabase/recovery/production_schema_snapshot.sql),
 local migrations 1–20, and

@@ -1,8 +1,8 @@
 {
-  "name": "espl-platform",
-  "description": "ESPL — Esports | Pool Lounge | Snack Bar Platform",
+  "name": "gaming-lounge-management-system",
+  "description": "ArenaOS — Full-Stack Gaming Lounge Operational Management System (Esports, Pool Lounge & Snack Bar)",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

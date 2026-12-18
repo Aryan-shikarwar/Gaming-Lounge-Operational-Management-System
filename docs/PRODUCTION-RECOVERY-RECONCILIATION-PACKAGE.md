@@ -8,9 +8,8 @@ migration, backup, restore, setting change, deployment, or business-record
 modification was performed. The local migration files were not edited during
 the snapshot stage.
 
-The package is **not deployment-ready**. The complete catalog capture is stored
-in [production-evidence/20261119T124631+0530](./production-evidence/20261119T124631+0530)
-and summarized in
+The package is **not deployment-ready**. The catalog capture methodology and
+reconciliation plan are summarized below (private raw snapshot artifacts are excluded from the public repository) and in
 [PRODUCTION-SCHEMA-SNAPSHOT-REPORT.md](./PRODUCTION-SCHEMA-SNAPSHOT-REPORT.md).
 The capture covers catalog metadata, not business rows or Storage file bodies.
 The read-only query bundle is
@@ -29,7 +28,7 @@ statements in this package:
 
 ## Target and evidence already collected
 
-- Project: ESPL production, ref `ecjxhqwncgdayuyxjafh`.
+- Project: Production Supabase instance, ref `<supabase-project-ref>`.
 - Database version and session timezone in the captured catalog: PostgreSQL
   17.11 and UTC.
 - Application migration ledger: `supabase_migrations.schema_migrations` was

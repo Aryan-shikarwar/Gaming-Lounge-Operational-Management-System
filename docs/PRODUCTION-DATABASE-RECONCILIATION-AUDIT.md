@@ -27,8 +27,8 @@ deployment content only and was **not executed**.
 
 ## Target and evidence
 
-- Linked target reported by Supabase CLI: **ESPL production**, project ref
-  `ecjxhqwncgdayuyxjafh`.
+- Linked target reported by Supabase CLI: **Production target**, project ref
+  `<supabase-project-ref>`.
 - Production engine observed through `version()`: **PostgreSQL 17.11**, not
   PostgreSQL 16. The project migrations label PostgreSQL 16 as their target.
 - Production session timezone observed: `UTC`. Business-day SQL must continue to

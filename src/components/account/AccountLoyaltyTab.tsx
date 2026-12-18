@@ -86,14 +86,14 @@ export const AccountLoyaltyTab: React.FC<AccountLoyaltyTabProps> = ({
                 {tierInfo.badge}
               </Badge>
               <span className="text-xs font-mono text-foreground-subtle">
-                ESPL GAMER LOYALTY
+                LOUNGE GAMER LOYALTY
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-heading text-white">
               {tierInfo.name}
             </h2>
             <p className="text-xs sm:text-sm text-foreground-muted max-w-xl leading-relaxed">
-              Experience Points (XP) track your verified playtime and orders at ESPL. Climb from Bronze to Platinum to unlock complimentary perks, food discounts, and exclusive tournament slots.
+              Experience Points (XP) track your verified playtime and snack orders. Climb from Bronze to Platinum to unlock complimentary perks, food discounts, and exclusive tournament slots.
             </p>
           </div>
 
@@ -189,7 +189,7 @@ export const AccountLoyaltyTab: React.FC<AccountLoyaltyTabProps> = ({
             </span>
           </div>
           <h3 className="text-xl font-bold font-heading text-white">
-            How to Earn ESPL XP
+            How to Earn Lounge XP
           </h3>
           <p className="text-xs text-foreground-muted">
             XP is non-cash status progression awarded server-side exclusively after completed, verified activities.

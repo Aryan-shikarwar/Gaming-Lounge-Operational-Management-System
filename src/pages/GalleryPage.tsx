@@ -78,7 +78,7 @@ export const GalleryPage: React.FC = () => {
         <SectionHeading
           badge="VISUAL SHOWCASE"
           badgeVariant="blue"
-          title="ESPL Atmosphere & Facilities"
+          title="Lounge Atmosphere & Facilities"
           subtitle="Take a visual tour through our gaming stations, tournament pool lounge, and artisan snack bar located in the Central Gaming Hub."
         />
 

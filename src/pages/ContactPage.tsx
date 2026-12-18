@@ -39,7 +39,7 @@ export const ContactPage: React.FC = () => {
       showToast({
         type: 'success',
         title: 'Inquiry Submitted',
-        message: 'Thank you! The ESPL team will get in touch shortly.'
+        message: 'Thank you! Our lounge team will get in touch shortly.'
       });
       setFormData({
         name: '',
@@ -58,22 +58,22 @@ export const ContactPage: React.FC = () => {
           badge="GET IN TOUCH"
           badgeVariant="blue"
           title="Contact & Location"
-          subtitle="Have a question about station availability, private lounge buyouts, or tournaments? Reach out or visit our front desk at the Flagship Lounge."
+          subtitle="Have a question about station availability, private lounge buyouts, or deploying ArenaOS for your gaming venue? Reach out below."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-6xl mx-auto">
           {/* Left Column: Venue Details */}
           <div className="lg:col-span-5 space-y-6">
             <Card variant="elevated" className="p-6 border-border/80">
-              <Badge variant="cyan" size="sm">PHYSICAL LOCATION</Badge>
+              <Badge variant="cyan" size="sm">CONFIGURABLE VENUE</Badge>
               <h3 className="text-xl font-bold text-white mt-2 font-display">
-                ESPL Flagship Lounge
+                {ESPL_BUSINESS_INFO.venueName}
               </h3>
               <div className="mt-3 text-sm text-foreground-muted leading-relaxed space-y-1">
-                <p className="text-white font-medium">ESPL Flagship Lounge (2nd Floor)</p>
-                <p>Central Gaming Hub, Tech District</p>
-                <p>Near Central Esports Arena</p>
-                <p>City Center, Metro 831004</p>
+                <p className="text-white font-medium">{ESPL_BUSINESS_INFO.addressLines[0]}</p>
+                <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
+                <p>{ESPL_BUSINESS_INFO.landmark}</p>
+                <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
               </div>
 
               <div className="mt-6">
@@ -107,7 +107,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
               <p className="text-[11px] text-foreground-subtle italic border-t border-border/40 pt-3 mt-3">
-                * Official operating hours, helpline, and WhatsApp booking line will be published upon client confirmation.
+                * Venue address, operating hours, and support channels are dynamically configurable in Lounge Settings.
               </p>
             </Card>
           </div>

@@ -73,7 +73,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
           key: razorpayKey,
           amount: Math.round(booking.totalAmount * 100),
           currency: 'INR',
-          name: 'ESPL Gaming Lounge',
+          name: 'ArenaOS Gaming Lounge',
           description: `${booking.categoryName} Reservation (${booking.durationMinutes}m)`,
           order_id: paymentOrder.gatewayOrderId,
           prefill: {
@@ -171,7 +171,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
       isOpen={isOpen}
       onClose={isVerifying ? () => {} : onClose}
       title="Payment Gateway Boundary"
-      description="Secure checkout and server-verified payment processing for ESPL reservations."
+      description="Secure checkout and server-verified payment processing for lounge reservations."
       size="md"
     >
       <div className="space-y-5 p-6 text-foreground">
@@ -239,7 +239,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
             </div>
             <p className="text-xs text-foreground-subtle leading-relaxed">
               {paymentOrder?.message ||
-                'Payment processing boundary is connected. In accordance with strict ESPL security rules, client-side code never fakes payment success.'}
+                'Payment processing boundary is connected. In accordance with strict platform security rules, client-side code never fakes payment success.'}
             </p>
             <div className="flex items-center gap-1.5 pt-1 text-[11px] font-mono text-foreground-subtle">
               <ShieldCheck className="w-3.5 h-3.5 text-status-success shrink-0" />
@@ -254,7 +254,7 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
           <div className="space-y-1">
             <div className="font-semibold">Counter Check-In & UPI Available</div>
             <p className="text-[11px] text-foreground-subtle leading-relaxed">
-              You may also complete payment directly at the ESPL lounge reception via UPI QR / Cash upon arrival. Your slot reservation remains held for 10 minutes.
+              You may also complete payment directly at the lounge reception via UPI QR / Cash upon arrival. Your slot reservation remains held for 10 minutes.
             </p>
           </div>
         </div>

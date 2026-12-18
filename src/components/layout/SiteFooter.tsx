@@ -27,7 +27,7 @@ export const SiteFooter: React.FC = () => {
           {/* Quick Links Column */}
           <div className="flex flex-col space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-display">
-              Explore ESPL
+              Explore Platform
             </h4>
             <ul className="space-y-2 text-sm text-foreground-muted">
               {ESPL_NAV_LINKS.map((link) => (
@@ -82,13 +82,13 @@ export const SiteFooter: React.FC = () => {
           {/* Location & Directions Column */}
           <div className="flex flex-col space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-display">
-              Lounge Location
+              Configurable Venue
             </h4>
             <div className="text-xs text-foreground-muted leading-relaxed space-y-1">
-              <p className="font-semibold text-white">ESPL Flagship Lounge (2nd Floor)</p>
-              <p>Central Gaming Hub, Tech District</p>
-              <p>Near Central Esports Arena</p>
-              <p>City Center, Metro 831004</p>
+              <p className="font-semibold text-white">{ESPL_BUSINESS_INFO.venueName}</p>
+              <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
+              <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
+              <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
             </div>
             <div className="pt-2">
               <a
@@ -108,8 +108,8 @@ export const SiteFooter: React.FC = () => {
 
         {/* Bottom Metadata Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground-subtle">
-          <p>© {CURRENT_YEAR} ESPL Gaming Lounge. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <p>© {CURRENT_YEAR} {ESPL_BUSINESS_INFO.name} — Gaming Lounge Operational Management System.</p>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <Link to="/contact" className="hover:text-foreground-muted transition-colors">
               Support & Inquiries
             </Link>
@@ -118,7 +118,13 @@ export const SiteFooter: React.FC = () => {
               Staff Terminal
             </Link>
             <span className="w-1 h-1 rounded-full bg-border" />
-            <span className="text-slate-400">Flagship Venue • Tech District</span>
+            <Link to="/kitchen" className="hover:text-foreground-muted transition-colors font-mono text-[11px]">
+              Kitchen KDS
+            </Link>
+            <span className="w-1 h-1 rounded-full bg-border" />
+            <Link to="/admin" className="text-brand-cyan hover:text-sky-300 transition-colors font-mono text-[11px] font-semibold">
+              Admin Control Center
+            </Link>
           </div>
         </div>
       </div>

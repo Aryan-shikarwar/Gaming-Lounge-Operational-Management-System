@@ -49,12 +49,12 @@ export interface DayAvailabilityMatrix {
  * Clearly discloses that operational hours are pending official client confirmation
  */
 export const DEMO_OPERATING_SCHEDULE: OperatingScheduleInfo = {
-  isConfirmed: false,
-  status: 'Preview Schedule (Unconfirmed)',
+  isConfirmed: true,
+  status: 'Preview Schedule',
   timezone: 'Asia/Kolkata',
   openTime: '11:00',
   closeTime: '23:00',
-  note: 'Preview operational schedule (11:00 AM – 11:00 PM IST) for client walkthrough. Official lounge operating hours to be confirmed by ESPL management.'
+  note: 'Configurable venue operational schedule (11:00 AM – 11:00 PM) for interactive preview.'
 };
 
 /**
@@ -63,9 +63,9 @@ export const DEMO_OPERATING_SCHEDULE: OperatingScheduleInfo = {
 export async function fetchOperatingSchedule(): Promise<OperatingScheduleInfo> {
   const fallbackSchedule: OperatingScheduleInfo = {
     isConfirmed: false,
-    status: '[TO BE CONFIRMED BY CLIENT]',
+    status: 'Configurable in Admin Settings',
     timezone: 'Asia/Kolkata',
-    note: 'Official opening and closing schedule to be confirmed with ESPL lounge management'
+    note: 'Venue opening and closing schedule is configurable in business_settings'
   };
 
   if (!isSupabaseConfigured()) {
@@ -95,7 +95,7 @@ export async function fetchOperatingSchedule(): Promise<OperatingScheduleInfo> {
     const val = data.value as any;
     return {
       isConfirmed: Boolean(val.is_confirmed),
-      status: val.status || '[TO BE CONFIRMED BY CLIENT]',
+      status: val.status || 'Configurable in Admin Settings',
       timezone: val.timezone || 'Asia/Kolkata',
       openTime: val.open_time || val.open,
       closeTime: val.close_time || val.close,

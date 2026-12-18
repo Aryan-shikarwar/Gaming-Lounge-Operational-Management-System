@@ -63,7 +63,7 @@ export const CartDrawer: React.FC = () => {
       showToast({
         type: 'success',
         title: 'Order Placed Successfully!',
-        message: `Order #${res.orderCode} sent to ESPL Kitchen.`
+        message: `Order #${res.orderCode} sent to Lounge Kitchen.`
       });
     } else {
       showToast({

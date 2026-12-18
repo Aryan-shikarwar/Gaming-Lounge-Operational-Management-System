@@ -1,150 +1,151 @@
-# ESPL — Esports Lounge & Operational Management System
+# ArenaOS — Gaming Lounge Operational Management System
 
-[![Live Demo](https://img.shields.io/badge/demo-online-brightgreen.svg)](https://webd-pi.vercel.app)
-[![React](https://img.shields.io/badge/React-19-blue.svg)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org)
-[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF.svg)](https://vitejs.dev)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-4.x-38B2AC.svg)](https://tailwindcss.com)
-[![Three.js](https://img.shields.io/badge/Three.js-WebGL-black.svg)](https://threejs.org)
-[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%2016-3ECF8E.svg)](https://supabase.com)
-[![Tests](https://img.shields.io/badge/Tests-480%20passed-success.svg)](https://nodejs.org/api/test.html)
+[![React](https://img.shields.io/badge/React-19-2563EB.svg?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-8.x-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4.x-06B6D4.svg?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL_16-3ECF8E.svg?logo=supabase&logoColor=white)](https://supabase.com)
+[![Three.js](https://img.shields.io/badge/Three.js-WebGL-black.svg?logo=threedotjs)](https://threejs.org)
 
-A modern full-stack web application and venue operations platform engineered for a premier esports gaming lounge, tournament cue sports facility, and artisan snack bar. Built with React 19, TypeScript, Vite, Tailwind CSS, Three.js WebGL shaders, and a hardened Supabase/PostgreSQL backend.
+**ArenaOS** is a full-stack **Gaming Lounge Operational Management System** engineered for modern esports arenas, console gaming cafes, cue sports lounges, and integrated snack bars. Built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS 4**, **Three.js WebGL**, and a hardened **Supabase / PostgreSQL** backend with Row-Level Security (RLS) and Edge Functions.
 
-🔗 **Live Production Site:** [https://webd-pi.vercel.app](https://webd-pi.vercel.app)
+It unifies customer-facing reservations, QR check-in, in-lounge food ordering, a live Kitchen Display System (KDS), counter Point-of-Sale (POS), end-of-day cash reconciliation, tournament bracket management, and a server-authoritative XP loyalty engine into one configurable platform.
 
 ---
 
-## 🎮 Key Features
+## Key Capabilities
 
-### 1. Dynamic Booking & Station Allocation Engine
-* **Hardware Category Scheduling:** Real-time booking flows for PlayStation 5 4K HDR stations, PlayStation 4 setups, and tournament 8-ball pool tables.
-* **Concurrency Protection:** PostgreSQL slot overlap checks and server-side reservation locks preventing double-booking race conditions.
-* **Add-On Customization:** Instant calculation for extra controllers, steering wheels, and session extensions.
+### 1. Customer Booking & Concurrency-Safe Station Allocation
+- **Hardware Category Scheduling:** Real-time booking wizard (`/book`) across PS5 bays, PS4 setups, tournament pool tables, and peripherals (extra controllers, steering wheel rigs).
+- **Database-Level Double-Booking Prevention:** PostgreSQL GiST temporal exclusion constraints (`EXCLUDE USING gist`) and atomic reservation holds (10-minute expiration window) eliminate race conditions.
+- **Zero-Trust Pricing:** Displayed totals are estimates only; authoritative pricing, add-ons, and promo eligibility are recalculated and enforced server-side.
 
-### 2. Cinematic 3D Immersive Canvas
-* **Three.js & WebGL Integration:** Custom procedural background shaders with realistic physics simulation.
-* **Accessibility & Fallback Safety:** Full `@media (prefers-reduced-motion)` detection and WebGL capability checks gracefully falling back to atmospheric CSS gradients.
-* **Zero Input Blocking:** Sandboxed canvas layering using non-interfering pointer events and `IntersectionObserver` pause hooks to conserve mobile GPU cycles.
+### 2. Cryptographic Digital Passes & Staff QR Check-In
+- **PII-Free QR Payloads:** Passes encode high-entropy 256-bit CSPRNG verification tokens hashed server-side with SHA-256—never exposing phone numbers or internal UUIDs.
+- **Reception Scanner Terminal (`/staff/checkin`):** Supports live camera QR scanning (`jsQR`) and manual code lookup with one-time atomic check-in and physical bay assignment.
 
-### 3. Gamified XP Loyalty Dashboard
-* **Progression Tiers:** Tiered ranking system (Bronze, Silver, Gold, Platinum) with dynamic progress rings.
-* **Multi-Channel XP Accrual:** Server-authoritative XP calculation across station gameplay hours, food orders, and friend referrals.
-* **Accessible Visualizations:** Screen-reader compatible earnings breakdown charts and milestone rewards.
+### 3. Kitchen Display System (KDS) & Counter POS
+- **Dedicated Kitchen Pipeline (`/kitchen` & `/admin/kitchen`):** Touch-friendly order ticket board (`RECEIVED -> PREPARING -> READY -> SERVED`) with strict data isolation (hides customer PII and financials from kitchen staff).
+- **Counter POS & Daily Closing (`/admin/pos`, `/admin/closing`):** Walk-in ticket/food billing, printable 80mm thermal receipts, CSV analytics exports, and shift-end cash drawer reconciliation.
 
-### 4. Digital Passes & QR Check-In
-* **Cryptographic Verification:** CSPRNG high-entropy validation tokens without exposing PII in QR payloads.
-* **Staff Verification Terminal:** Fast counter check-in interface with camera QR scanner, station auto-assignment, and idempotency safeguards.
+### 4. Tournament Brackets & Gamified XP Loyalty
+- **Tournament Engine (`/tournaments`):** Solo & team registrations, automated single-elimination bracket seeding, match result submission, and live standings.
+- **Loyalty & Rewards (`/rewards`, `/account`):** 4-tier progression (Bronze, Silver, Gold, Platinum) backed by an immutable XP ledger, server-side reward voucher redemptions, memberships, and referral tracking.
 
-### 5. Kitchen Display & Point of Sale (POS)
-* **Food & Beverage Catalog:** Filterable Gamer Chow snack bar menu with live cart previews.
-* **Staff Operations Suite:** Live station occupancy timers, counter order creation, receipt printing, and end-of-day financial reconciliation audits.
+### 5. Role-Based Admin Control Center (`/admin`)
+- **17 Operational Modules** gated by 6-role RBAC (`customer`, `kitchen`, `staff`, `manager`, `admin`, `owner`): Dashboard Overview, Bookings & Overrides, Counter POS, Daily Closing, Business Analytics, Station Inventory, Pricing, Menu, KDS, Games Catalog, Rewards, Offers, Memberships, Referrals, Tournaments, Venue Settings, and Audit Logs.
+
+### 6. Accessible 3D Immersive Canvas
+- **Three.js WebGL Layer:** Procedural 3D background shader with `pointer-events: none`, WebGL capability detection, and automatic `@media (prefers-reduced-motion: reduce)` fallback to static atmospheric gradients.
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## Architecture & Tech Stack
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                    React 19 + TypeScript + Vite 8 SPA                   │
+│  Customer Portal (/book, /food, /tournaments, /account)                 │
+│  Staff & Ops (/staff/checkin, /kitchen, /admin/* [17 RBAC modules])     │
+└───────────────────────────────┬─────────────────────────────────────────┘
+                                │ Typed Service Layer (Zero Secrets)
+                                ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│                 Supabase Platform (PostgreSQL + Auth + RLS)             │
+│  • 20 Sequential SQL Migrations & Hardened SECURITY DEFINER RPCs        │
+│  • GiST Temporal Exclusion Locks (Zero Overlapping Station Bookings)    │
+│  • Immutable Audit Logs, XP Ledger & Idempotent Notification Outbox     │
+│  • Edge Functions: create-payment-order, verify-payment, webhooks       │
+└─────────────────────────────────────────────────────────────────────────┘
+```
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React 19, TypeScript, Vite 8 (Rolldown), Tailwind CSS 4, Lucide Icons |
-| **Graphics & 3D** | Three.js, WebGL Shaders, Cannon.js Physics |
-| **Backend & DB** | Supabase, PostgreSQL 16, Row-Level Security (RLS), Edge Functions |
-| **Security** | Constant-time HMAC cryptographic verification, CSPRNG tokens, strict least-privilege RPCs |
-| **Testing** | Node.js Test Runner (`node:test`, `node:assert/strict`), Oxlint |
+| **Frontend** | React 19, TypeScript, React Router 7, Tailwind CSS 4, Lucide Icons |
+| **3D & Media** | Three.js WebGL, `qrcode`, `jsQR` camera scanner |
+| **Backend & DB** | Supabase, PostgreSQL, Row-Level Security (RLS), PL/pgSQL RPCs, Deno Edge Functions |
+| **Security** | Constant-time HMAC webhook verification, SHA-256 + CSPRNG QR tokens, strict RBAC |
+| **Testing & Lint** | Node.js Test Runner (`node:test`), `oxlint`, `tsc -b` |
 
-Detailed documentation can be found in the [`docs/`](./docs) folder:
-* [System Architecture](./docs/ARCHITECTURE.md)
-* [Database Schema & Migrations](./docs/DATABASE.md)
-* [Security Boundaries & Policies](./docs/SECURITY.md)
-* [Design System Tokens](./docs/DESIGN_SYSTEM.md)
-* [QA Strategy & Test Plan](./docs/QA_STRATEGY.md)
+Detailed engineering documentation is available in [`docs/`](./docs):
+- [System Architecture](./docs/ARCHITECTURE.md)
+- [Database Schema & Migrations](./docs/DATABASE.md)
+- [Security Boundaries & Policies](./docs/SECURITY.md)
+- [Design System Tokens](./docs/DESIGN_SYSTEM.md)
+- [QA Strategy & Test Plan](./docs/QA_STRATEGY.md)
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 ├── src/
-│   ├── components/         # Reusable UI primitives (Buttons, Cards, Modals, Forms)
-│   │   ├── layout/         # Header, Footer, Navigation, App Shell
-│   │   ├── shared/         # 3D Immersive Background, QR Scanner, Toast Provider
-│   │   └── ui/             # Core atomic design components
-│   ├── config/             # Business configuration, pricing tables, venue info
-│   ├── features/           # Domain feature modules (booking, home, rewards)
-│   ├── lib/                # Utility helpers, date formatters, supabase client
-│   ├── pages/              # Routed page views (Home, Booking, Menu, Account, Admin)
-│   ├── services/           # Domain business logic & Supabase RPC service layer
-│   └── shaders/            # Three.js scene bundles & canvas styles
-├── public/                 # Static assets, fonts, icons, 3D binary assets
+│   ├── components/         # UI primitives, auth/admin guards, modals, POS receipts, KDS
+│   ├── config/             # Configurable venue identity, pricing catalog, menu & nav links
+│   ├── context/            # Cart state management
+│   ├── features/           # Domain modules (booking, checkin, home)
+│   ├── hooks/              # Auth & Preview Sandbox role hook
+│   ├── layouts/            # Customer RootLayout & RBAC AdminLayout
+│   ├── lib/                # Supabase client guard, ticket security, formatting utils
+│   ├── pages/              # Customer pages, KDS, Staff Terminal & 17 Admin modules
+│   ├── services/           # Domain service layer & RPC wrappers
+│   └── shaders/            # Three.js WebGL scene integration
+├── public/                 # Static assets, fonts, icons, 3D scene bundles
 ├── supabase/
-│   └── migrations/         # PostgreSQL schema migrations, RLS policies, RPCs
-├── tests/                  # Automated test suite (480 unit & integration tests)
-└── docs/                   # Engineering specifications and architecture guides
+│   ├── functions/          # Deno Edge Functions (payments, webhooks, outbox)
+│   └── migrations/         # 20 sequential PostgreSQL schema, RLS & RPC migrations
+├── tests/                  # Automated unit, contract, security & integration test suites
+└── docs/                   # Architecture, DB, Security & QA specifications
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-* **Node.js**: v20 or higher
-* **npm**: v10 or higher
+- **Node.js** v20+ and **npm** v10+
 
-### Installation
+### 1. Install & Run in Interactive Preview Mode (No Credentials Required)
+You can run and explore the full application immediately without setting up a database:
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Aryan1235773663727262882/Gaming-Lounge-Operational-Management-System.git
-   cd Gaming-Lounge-Operational-Management-System
-   ```
+```bash
+git clone <repository-url>
+cd Gaming-Lounge-Operational-Management-System
+npm install
+npm run dev
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+Open [http://localhost:5173](http://localhost:5173). When no `.env` is present, the app enters **Preview Mode**:
+- **Interactive Booking Flow (`/book`):** Select PS5/PS4/Pool, pick time slots, add snacks, and generate a QR booking pass.
+- **Interactive Tournament Brackets (`/tournaments`):** Inspect showcase cups and live single-elimination bracket trees.
+- **Portfolio Role Sandbox (`/admin`, `/staff/checkin`, `/account`):** Use the one-click **Preview Sandbox** buttons on gated portals (only active when Supabase is unconfigured) and switch between `admin`, `staff`, and `kitchen` roles in the sidebar to inspect RBAC module filtering.
 
-3. **Configure environment variables:**
+### 2. Connect a Live Supabase Backend (Optional)
+1. Copy the example environment file:
    ```bash
    cp .env.example .env
    ```
-   Add your public Supabase URL and anonymous key:
-   ```env
-   VITE_SUPABASE_URL=https://your-project.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-anon-key
-   ```
-
-4. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:5173](http://localhost:5173) in your browser.
+2. Add your public Supabase credentials (`VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` / `VITE_SUPABASE_ANON_KEY`).
+3. Apply the migrations in `supabase/migrations/` to your Supabase PostgreSQL instance and customize venue identity, pricing, and schedule in `business_settings` and `src/config/esplData.ts`.
 
 ---
 
-## 🧪 Testing & Code Quality
+## Testing & Verification
 
-Run the test suite across all 40 domain test files:
 ```bash
+# Run automated unit, contract, security & architecture test suite
 npm test
-```
-*Current Status: 480/480 tests passing (100% pass rate).*
 
-Check type safety with TypeScript:
-```bash
-npx tsc -b
-```
+# Type-check & build production bundle
+npm run build
 
-Run linter:
-```bash
+# Run linter
 npm run lint
 ```
 
-Build production bundle:
-```bash
-npm run build
-```
+*Note: Live database verification suites automatically skip when `.env` is not configured, allowing offline/CI unit and security verification to run cleanly.*
 
 ---
 
-## 📄 License
+## License
 This project is licensed under the MIT License.

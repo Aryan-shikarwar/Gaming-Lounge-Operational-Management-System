@@ -85,7 +85,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
                 Esports • Pool Lounge • Snack Bar
               </div>
               <div className="text-[9px] text-zinc-500 leading-tight max-w-xs mx-auto">
-                ESPL Flagship Lounge, Central Gaming Hub, Tech District, City Center 831004
+                {ESPL_BUSINESS_INFO.fullAddress}
               </div>
             </div>
 
@@ -198,7 +198,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
             {/* Footer */}
             <div className="text-center text-[9px] text-zinc-500 pt-2 border-t border-dashed border-zinc-300">
               <div>Thank you for gaming with us!</div>
-              <div>Follow @esplounge.jsr on Instagram</div>
+              <div>Follow {ESPL_BUSINESS_INFO.instagramHandle} on Instagram</div>
             </div>
           </div>
 

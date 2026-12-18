@@ -15,7 +15,7 @@ export const NotFoundPage: React.FC = () => {
             Respawn Required
           </h1>
           <p className="text-sm text-foreground-muted mb-8 leading-relaxed">
-            The page you are looking for has been moved or does not exist in the ESPL arena.
+            The page you are looking for has been moved or does not exist in this lounge arena.
           </p>
           <div className="flex justify-center gap-4">
             <Link to="/">

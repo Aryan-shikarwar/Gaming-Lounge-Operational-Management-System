@@ -187,7 +187,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/60 pb-5">
             <div>
               <div className="text-[11px] font-mono uppercase tracking-widest text-brand-cyan font-semibold">
-                ESPL DIGITAL PASS
+                LOUNGE DIGITAL PASS
               </div>
               <h2 className="text-xl sm:text-2xl font-bold font-heading text-foreground mt-0.5 tracking-wide">
                 {currentBooking.categoryName}
@@ -296,7 +296,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               )}
 
               <div className="text-[11px] text-foreground-subtle max-w-sm leading-relaxed border-t border-border/40 pt-3">
-                Scan at the ESPL lounge reception desk upon arrival. Arrive 10 minutes before your scheduled start time. Screenshot or bookmark this pass for offline presentation.
+                Scan at the lounge reception desk upon arrival. Arrive 10 minutes before your scheduled start time. Screenshot or bookmark this pass for offline presentation.
               </div>
             </div>
           )}

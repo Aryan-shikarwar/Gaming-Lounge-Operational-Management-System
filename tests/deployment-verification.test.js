@@ -21,8 +21,9 @@ function getSafeEnv() {
 
 const creds = getSafeEnv();
 const supabase = creds ? createClient(creds.url, creds.key) : null;
+const liveSkip = !supabase ? 'Live Supabase credentials not configured in .env' : false;
 
-test('Live: Migration 08 columns active on public.rewards', async () => {
+test('Live: Migration 08 columns active on public.rewards', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
   const { data, error } = await supabase
     .from('rewards')
@@ -32,7 +33,7 @@ test('Live: Migration 08 columns active on public.rewards', async () => {
   assert.ok(Array.isArray(data));
 });
 
-test('Live: Migration 08 columns active on public.offers', async () => {
+test('Live: Migration 08 columns active on public.offers', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
   const { data, error } = await supabase
     .from('offers')
@@ -42,7 +43,7 @@ test('Live: Migration 08 columns active on public.offers', async () => {
   assert.ok(Array.isArray(data));
 });
 
-test('Live: Migration 08 columns active on public.memberships and user_memberships', async () => {
+test('Live: Migration 08 columns active on public.memberships and user_memberships', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
   const { error: memErr } = await supabase
     .from('memberships')
@@ -57,7 +58,7 @@ test('Live: Migration 08 columns active on public.memberships and user_membershi
   assert.ifError(umErr);
 });
 
-test('Live: redeem_loyalty_reward RPC is LIVE and enforces authentication guard', async () => {
+test('Live: redeem_loyalty_reward RPC is LIVE and enforces authentication guard', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
   const { data, error } = await supabase.rpc('redeem_loyalty_reward', {
     p_reward_id: '00000000-0000-0000-0000-000000000000'
@@ -67,7 +68,7 @@ test('Live: redeem_loyalty_reward RPC is LIVE and enforces authentication guard'
   assert.strictEqual(data?.error_code, 'UNAUTHORIZED');
 });
 
-test('Live: Referral RPCs are LIVE and enforce authentication guard', async () => {
+test('Live: Referral RPCs are LIVE and enforce authentication guard', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
   const { data: codeData, error: codeErr } = await supabase.rpc('get_or_create_customer_referral_code');
   assert.ifError(codeErr);
@@ -82,7 +83,7 @@ test('Live: Referral RPCs are LIVE and enforce authentication guard', async () =
   assert.strictEqual(claimData?.error_code, 'UNAUTHORIZED');
 });
 
-test('Live: RLS blocks direct client mutations on sensitive tables', async () => {
+test('Live: RLS blocks direct client mutations on sensitive tables', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
 
   // Direct insert on reward_redemptions blocked
@@ -112,7 +113,7 @@ test('Live: RLS blocks direct client mutations on sensitive tables', async () =>
   assert.ok(refInsErr, 'Direct client insert on referrals must be blocked');
 });
 
-test('Live: Zero fake business data across all production tables', async () => {
+test('Live: Zero fake business data across all production tables', { skip: liveSkip }, async () => {
   assert.ok(supabase, 'Supabase client must be configured');
 
   const zeroTables = [

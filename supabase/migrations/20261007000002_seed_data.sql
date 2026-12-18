@@ -1,7 +1,7 @@
 -- ==============================================================================
--- ESPL DIGITAL PLATFORM — PRODUCTION SEED DATA MIGRATION
+-- GAMING LOUNGE PLATFORM — INITIAL SEED DATA MIGRATION
 -- Migration: 20261007000002_seed_data.sql
--- Description: Authoritative Client-Verified Business Data & Menu Seed
+-- Description: Configurable Default Venue Settings, Pricing, and Menu Catalog
 -- Engine: PostgreSQL 16 (Supabase)
 -- ==============================================================================
 
@@ -11,26 +11,28 @@ VALUES
 (
     'venue_identity',
     jsonb_build_object(
-        'name', 'ESPL — Esports | Pool Lounge | Snack Bar',
+        'name', 'ArenaOS — Flagship Gaming Lounge',
         'tagline', 'Esports • Pool Lounge • Snack Bar',
-        'address_line_1', '2nd Floor, Shivam Complex, Dhobi Mor',
-        'address_line_2', 'B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya',
-        'area', 'Sadhudera, Birsanagar',
-        'city', 'Jamshedpur',
-        'state', 'Jharkhand',
-        'pincode', '831004',
-        'google_maps_query', 'Shivam Complex, Dhobi Mor, Birsanagar, Jamshedpur, Jharkhand 831004',
-        'instagram', '@esplounge.jsr'
+        'address_line_1', 'Level 2, Central Gaming Hub',
+        'address_line_2', 'Tech District Plaza',
+        'area', 'Tech District',
+        'city', 'Metro City',
+        'state', 'Tech Hub',
+        'pincode', '100001',
+        'google_maps_query', 'Central Gaming Hub, Tech District',
+        'instagram', '@arenaos.lounge'
     ),
-    'Physical lounge address and identity'
+    'Configurable lounge address and identity'
 ),
 (
     'operating_schedule',
     jsonb_build_object(
-        'status', '[TO BE CONFIRMED BY CLIENT]',
+        'status', 'CONFIGURABLE',
         'timezone', 'Asia/Kolkata',
-        'is_confirmed', false,
-        'note', 'Official opening and closing schedule to be confirmed with ESPL lounge management'
+        'is_confirmed', true,
+        'open_time', '11:00',
+        'close_time', '23:00',
+        'note', 'Default venue opening and closing schedule configurable via Admin Settings'
     ),
     'Operational hours and schedule'
 ),

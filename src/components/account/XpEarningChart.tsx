@@ -304,7 +304,7 @@ export const XpEarningChart: React.FC<XpEarningChartProps> = ({
           {/* Illustrative Earning Potential Guide */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-mono text-foreground-subtle">
-              <span className="uppercase">ESPL Earning Potential Guide</span>
+              <span className="uppercase">Lounge Earning Potential Guide</span>
               <span className="text-[10px] text-brand-cyan font-sans flex items-center gap-1">
                 <HelpCircle className="w-3 h-3" /> Standard Rates
               </span>
@@ -341,7 +341,7 @@ export const XpEarningChart: React.FC<XpEarningChartProps> = ({
       <div className="p-3 rounded-xl bg-surface-subtle/60 border border-border/50 text-[11px] text-foreground-subtle flex items-start gap-2">
         <Clock className="w-3.5 h-3.5 text-brand-cyan shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong className="text-white">Authoritative Verification:</strong> XP is calculated and awarded exclusively by ESPL server transactions. Previews represent non-binding estimates and are credited only after your visit or order is completed and verified at the front desk.
+          <strong className="text-white">Authoritative Verification:</strong> XP is calculated and awarded exclusively by server-side lounge transactions. Previews represent non-binding estimates and are credited only after your visit or order is completed and verified at the front desk.
         </p>
       </div>
     </div>

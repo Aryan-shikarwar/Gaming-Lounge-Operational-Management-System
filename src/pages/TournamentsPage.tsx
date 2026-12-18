@@ -20,6 +20,70 @@ import {
 import { generateSingleEliminationRounds, type BracketRound } from '../services/bracketEngine';
 import { Trophy, Award, ArrowRight, CheckCircle2, Gamepad2, Info } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { isSupabaseConfigured } from '../lib/supabase/client';
+
+const PREVIEW_TOURNAMENTS: TournamentDetailItem[] = [
+  {
+    id: 'preview-fc24-weekend',
+    slug: 'fc24-weekend-cup',
+    title: 'FC 24 Weekend Showdown (Preview)',
+    gameTitle: 'EA Sports FC 24 — PS5',
+    description: 'Interactive showcase bracket demonstrating single-elimination seeding, entry tracking, and prize pool configuration.',
+    rules: null,
+    entryFee: 150,
+    prizePool: 2500,
+    maxParticipants: 16,
+    currentParticipantsCount: 8,
+    bracketType: 'single_elimination',
+    participationMode: 'solo',
+    teamSize: 1,
+    status: 'registration_open',
+    startTime: new Date(Date.now() + 86400000 * 3).toISOString(),
+    endTime: null,
+    featured: true,
+    isRegistered: false
+  },
+  {
+    id: 'preview-tekken8-clash',
+    slug: 'tekken8-iron-fist',
+    title: 'Iron Fist Arena — Tekken 8 (Preview)',
+    gameTitle: 'Tekken 8 — PS5',
+    description: '1v1 competitive fighter bracket with live referee score submission and automated winner advancement.',
+    rules: null,
+    entryFee: 100,
+    prizePool: 1500,
+    maxParticipants: 8,
+    currentParticipantsCount: 8,
+    bracketType: 'single_elimination',
+    participationMode: 'solo',
+    teamSize: 1,
+    status: 'in_progress',
+    startTime: new Date(Date.now() + 86400000).toISOString(),
+    endTime: null,
+    featured: true,
+    isRegistered: false
+  },
+  {
+    id: 'preview-8ball-pool',
+    slug: '8-ball-master-series',
+    title: '8-Ball Master Series (Preview)',
+    gameTitle: 'Tournament Slate Pool',
+    description: 'Weekend cue-sports knockout series hosted on tournament-grade 8-ball slate tables.',
+    rules: null,
+    entryFee: 200,
+    prizePool: 3000,
+    maxParticipants: 16,
+    currentParticipantsCount: 4,
+    bracketType: 'single_elimination',
+    participationMode: 'solo',
+    teamSize: 1,
+    status: 'upcoming',
+    startTime: new Date(Date.now() + 86400000 * 7).toISOString(),
+    endTime: null,
+    featured: false,
+    isRegistered: false
+  }
+];
 
 export const TournamentsPage: React.FC = () => {
   const { user } = useAuth();
@@ -48,7 +112,7 @@ export const TournamentsPage: React.FC = () => {
   const loadTournaments = async () => {
     setIsLoading(true);
     const data = await getPublishedTournaments(user?.id);
-    setTournaments(data);
+    setTournaments(!isSupabaseConfigured() && data.length === 0 ? PREVIEW_TOURNAMENTS : data);
     setIsLoading(false);
   };
 
@@ -56,7 +120,7 @@ export const TournamentsPage: React.FC = () => {
     let isMounted = true;
     getPublishedTournaments(user?.id).then((data) => {
       if (isMounted) {
-        setTournaments(data);
+        setTournaments(!isSupabaseConfigured() && data.length === 0 ? PREVIEW_TOURNAMENTS : data);
         setIsLoading(false);
       }
     });
@@ -102,7 +166,7 @@ export const TournamentsPage: React.FC = () => {
     if (!selectedTournament) return;
 
     if (!user) {
-      showToast({ type: 'warning', title: 'Sign In Required', message: 'Please log in to your ESPL account to register for tournaments.' });
+      showToast({ type: 'warning', title: 'Sign In Required', message: 'Please log in to your gamer account to register for tournaments.' });
       return;
     }
 
@@ -156,8 +220,8 @@ export const TournamentsPage: React.FC = () => {
         <SectionHeading
           badge="COMPETITIVE ESPORTS & ARENA"
           badgeVariant="purple"
-          title="ESPL Tournaments & Arena Cups"
-          subtitle="Battle for community supremacy, titles, and verified prizes hosted directly at ESPL Flagship Lounge."
+          title="Lounge Tournaments & Arena Cups"
+          subtitle="Battle for community supremacy, titles, and prizes across console esports and slate pool brackets."
         />
 
         {/* Filter Navigation Bar */}
@@ -210,7 +274,7 @@ export const TournamentsPage: React.FC = () => {
         {/* Tournament Cards Grid */}
         {isLoading ? (
           <div className="py-24 text-center font-mono text-xs text-foreground-muted animate-pulse">
-            Loading official ESPL tournaments catalog...
+            Loading official lounge tournaments catalog...
           </div>
         ) : filteredTournaments.length === 0 ? (
           <Card className="p-10 text-center border-border/60 bg-surface/60 max-w-2xl mx-auto my-6">
@@ -219,7 +283,7 @@ export const TournamentsPage: React.FC = () => {
               No Tournaments Currently Published
             </h3>
             <p className="text-xs text-foreground-muted max-w-md mx-auto mt-2 mb-6 leading-relaxed">
-              Official ESPL competitive tournaments are being prepared by lounge referees. Follow our arena updates or book casual console and pool frames below.
+              Tournaments are configured by lounge organizers via the Admin Control Center. Book casual console and pool frames or explore our upcoming showcase brackets below.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/book">
@@ -410,7 +474,7 @@ export const TournamentsPage: React.FC = () => {
                   <h4 className="font-bold text-white mb-1">Tournament Rules & Guidelines</h4>
                   <div className="p-3.5 rounded-xl bg-surface border border-border/60 text-foreground-muted leading-relaxed whitespace-pre-line font-mono text-[11px]">
                     {selectedTournament.rules ||
-                      'Standard ESPL Tournament Conduct:\n1. All matches are played on dedicated lounge hardware.\n2. Referees verify match settings before start.\n3. Toxic behavior or match-fixing results in disqualification.\n4. Players must check in 15 minutes before their scheduled match.'}
+                      'Standard Lounge Tournament Conduct:\n1. All matches are played on dedicated lounge hardware.\n2. Referees verify match settings before start.\n3. Toxic behavior or match-fixing results in disqualification.\n4. Players must check in 15 minutes before their scheduled match.'}
                   </div>
                 </div>
               </div>

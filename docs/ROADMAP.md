@@ -1,9 +1,9 @@
 # IMPLEMENTATION ROADMAP & ENGINEERING PHASES
-## ESPL — Esports | Pool Lounge | Snack Bar
+## ArenaOS — Gaming Lounge Operational Management System
 **Document Version:** 1.0.0  
-**Status:** Approved Master Engineering Plan  
+**Status:** Platform Engineering Roadmap  
 **Target Platform:** Web (Mobile-First Responsive PWA)  
-**Location:** 2nd Floor, Shivam Complex, Dhobi Mor, B.Ed. Road, near Vidya Bharati Chinmaya Vidyalaya, Sadhudera, Birsanagar, Jamshedpur, Jharkhand 831004
+**Scope:** Multi-Venue Gaming Lounge, Pool Club & Snack Bar Operations
 
 ---
 

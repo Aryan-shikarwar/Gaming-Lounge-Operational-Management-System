@@ -21,7 +21,8 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { Input } from '../../components/ui/Input';
 import { FormField } from '../../components/ui/FormField';
-import { useAuth } from '../../hooks/useAuth';
+import { useAuth, enterPreviewRole } from '../../hooks/useAuth';
+import { isSupabaseConfigured } from '../../lib/supabase/client';
 import { AuthModal } from '../../components/auth/AuthModal';
 import { StaffCameraScanner } from './StaffCameraScanner';
 import {
@@ -211,7 +212,7 @@ export const StaffCheckInView: React.FC = () => {
       <Card variant="interactive" className="p-8 text-center max-w-xl mx-auto space-y-4">
         <RefreshCw className="w-8 h-8 text-brand-cyan animate-spin mx-auto" />
         <div className="text-sm font-semibold text-foreground">Verifying Staff Privileges...</div>
-        <p className="text-xs text-foreground-subtle">Connecting to ESPL authentication service...</p>
+        <p className="text-xs text-foreground-subtle">Connecting to lounge authentication service...</p>
       </Card>
     );
   }
@@ -225,12 +226,22 @@ export const StaffCheckInView: React.FC = () => {
         </div>
         <h2 className="text-lg font-bold font-heading text-foreground">Staff Login Required</h2>
         <p className="text-xs text-foreground-subtle max-w-md mx-auto leading-relaxed">
-          The digital check-in terminal is restricted to authorized ESPL staff, lounge managers, and game masters. Please log in with your credentials to access this terminal.
+          The digital check-in terminal is restricted to authorized lounge staff, managers, and game masters. Please log in with your credentials to access this terminal.
         </p>
-        <div className="pt-2">
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
           <Button variant="primary" size="sm" onClick={() => setAuthModalOpen(true)}>
             Sign In to Staff Portal
           </Button>
+          {!isSupabaseConfigured() && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => enterPreviewRole('staff')}
+              className="border-amber-500/40 text-amber-300 hover:bg-amber-500/10"
+            >
+              Preview Check-In Terminal
+            </Button>
+          )}
         </div>
         <AuthModal
           isOpen={authModalOpen}
@@ -269,7 +280,7 @@ export const StaffCheckInView: React.FC = () => {
           </div>
           <div>
             <div className="text-xs font-semibold text-foreground flex items-center gap-2">
-              <span>{profile?.full_name || user?.email || 'ESPL Staff'}</span>
+              <span>{profile?.full_name || user?.email || 'Lounge Staff'}</span>
               <Badge variant="blue" className="text-[10px] font-mono uppercase tracking-wider py-0 px-2">
                 {profile?.role || 'STAFF'}
               </Badge>
@@ -363,7 +374,7 @@ export const StaffCheckInView: React.FC = () => {
                 <FormField
                   label="Ticket Reference / Booking Code / Token"
                   required
-                  hint="e.g. ESPL-TCK-XXXX-PS5, ESPL-BKG-XXXX, or paste 64-character verification token"
+                  hint="e.g. TCK-XXXX-PS5, BKG-XXXX, or paste 64-character verification token"
                 >
                   <div className="flex gap-2">
                     <Input

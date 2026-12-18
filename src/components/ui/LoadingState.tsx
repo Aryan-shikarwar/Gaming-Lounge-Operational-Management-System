@@ -8,7 +8,7 @@ export interface LoadingStateProps {
 }
 
 export const LoadingState: React.FC<LoadingStateProps> = ({
-  message = 'Loading ESPL data...',
+  message = 'Loading lounge data...',
   size = 'md',
   className
 }) => {

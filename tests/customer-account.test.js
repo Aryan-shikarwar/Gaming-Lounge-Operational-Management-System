@@ -83,7 +83,7 @@ test('Customer Account: Digital ticket modal requires verified token or payment'
 
 test('Customer Account: Active session resolver handles station assignment gracefully', () => {
   assert.ok(
-    CUSTOMER_SERVICE.includes('Station will be assigned by ESPL staff'),
+    CUSTOMER_SERVICE.includes('Station will be assigned by lounge staff'),
     'Unassigned stations must state that staff will assign the physical bay'
   );
   assert.ok(
@@ -102,7 +102,7 @@ test('Customer Account: Loyalty economy treats XP as non-cash progression', () =
     'Must display lifetime XP'
   );
   assert.ok(
-    CUSTOMER_ACCOUNT_PAGE.includes('Rewards are being configured. Keep earning XP at ESPL'),
+    CUSTOMER_ACCOUNT_PAGE.includes('Rewards are being configured. Keep earning XP at the lounge'),
     'Must show honest unconfigured rewards state without inventing fake catalog rewards'
   );
 });

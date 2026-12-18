@@ -31,6 +31,8 @@ dist-ssr
 .vercel
 cloudflared
 AGENTS.md
+supabase/.temp/
+docs/production-evidence/
 .archive_reports/
 ESPL_PHASE_*.md
 ESPL_BUSINESS_*.md

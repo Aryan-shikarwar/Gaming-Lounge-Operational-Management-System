@@ -193,7 +193,7 @@ test('AccountLoyaltyTab renders tier progression and chart', () => {
     'AccountLoyaltyTab must display the prominent current XP balance'
   );
   assert.ok(
-    ACCOUNT_LOYALTY_TAB.includes('How to Earn ESPL XP'),
+    ACCOUNT_LOYALTY_TAB.includes('How to Earn Lounge XP'),
     'AccountLoyaltyTab must include the authoritative rules section'
   );
 });

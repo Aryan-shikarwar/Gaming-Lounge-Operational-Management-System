@@ -6,7 +6,7 @@
 **Production changes: none.** This report describes metadata only; no
 application table rows, customer data, or Storage file bodies were dumped.
 
-The target was the confirmed ESPL project `ecjxhqwncgdayuyxjafh`. A reviewed
+The target was the linked production Supabase project `<supabase-project-ref>`. A reviewed
 22-statement catalog query bundle was run statement-by-statement using the
 Supabase CLI read-only transaction option. The capture helper rejects
 non-SELECT statements, and the snapshot manifest records the read-only flag.
@@ -15,8 +15,7 @@ The exact query bundle is
 the helper is
 [capture_production_snapshot.mjs](../supabase/recovery/capture_production_snapshot.mjs).
 
-Raw evidence is in the private local directory
-[20261119T124631+0530](./production-evidence/20261119T124631+0530). It includes
+Raw evidence was captured locally during the audit (excluded from the public repository). It includes
 22 JSON result sets, a capture manifest, backup inventory and migration status.
 The manifest reports capture time `2026-11-19T07:19:45.427Z` and 22 query
 results. The evidence directory and files were created with restrictive local

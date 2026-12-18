@@ -183,7 +183,7 @@ test('Unit mapping of database row to GameItem model', () => {
     players: '1-4 Players',
     featured: true,
     description: 'Realistic football simulation.',
-    cover_image_url: 'https://ecjxhqwncgdayuyxjafh.supabase.co/storage/v1/object/public/games/covers/fc24.jpg',
+    cover_image_url: 'https://example-project.supabase.co/storage/v1/object/public/games/covers/fc24.jpg',
     storage_path: 'covers/fc24.jpg',
     is_available: true,
     active: true,
