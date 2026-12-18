@@ -888,51 +888,43 @@ export async function cancelPendingBooking(
 
 export async function bypassPaymentAndConfirmBooking(
   bookingCode: string,
-  guestPhone?: string
+  _guestPhone?: string
 ): Promise<{ success: boolean; booking?: BookingDetails; message: string }> {
-  // 1. Check demo/local storage
-  let booking = findDemoBooking(bookingCode);
-  if (!booking) {
-    const res = await getBookingByCode(bookingCode, guestPhone);
-    if (res.success && res.booking) {
-      booking = res.booking;
-    }
-  }
-
-  if (booking) {
-    booking.status = 'confirmed';
-    booking.paymentStatus = 'paid';
-    booking.ticketStatus = 'issued';
-    if (!booking.ticketReference) {
-      const rand = Math.floor(1000 + Math.random() * 9000);
-      booking.ticketReference = `PASS-${rand}-${(booking.categorySlug || 'ESPL').toUpperCase()}`;
-    }
-    if (!booking.verificationToken) {
-      booking.verificationToken = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
-    }
-    saveDemoBooking(booking);
-
-    // Also attempt DB update if permitted
-    if (isSupabaseConfigured() && !booking.isDemo) {
-      try {
-        await db
-          .from('bookings')
-          .update({ status: 'confirmed', payment_status: 'paid' })
-          .eq('booking_code', bookingCode);
-      } catch {
-        // Local state updated
-      }
-    }
-
+  // This helper is for local demo bookings only. It must never mark a real
+  // database booking as paid: only a verified payment-provider webhook may do that.
+  if (process.env.NODE_ENV === 'production') {
     return {
-      success: true,
-      booking,
-      message: 'Payment verified and marked as successful (Razorpay gateway bypassed).'
+      success: false,
+      message: 'Payment bypass is disabled in production. Complete payment through the configured gateway.'
     };
   }
 
+  const demo = findDemoBooking(bookingCode);
+  if (!demo || !demo.isDemo) {
+    return {
+      success: false,
+      message: 'Payment bypass is available only for explicitly created demo bookings.'
+    };
+  }
+
+  demo.status = 'confirmed';
+  demo.paymentStatus = 'paid';
+  demo.ticketStatus = 'issued';
+  if (!demo.ticketReference) {
+    const suffix = Math.floor(1000 + Math.random() * 9000);
+    demo.ticketReference = `DEMO-PASS-${suffix}-${(demo.categorySlug || 'ESPL').toUpperCase()}`;
+  }
+  if (!demo.verificationToken) {
+    demo.verificationToken = Array.from(
+      { length: 64 },
+      () => Math.floor(Math.random() * 16).toString(16)
+    ).join('');
+  }
+  saveDemoBooking(demo);
+
   return {
-    success: false,
-    message: 'Booking not found.'
+    success: true,
+    booking: demo,
+    message: 'Demo booking confirmed. No real payment was processed.'
   };
 }

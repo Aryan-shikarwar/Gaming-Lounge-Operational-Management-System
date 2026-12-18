@@ -1,5 +1,7 @@
 # ArenaOS — Gaming Lounge Operational Management System
 
+**Live demo:** [ArenaOS demo](https://arenaos-lounge.vercel.app/)
+
 [![React](https://img.shields.io/badge/React-19-2563EB.svg?logo=react&logoColor=white)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8.x-646CFF.svg?logo=vite&logoColor=white)](https://vitejs.dev)
@@ -109,9 +111,9 @@ Detailed engineering documentation is available in [`docs/`](./docs):
 You can run and explore the full application immediately without setting up a database:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Aryan-shikarwar/Gaming-Lounge-Operational-Management-System.git
 cd Gaming-Lounge-Operational-Management-System
-npm install
+npm ci
 npm run dev
 ```
 
@@ -125,27 +127,33 @@ Open [http://localhost:5173](http://localhost:5173). When no `.env` is present, 
    ```bash
    cp .env.example .env
    ```
-2. Add your public Supabase credentials (`VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` / `VITE_SUPABASE_ANON_KEY`).
-3. Apply the migrations in `supabase/migrations/` to your Supabase PostgreSQL instance and customize venue identity, pricing, and schedule in `business_settings` and `src/config/esplData.ts`.
+2. Add the public Supabase project URL and publishable/anon key. Keep service-role keys and payment-provider secrets out of browser variables.
+3. Review the SQL migration files before applying them. **Do not blindly run every file in sequence:** the payment-verification migration `20261007000005_payment_verification_and_ticket_issuance.sql` and station-allocation migration `20261007000006_station_allocation_concurrency.sql` are explicitly marked as proposed / not applied. They require review, compatibility checks, and an approved deployment plan before use.
+4. Configure Razorpay secrets and deploy the Edge Functions only after the corresponding database RPCs and RLS policies have been reviewed and applied.
+
+The app's no-credential Preview Mode is for demonstration only. It is not a substitute for a configured database, verified payment gateway, or production booking inventory.
 
 ---
 
 ## Testing & Verification
 
 ```bash
-# Run automated unit, contract, security & architecture test suite
+# Run automated unit, contract, security and architecture checks
 npm test
 
-# Type-check & build production bundle
+# Type-check and build the production bundle
 npm run build
 
-# Run linter
+# Run the linter
 npm run lint
 ```
 
-*Note: Live database verification suites automatically skip when `.env` is not configured, allowing offline/CI unit and security verification to run cleanly.*
+The CI workflow currently runs lint, tests, and a production build on pull requests. The booking-concurrency test includes an in-memory PostgreSQL-constraint simulation; it is **not** a live concurrent transaction test against a PostgreSQL instance. Live database verification must be run against a disposable Supabase/PostgreSQL environment before claiming production concurrency guarantees.
 
 ---
+
+## License
+This project is licensed under the MIT License.
 
 ## License
 This project is licensed under the MIT License.
