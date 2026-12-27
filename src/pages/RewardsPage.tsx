@@ -139,7 +139,7 @@ export const RewardsPage: React.FC = () => {
             Invite Your Squad, Earn Together
           </h3>
           <p className="text-sm text-foreground-muted mt-2 max-w-xl mx-auto leading-relaxed">
-            Every registered player receives a personal referral code. When your friend completes their first verified session at ESPL, both of you unlock 100 bonus XP.
+            Every registered player receives a personal referral code. When your friend completes their first verified session at ArenaOS, both of you unlock 100 bonus XP.
           </p>
         </div>
       </Section>
