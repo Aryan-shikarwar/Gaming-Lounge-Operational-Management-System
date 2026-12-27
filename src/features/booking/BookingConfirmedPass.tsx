@@ -142,7 +142,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
     if (res.success && res.booking) {
       showToast({
         type: 'success',
-        title: 'Payment Confirmed',
+        title: 'Preview Pass Activated',
         message: 'Preview payment simulated. No real payment was taken.'
       });
       setUpdatedBooking(res.booking);
