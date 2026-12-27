@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Food Ordering & Kitchen Domain Service
+ * ArenaOS Platform — Food Ordering & Kitchen Domain Service
  * 
  * Provides server-authoritative order placement, immutable item snapshotting,
  * state machine transitions for the Kitchen Display System (KDS), and customer
