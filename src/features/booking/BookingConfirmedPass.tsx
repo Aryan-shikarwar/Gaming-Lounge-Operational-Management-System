@@ -28,6 +28,7 @@ import { PaymentBoundaryService, type PaymentOrderResponse } from '../../service
 import { formatINR } from '../../lib/utils';
 import { useToast } from '../../components/ui/useToast';
 import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
+import { isSupabaseConfigured } from '../../lib/supabase/client';
 
 interface BookingConfirmedPassProps {
   booking: BookingDetails;
@@ -142,7 +143,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
       showToast({
         type: 'success',
         title: 'Payment Confirmed',
-        message: 'Razorpay payment bypassed. Digital pass is active and confirmed!'
+        message: 'Preview payment simulated. No real payment was taken.'
       });
       setUpdatedBooking(res.booking);
       onRefresh?.();
@@ -420,16 +421,16 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
           <div className="pt-2 space-y-3">
             {isPending && (
               <div className="space-y-2">
-                <Button
+                {!isSupabaseConfigured() && <Button
                   variant="primary"
                   className="w-full justify-center gap-2 py-3 font-semibold tracking-wide bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-lg shadow-emerald-950/30"
                   disabled={isInitializingPayment || isExpired}
                   onClick={handleBypassPaymentAndConfirm}
                 >
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>Bypass Gateway & Confirm Payment</span>
+                  <span>Simulate Payment (Preview Only)</span>
                   <ChevronRight className="w-4 h-4 ml-auto" />
-                </Button>
+                </Button>}
 
                 <Button
                   variant="outline"
@@ -446,7 +447,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
                 </Button>
 
                 <div className="text-[11px] text-center text-status-success font-mono font-medium">
-                  ✓ Payment bypass mode active • Instant digital ticket issuance
+                  {!isSupabaseConfigured() ? 'Preview simulation only • no real payment is taken' : 'Payment confirmation requires verified gateway processing'}
                 </div>
               </div>
             )}
