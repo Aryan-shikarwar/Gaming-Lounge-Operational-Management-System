@@ -48,7 +48,7 @@ export function calculateAuthoritativeTotal(payload: BookingSubmissionPayload): 
 export async function submitPendingBooking(payload: BookingSubmissionPayload): Promise<BookingResult> {
   const authoritativeTotal = calculateAuthoritativeTotal(payload);
   const randomSuffix = Math.floor(10000 + Math.random() * 90000);
-  const bookingCode = `ESPL-BKG-${randomSuffix}`;
+  const bookingCode = `ARENAOS-BKG-${randomSuffix}`;
 
   if (!isSupabaseConfigured()) {
     // When in local preview mode without live credentials, return verified simulated pass
