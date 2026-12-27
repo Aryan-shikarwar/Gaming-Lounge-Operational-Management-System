@@ -233,7 +233,7 @@ export async function computeDayAvailability(params: {
       isInventoryConfigured: false,
       totalStations: 0,
       slots: [],
-      message: 'Operating hours are pending confirmation with ESPL lounge management. Online slot booking will activate once confirmed.'
+      message: 'Operating hours are pending confirmation with ArenaOS lounge management. Online slot booking will activate once confirmed.'
     };
   }
 
