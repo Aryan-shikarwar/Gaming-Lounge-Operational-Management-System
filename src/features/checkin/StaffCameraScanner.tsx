@@ -225,7 +225,7 @@ export const StaffCameraScanner: React.FC<StaffCameraScannerProps> = ({
         <div className="flex items-center gap-2 text-foreground-subtle">
           <span className="w-2 h-2 rounded-full bg-status-success animate-ping" />
           <span className="font-mono text-[11px]">
-            {isStreaming ? 'Scanning for ESPL QR Pass...' : 'Scanner Standby'}
+            {isStreaming ? 'Scanning for ArenaOS QR Pass...' : 'Scanner Standby'}
           </span>
         </div>
 
