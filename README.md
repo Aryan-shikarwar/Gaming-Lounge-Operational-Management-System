@@ -108,6 +108,6 @@ Before using the application at a real venue, configure the backend, review acce
 
 ## Demo and licensing notes
 
-The deployed site is a product demonstration. Preview mode is useful for exploring the interface, but it is not evidence that a live venue, payment gateway, or production database has been configured. Before using real customer or payment data, configure Supabase, apply and verify the migrations, deploy the required Edge Functions, review Row Level Security policies, and test each operational workflow.
+The deployed site is a product demonstration. Preview mode uses sample venue data and a clearly labelled payment simulation; it does not take real payments or prove that a live venue, payment gateway, or production database has been configured. In a connected environment, payment confirmation must come from the server-side verification flow. Before using real customer or payment data, configure Supabase, apply and verify the migrations, deploy the required Edge Functions, review Row Level Security policies, and test each operational workflow.
 
 A license file is not currently included in this repository. Confirm the rights to inherited source, artwork, and other third-party assets before redistribution, and retain all applicable third-party notices.
