@@ -115,7 +115,7 @@ export interface RecentCheckInItem {
 
 /**
  * Normalizes input QR scan string or manual reference string.
- * Strips prefixes like 'espl:token:' or 'espl:ticket:'.
+ * Accepts current ArenaOS QR prefixes and legacy espl: prefixes for existing passes.
  */
 export function parseQrOrReference(input: string): {
   isToken: boolean;
