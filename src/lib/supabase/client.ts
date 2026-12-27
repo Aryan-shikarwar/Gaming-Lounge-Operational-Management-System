@@ -1,5 +1,5 @@
 /**
- * ESPL Supabase Client Singleton & Environment Guard
+ * ArenaOS Supabase Client Singleton & Environment Guard
  * 
  * SECURITY DIRECTIVE:
  * - Only public VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are consumed here.
@@ -24,7 +24,7 @@ export const isSupabaseConfigured = (): boolean => {
 };
 
 // Fallback dummy URL and Key for type initialization when credentials are not yet bound
-const fallbackUrl = 'https://placeholder-espl.supabase.co';
+const fallbackUrl = 'https://placeholder-arenaos.supabase.co';
 const fallbackKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.placeholder';
 
 export const supabase: SupabaseClient<Database> = createClient<Database>(
