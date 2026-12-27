@@ -71,7 +71,7 @@ export const ExperiencePreview: React.FC = () => {
                 {/* Pricing Box */}
                 <div className="p-3.5 rounded-xl bg-surface/60 border border-white/[0.06] mt-4">
                   <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                    Verified Rates
+                    Sample Rates
                   </div>
                   <div className="space-y-1.5">
                     {exp.pricing.map((price, idx) => (
