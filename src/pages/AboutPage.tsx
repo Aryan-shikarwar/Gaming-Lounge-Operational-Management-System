@@ -74,13 +74,15 @@ export const AboutPage: React.FC = () => {
           {/* Location Verification Card */}
           <Card variant="elevated" className="p-6 sm:p-8 border-border/80">
             <h4 className="text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
-              Configured Venue Template
+              Venue Configuration
             </h4>
             <div className="text-sm text-foreground-muted space-y-1">
               <p className="text-white font-bold text-base">{ARENAOS_BUSINESS_INFO.name} — {ARENAOS_BUSINESS_INFO.venueName}</p>
-              <p>{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
-              <p>{ARENAOS_BUSINESS_INFO.addressLines[1]}</p>
-              <p>{ARENAOS_BUSINESS_INFO.addressLines[2]}</p>
+              {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
+                <p>{ARENAOS_BUSINESS_INFO.fullAddress}</p>
+              ) : (
+                <p>Venue address is not configured in this demo. Set a verified location in Admin Settings before publishing.</p>
+              )}
             </div>
           </Card>
         </div>
