@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Customer Cart Provider
+ * ArenaOS Platform — Customer Cart Provider
  * 
  * Provides reactive cart state management, stale-price detection,
  * item quantity stepper, order notes, fulfillment location selector,
@@ -12,6 +12,7 @@ import { getMenuItems } from '../services/menuService';
 import { createCustomerOrder, type CreateOrderResult } from '../services/orderService';
 import { CartContext, type CartItem } from './CartContext';
 
+// Keep the legacy key so existing browser carts remain available after the rebrand.
 const STORAGE_KEY = 'espl_customer_cart_v1';
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
