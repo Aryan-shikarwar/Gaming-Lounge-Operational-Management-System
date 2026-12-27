@@ -96,7 +96,7 @@ export const EventsPage: React.FC = () => {
                 Venue Location
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                {ARENAOS_BUSINESS_INFO.venueName}, {ARENAOS_BUSINESS_INFO.fullAddress}.
+                {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? ARENAOS_BUSINESS_INFO.fullAddress : 'A physical venue address has not been configured for this preview.'}.
               </p>
             </Card>
           </div>
