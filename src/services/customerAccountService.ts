@@ -6,7 +6,7 @@
  * CRITICAL SAFETY RULES:
  * 1. Zero fake rewards or fabricated XP rules.
  * 2. XP is progression/status, never cash. No client-side XP mutation.
- * 3. Never invent station numbers if unassigned ("Station will be assigned by ESPL staff").
+ * 3. Never invent station numbers if unassigned ("Station will be assigned by ArenaOS staff").
  * 4. Never trust client-provided extension prices.
  * 5. Payment boundary is strictly preserved (Razorpay parked).
  * 6. Machine-readable failure states: EXTENSION_NOT_CONFIGURED, PAYMENT_REQUIRED, etc.
