@@ -90,7 +90,7 @@ export const AdminAnalyticsPage: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `espl_business_analytics_${report.startDate}_to_${report.endDate}.csv`;
+    link.download = `arenaos_business_analytics_${report.startDate}_to_${report.endDate}.csv`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
