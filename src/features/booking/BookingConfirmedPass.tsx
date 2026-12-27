@@ -385,24 +385,30 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
               <span>ArenaOS Lounge Location</span>
             </div>
-            <p className="leading-relaxed text-[11px]">
-              {ARENAOS_BUSINESS_INFO.fullAddress}
-            </p>
+            {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
+              <>
+                <p className="leading-relaxed text-[11px]">{ARENAOS_BUSINESS_INFO.fullAddress}</p>
+                <a
+                  href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-brand-cyan hover:bg-white/5 transition-colors"
+                  aria-label="Get directions to the ArenaOS venue on Google Maps"
+                >
+                  <Navigation className="w-3 h-3" />
+                  <span>Get Directions</span>
+                </a>
+              </>
+            ) : (
+              <p className="leading-relaxed text-[11px]">
+                Venue address has not been configured for this demo. Check the venue details before travelling.
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <a
-                href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-brand-cyan hover:bg-white/5 transition-colors"
-                aria-label="Get directions to ArenaOS lounge on Google Maps"
-              >
-                <Navigation className="w-3 h-3" />
-                <span>Get Directions</span>
-              </a>
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-foreground-subtle hover:text-foreground transition-colors"
-                aria-label="Contact ArenaOS Lounge Support"
+                aria-label="Contact ArenaOS support"
               >
                 <HelpCircle className="w-3 h-3" />
                 <span>Help & Support</span>
