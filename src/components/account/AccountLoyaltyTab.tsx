@@ -180,7 +180,7 @@ export const AccountLoyaltyTab: React.FC<AccountLoyaltyTabProps> = ({
         lifetimeXp={lifetimeXp}
       />
 
-      {/* 3. HOW TO EARN ESPL XP (EXPLICIT ELIGIBILITY RULES) */}
+      {/* 3. HOW TO EARN ArenaOS XP (EXPLICIT ELIGIBILITY RULES) */}
       <div className="space-y-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
