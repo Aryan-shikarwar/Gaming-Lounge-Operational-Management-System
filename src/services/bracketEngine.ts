@@ -1,5 +1,5 @@
 /**
- * ESPL Single Elimination Bracket Engine
+ * ArenaOS Single Elimination Bracket Engine
  * Deterministic tournament bracket calculation and round generation.
  *
  * Handles:
