@@ -12,7 +12,7 @@ export const LocationSection: React.FC = () => {
         badge="MULTI-VENUE READY"
         badgeVariant="blue"
         title="Configurable Lounge Identity"
-        subtitle="Designed to power any gaming lounge — customize venue address, operating hours, station bays, and Google Maps routing from settings."
+        subtitle="Venue address, opening hours, and routing are managed through settings. This preview uses placeholder details until a real location is configured."
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start max-w-6xl mx-auto">
@@ -40,25 +40,17 @@ export const LocationSection: React.FC = () => {
                   <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a
-                    href={ESPL_BUSINESS_INFO.googleMapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      rightIcon={
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                        </svg>
-                      }
-                    >
-                      Open in Google Maps
-                    </Button>
-                  </a>
-                </div>
+                {ESPL_BUSINESS_INFO.isAddressConfirmed ? (
+                  <div className="mt-6">
+                    <a href={ESPL_BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                      <Button variant="primary" size="sm">Open in Google Maps</Button>
+                    </a>
+                  </div>
+                ) : (
+                  <p className="mt-5 text-xs text-foreground-subtle">
+                    Map directions will appear after a verified venue address is saved.
+                  </p>
+                )}
               </div>
             </div>
           </Card>
