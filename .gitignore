@@ -34,7 +34,7 @@ AGENTS.md
 supabase/.temp/
 docs/production-evidence/
 .archive_reports/
-ESPL_PHASE_*.md
-ESPL_BUSINESS_*.md
-docs/ESPL_*.md
+ARENAOS_PHASE_*.md
+ARENAOS_BUSINESS_*.md
+docs/ARENAOS_*.md
 
