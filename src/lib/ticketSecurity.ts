@@ -47,8 +47,8 @@ export function assertSafeQrPayload(val: string): { isSafe: boolean; reason?: st
     return { isSafe: false, reason: 'Security Guard: Database UUIDs cannot be used directly as ticket credentials.' };
   }
 
-  // Reject predictable sequential booking codes or short references (e.g. ESPL-BKG-1234 or short codes)
-  if (/^ESPL-(BKG|TCK)-\d{3,6}$/i.test(trimmed)) {
+  // Reject predictable sequential booking codes or short references (e.g. ARENAOS-BKG-1234 or short codes)
+  if (/^ArenaOS-(BKG|TCK)-\d{3,6}$/i.test(trimmed)) {
     return { isSafe: false, reason: 'Security Guard: Predictable booking/ticket code cannot be used as QR credential. High-entropy verification token required.' };
   }
 
