@@ -125,9 +125,10 @@ export class PaymentBoundaryService {
   static async createPaymentOrder(
     request: PaymentOrderRequest
   ): Promise<{ success: boolean; order: PaymentOrderResponse }> {
-    const supabaseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || null;
-    const anonKey = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) || null;
-    const razorpayKeyId = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_RAZORPAY_KEY_ID) || null;
+    const supabaseUrl =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || null;
+    const anonKey =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) || null;
 
     if (supabaseUrl && anonKey) {
       try {
@@ -135,8 +136,8 @@ export class PaymentBoundaryService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'apikey': anonKey,
-            'Authorization': `Bearer ${anonKey}`
+            apikey: anonKey,
+            Authorization: `Bearer ${anonKey}`
           },
           body: JSON.stringify({
             bookingCode: request.bookingCode,
@@ -146,43 +147,28 @@ export class PaymentBoundaryService {
 
         if (response.ok) {
           const data = await response.json();
-          if (data.success && data.order) {
+          if (data?.success && data?.order?.gatewayOrderId) {
             return data;
           }
         }
       } catch {
-        // Fall back to local boundary handoff
+        // A failed server handoff must remain pending; never fabricate a live order.
       }
     }
 
-    if (!razorpayKeyId) {
-      // Clean boundary handoff state without faking success
-      return {
-        success: true,
-        order: {
-          gatewayOrderId: `arenaos_boundary_${request.bookingCode.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
-          amount: request.amount,
-          currency: 'INR',
-          bookingCode: request.bookingCode,
-          status: 'gateway_pending',
-          isLiveGatewayReady: false,
-          message: 'Online payment integration is scheduled for activation in production. Your 10-minute slot hold is active and secure.'
-        }
-      };
-    }
-
-    // In a live environment with Razorpay public key, initialize gateway order
+    // A browser-visible Razorpay key is not sufficient to create a valid order.
+    // Only the server-side Edge Function may create an order using secret credentials.
     return {
       success: true,
       order: {
-        gatewayOrderId: `rzp_order_${Date.now()}`,
+        gatewayOrderId: `arenaos_boundary_${request.bookingCode.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
         amount: request.amount,
         currency: 'INR',
-        keyId: razorpayKeyId,
         bookingCode: request.bookingCode,
-        status: 'order_created',
-        isLiveGatewayReady: true,
-        message: 'Razorpay order initialized. Ready for checkout.'
+        status: 'gateway_pending',
+        isLiveGatewayReady: false,
+        message:
+          'Server-side payment order creation is not configured or is temporarily unavailable. No payment was attempted; your booking hold remains pending.'
       }
     };
   }
