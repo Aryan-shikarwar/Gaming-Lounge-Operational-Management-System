@@ -102,7 +102,7 @@ export const TIER_CONFIG = {
       'VIP priority on all PS5 stations',
       'Free entry into monthly cup',
       'Complimentary dessert on visit',
-      'Official ESPL Gamer Jersey'
+      'Official ArenaOS Gamer Jersey'
     ]
   }
 };
@@ -236,7 +236,7 @@ export async function calculateReferralXpPreview(): Promise<{
 }> {
   let isConfigured = false;
   let estimatedXp = 0;
-  let message = 'XP rewards for referrals are pending configuration by ESPL management.';
+  let message = 'XP rewards for referrals are pending configuration by ArenaOS management.';
   let requiresOwnerApproval = true;
 
   if (isSupabaseConfigured()) {
