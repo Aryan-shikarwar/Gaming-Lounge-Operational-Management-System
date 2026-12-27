@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Customer Cart Context Definition
+ * ArenaOS Platform — Customer Cart Context Definition
  */
 
 import { createContext } from 'react';
