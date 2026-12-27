@@ -10,7 +10,7 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../config/arenaosData';
 import type { OrderStatus, PaymentStatus } from '../types/database.types';
 
 const db = supabase as any;
@@ -145,7 +145,7 @@ export async function createCustomerOrder(
 
   if (!isSupabaseConfigured()) {
     // Offline / demo fallback
-    const seedMap = new Map(ESPL_MENU_ITEMS.map((m) => [m.id, m]));
+    const seedMap = new Map(ARENAOS_MENU_ITEMS.map((m) => [m.id, m]));
     let total = 0;
     for (const it of params.items) {
       const match = seedMap.get(it.menuItemId);

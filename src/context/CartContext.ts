@@ -3,7 +3,7 @@
  */
 
 import { createContext } from 'react';
-import type { MenuItem } from '../config/esplData';
+import type { MenuItem } from '../config/arenaosData';
 import type { CreateOrderResult } from '../services/orderService';
 
 export interface CartItem {

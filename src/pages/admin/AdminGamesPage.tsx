@@ -33,7 +33,7 @@ import {
   uploadGameCoverArtwork,
   type CreateGamePayload
 } from '../../services/adminService';
-import type { GameItem } from '../../config/esplData';
+import type { GameItem } from '../../config/arenaosData';
 
 export const AdminGamesPage: React.FC = () => {
   const { role, isAdmin } = useAuth();

@@ -28,7 +28,7 @@ import {
   type PosReceipt
 } from '../../services/adminService';
 import { fetchStationCategories, type StationCategoryItem } from '../../services/bookingDomainService';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../../config/arenaosData';
 import { formatINR } from '../../lib/utils';
 import { PosReceiptModal } from '../../components/admin/PosReceiptModal';
 
@@ -112,7 +112,7 @@ export const AdminPosPage: React.FC = () => {
     : { baseStationAmount: 0, addonsAmount: 0, totalAmount: 0 };
 
   // Calculate Food Totals
-  const menuMap = new Map<string, MenuItem>(ESPL_MENU_ITEMS.map((m) => [m.id, m]));
+  const menuMap = new Map<string, MenuItem>(ARENAOS_MENU_ITEMS.map((m) => [m.id, m]));
   const foodLineItems = Object.entries(cartItems)
     .filter(([, qty]) => qty > 0)
     .map(([itemId, qty]) => {
@@ -230,7 +230,7 @@ export const AdminPosPage: React.FC = () => {
     }
   };
 
-  const filteredMenuItems = ESPL_MENU_ITEMS.filter((item) => {
+  const filteredMenuItems = ARENAOS_MENU_ITEMS.filter((item) => {
     if (foodMenuFilter === 'all') return true;
     return item.category === foodMenuFilter;
   });

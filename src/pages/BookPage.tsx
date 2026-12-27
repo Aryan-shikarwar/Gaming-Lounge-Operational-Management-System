@@ -46,7 +46,7 @@ import {
 import { getStationPricingTiers, type StationPricingTier } from '../services/stationsService';
 import { getMenuItems } from '../services/menuService';
 import { getCurrentProfile } from '../services/authService';
-import type { MenuItem } from '../config/esplData';
+import type { MenuItem } from '../config/arenaosData';
 import { BookingConfirmedPass } from '../features/booking/BookingConfirmedPass';
 import { XpPreviewBadge } from '../features/booking/XpPreviewBadge';
 

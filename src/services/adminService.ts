@@ -11,7 +11,7 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_BUSINESS_INFO, ESPL_GAMES, ESPL_MENU_ITEMS, type GameItem, type MenuItem } from '../config/esplData';
+import { ARENAOS_BUSINESS_INFO, ARENAOS_GAMES, ARENAOS_MENU_ITEMS, type GameItem, type MenuItem } from '../config/arenaosData';
 import { AUTHORITATIVE_RATES, ADDON_RATES } from './bookingDomainService';
 
 // Safe wrapper for database dynamic queries & RPC execution
@@ -696,7 +696,7 @@ export async function fetchPublicGames(): Promise<GameItem[]> {
     }
   }
   // Authoritative baseline fallback
-  return ESPL_GAMES;
+  return ARENAOS_GAMES;
 }
 
 /**
@@ -721,7 +721,7 @@ export async function fetchAdminGames(): Promise<GameItem[]> {
     }
   }
   // Authoritative baseline fallback
-  return ESPL_GAMES;
+  return ARENAOS_GAMES;
 }
 
 /**
@@ -878,7 +878,7 @@ export async function updateAdminGame(
     }
   }
 
-  const existing = ESPL_GAMES.find((g) => g.id === id);
+  const existing = ARENAOS_GAMES.find((g) => g.id === id);
   if (existing) {
     // Retain verified fallback item reference
   }
@@ -1988,7 +1988,7 @@ export async function recordCounterPosTransaction(
   }
 
   // Calculate Food Items with Server-Side catalog snapshot
-  const seedMenuMap = new Map<string, MenuItem>(ESPL_MENU_ITEMS.map((m) => [m.id, m]));
+  const seedMenuMap = new Map<string, MenuItem>(ARENAOS_MENU_ITEMS.map((m) => [m.id, m]));
   const itemizedList: Array<{ name: string; quantity: number; unitPrice: number; total: number }> = [];
   let foodTotal = 0;
 
@@ -3130,8 +3130,8 @@ export function exportAnalyticsToCSV(report: BusinessAnalyticsReport): string {
   const BOM = '\uFEFF';
 
   // Section 1: Report Metadata
-  lines.push(`${escapeCsvCell(`${ESPL_BUSINESS_INFO.name.toUpperCase()} PLATFORM — BUSINESS ANALYTICS REPORT`)}`);
-  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell(ESPL_BUSINESS_INFO.fullAddress)}`);
+  lines.push(`${escapeCsvCell(`${ARENAOS_BUSINESS_INFO.name.toUpperCase()} PLATFORM — BUSINESS ANALYTICS REPORT`)}`);
+  lines.push(`${escapeCsvCell('Venue Address')},${escapeCsvCell(ARENAOS_BUSINESS_INFO.fullAddress)}`);
   lines.push(`${escapeCsvCell('Report Period')},${escapeCsvCell(`${report.startDate} to ${report.endDate}`)}`);
   lines.push(`${escapeCsvCell('Generated At (UTC)')},${escapeCsvCell(new Date().toISOString())}`);
   lines.push('');

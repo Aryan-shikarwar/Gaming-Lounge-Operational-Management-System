@@ -7,7 +7,7 @@
  */
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import type { MenuItem } from '../config/esplData';
+import type { MenuItem } from '../config/arenaosData';
 import { getMenuItems } from '../services/menuService';
 import { createCustomerOrder, type CreateOrderResult } from '../services/orderService';
 import { CartContext, type CartItem } from './CartContext';

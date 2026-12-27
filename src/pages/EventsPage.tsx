@@ -9,7 +9,7 @@ import { Select } from '../components/ui/Select';
 import { FormField } from '../components/ui/FormField';
 import { Badge } from '../components/ui/Badge';
 import { useToast } from '../components/ui/useToast';
-import { ESPL_BUSINESS_INFO } from '../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../config/arenaosData';
 
 export const EventsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -96,7 +96,7 @@ export const EventsPage: React.FC = () => {
                 Venue Location
               </h4>
               <p className="text-xs text-foreground-muted leading-relaxed">
-                {ESPL_BUSINESS_INFO.venueName}, {ESPL_BUSINESS_INFO.fullAddress}.
+                {ARENAOS_BUSINESS_INFO.venueName}, {ARENAOS_BUSINESS_INFO.fullAddress}.
               </p>
             </Card>
           </div>

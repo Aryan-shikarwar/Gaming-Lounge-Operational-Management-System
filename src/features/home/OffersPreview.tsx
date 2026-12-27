@@ -3,7 +3,7 @@ import { Section } from '../../components/ui/Section';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
-import { ESPL_OFFERS_PLACEHOLDER } from '../../config/esplData';
+import { ARENAOS_OFFERS_PLACEHOLDER } from '../../config/arenaosData';
 
 export const OffersPreview: React.FC = () => {
   return (
@@ -16,7 +16,7 @@ export const OffersPreview: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        {ESPL_OFFERS_PLACEHOLDER.map((offer) => (
+        {ARENAOS_OFFERS_PLACEHOLDER.map((offer) => (
           <Card key={offer.id} variant="elevated" className="border-border/80 hover:border-brand-cyan/40 transition-colors">
             <CardHeader>
               <div className="flex items-center justify-between gap-2 mb-2">

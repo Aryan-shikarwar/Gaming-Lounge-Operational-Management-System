@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { ESPL_NAV_LINKS } from '../../config/esplData';
+import { ARENAOS_NAV_LINKS } from '../../config/arenaosData';
 import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { BrandLogo } from '../shared/BrandLogo';
@@ -56,7 +56,7 @@ export const SiteHeader: React.FC = () => {
             aria-label="Desktop primary navigation"
             className="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-medium"
           >
-            {ESPL_NAV_LINKS.map((link) => (
+            {ARENAOS_NAV_LINKS.map((link) => (
               <NavLink
                 key={link.href}
                 to={link.href}

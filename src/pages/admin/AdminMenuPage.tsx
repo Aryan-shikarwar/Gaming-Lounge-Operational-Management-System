@@ -17,7 +17,7 @@ import {
   updateMenuItemAvailability,
   updateMenuItemPrice
 } from '../../services/menuService';
-import type { MenuItem } from '../../config/esplData';
+import type { MenuItem } from '../../config/arenaosData';
 import { formatINR } from '../../lib/utils';
 
 export const AdminMenuPage: React.FC = () => {

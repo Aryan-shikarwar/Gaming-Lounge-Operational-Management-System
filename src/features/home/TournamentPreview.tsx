@@ -5,7 +5,7 @@ import { SectionHeading } from '../../components/ui/SectionHeading';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
-import { ESPL_TOURNAMENTS_PLACEHOLDER } from '../../config/esplData';
+import { ARENAOS_TOURNAMENTS_PLACEHOLDER } from '../../config/arenaosData';
 
 export const TournamentPreview: React.FC = () => {
   return (
@@ -18,7 +18,7 @@ export const TournamentPreview: React.FC = () => {
       />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {ESPL_TOURNAMENTS_PLACEHOLDER.map((t) => (
+        {ARENAOS_TOURNAMENTS_PLACEHOLDER.map((t) => (
           <Card key={t.id} variant="elevated" className="flex flex-col h-full border-border/80 hover:border-brand-purple/50 transition-colors">
             <CardHeader>
               <div className="flex items-center justify-between gap-2 mb-2">

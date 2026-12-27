@@ -19,12 +19,12 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
 import { Input } from '../components/ui/Input';
-import { ESPL_EXPERIENCES, type StationExperience, type GameItem } from '../config/esplData';
+import { ARENAOS_EXPERIENCES, type StationExperience, type GameItem } from '../config/arenaosData';
 import { getStationExperiences } from '../services/stationsService';
 import { fetchPublicGames } from '../services/adminService';
 
 export const GamesPage: React.FC = () => {
-  const [experiences, setExperiences] = useState<StationExperience[]>(ESPL_EXPERIENCES);
+  const [experiences, setExperiences] = useState<StationExperience[]>(ARENAOS_EXPERIENCES);
   const [games, setGames] = useState<GameItem[]>([]);
   const [isLoadingGames, setIsLoadingGames] = useState<boolean>(true);
   const [gamesError, setGamesError] = useState<string | null>(null);

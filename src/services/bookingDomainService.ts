@@ -9,7 +9,7 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../config/arenaosData';
 import { sha256Hex } from '../lib/ticketSecurity';
 
 // Safe internal database client wrapper for dynamic queries & RPC execution
@@ -285,7 +285,7 @@ export function calculateEstimatedPrice(payload: {
   const addonsAmount = controllerTotal + wheelTotal;
 
   const foodItems = payload.selectedFoodItemIds
-    .map((id) => ESPL_MENU_ITEMS.find((m) => m.id === id))
+    .map((id) => ARENAOS_MENU_ITEMS.find((m) => m.id === id))
     .filter((m): m is MenuItem => Boolean(m))
     .map((m) => ({ id: m.id, name: m.name, price: m.price }));
 

@@ -5,13 +5,13 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../config/arenaosData';
 
 const db = supabase as any;
 
 export async function getMenuItems(includeUnavailable: boolean = false): Promise<MenuItem[]> {
   if (!isSupabaseConfigured()) {
-    return ESPL_MENU_ITEMS;
+    return ARENAOS_MENU_ITEMS;
   }
 
   try {
@@ -26,7 +26,7 @@ export async function getMenuItems(includeUnavailable: boolean = false): Promise
     const { data, error } = await query.order('display_order', { ascending: true });
 
     if (error || !data || data.length === 0) {
-      return ESPL_MENU_ITEMS;
+      return ARENAOS_MENU_ITEMS;
     }
 
     return data.map((item: any) => ({
@@ -44,7 +44,7 @@ export async function getMenuItems(includeUnavailable: boolean = false): Promise
     }));
   } catch (err) {
     console.warn('Falling back to local menu items:', err);
-    return ESPL_MENU_ITEMS;
+    return ARENAOS_MENU_ITEMS;
   }
 }
 

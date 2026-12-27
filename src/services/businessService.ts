@@ -4,11 +4,11 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_BUSINESS_INFO, type BusinessInfo } from '../config/esplData';
+import { ARENAOS_BUSINESS_INFO, type BusinessInfo } from '../config/arenaosData';
 
 export async function getBusinessInfo(): Promise<BusinessInfo> {
   if (!isSupabaseConfigured()) {
-    return ESPL_BUSINESS_INFO;
+    return ARENAOS_BUSINESS_INFO;
   }
 
   try {
@@ -18,12 +18,12 @@ export async function getBusinessInfo(): Promise<BusinessInfo> {
       .in('key', ['venue_identity', 'operating_schedule']);
 
     if (error || !data || data.length === 0) {
-      return ESPL_BUSINESS_INFO;
+      return ARENAOS_BUSINESS_INFO;
     }
 
-    return ESPL_BUSINESS_INFO;
+    return ARENAOS_BUSINESS_INFO;
   } catch (err) {
     console.warn('Falling back to local business info:', err);
-    return ESPL_BUSINESS_INFO;
+    return ARENAOS_BUSINESS_INFO;
   }
 }

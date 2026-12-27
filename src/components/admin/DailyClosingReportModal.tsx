@@ -9,7 +9,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 import { formatINR, formatDateDisplay } from '../../lib/utils';
 import type { DailySalesSummary } from '../../services/adminService';
 
@@ -88,10 +88,10 @@ export const DailyClosingReportModal: React.FC<DailyClosingReportModalProps> = (
             <div className="text-center space-y-1 pb-4 border-b border-border/60 print:border-black">
               <div className="flex items-center justify-center gap-1.5 font-bold tracking-wider text-sm font-heading">
                 <Building2 className="w-4 h-4 text-brand-cyan print:text-black" />
-                <span>{ESPL_BUSINESS_INFO.name.toUpperCase()} — ESPORTS | POOL LOUNGE | SNACK BAR</span>
+                <span>{ARENAOS_BUSINESS_INFO.name.toUpperCase()} — ESPORTS | POOL LOUNGE | SNACK BAR</span>
               </div>
               <p className="text-[11px] text-foreground-subtle print:text-gray-700 leading-tight">
-                {ESPL_BUSINESS_INFO.fullAddress}
+                {ARENAOS_BUSINESS_INFO.fullAddress}
               </p>
               <div className="text-[10px] uppercase font-bold tracking-widest text-brand-cyan print:text-black pt-1">
                 OFFICIAL DAILY FINANCIAL RECONCILIATION AUDIT
@@ -276,7 +276,7 @@ export const DailyClosingReportModal: React.FC<DailyClosingReportModalProps> = (
 
             {/* Footer Notice */}
             <div className="text-center text-[10px] text-foreground-subtle print:text-gray-600 pt-2">
-              Generated via {ESPL_BUSINESS_INFO.name} Business Control Center • Authoritative Server Record • Timezone: Asia/Kolkata
+              Generated via {ARENAOS_BUSINESS_INFO.name} Business Control Center • Authoritative Server Record • Timezone: Asia/Kolkata
             </div>
           </div>
         </div>

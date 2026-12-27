@@ -9,7 +9,7 @@ import { Select } from '../components/ui/Select';
 import { FormField } from '../components/ui/FormField';
 import { Badge } from '../components/ui/Badge';
 import { useToast } from '../components/ui/useToast';
-import { ESPL_BUSINESS_INFO } from '../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../config/arenaosData';
 
 export const ContactPage: React.FC = () => {
   const { showToast } = useToast();
@@ -67,18 +67,18 @@ export const ContactPage: React.FC = () => {
             <Card variant="elevated" className="p-6 border-border/80">
               <Badge variant="cyan" size="sm">CONFIGURABLE VENUE</Badge>
               <h3 className="text-xl font-bold text-white mt-2 font-display">
-                {ESPL_BUSINESS_INFO.venueName}
+                {ARENAOS_BUSINESS_INFO.venueName}
               </h3>
               <div className="mt-3 text-sm text-foreground-muted leading-relaxed space-y-1">
-                <p className="text-white font-medium">{ESPL_BUSINESS_INFO.addressLines[0]}</p>
-                <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
-                <p>{ESPL_BUSINESS_INFO.landmark}</p>
-                <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
+                <p className="text-white font-medium">{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
+                <p>{ARENAOS_BUSINESS_INFO.addressLines[1]}</p>
+                <p>{ARENAOS_BUSINESS_INFO.landmark}</p>
+                <p>{ARENAOS_BUSINESS_INFO.addressLines[2]}</p>
               </div>
 
               <div className="mt-6">
                 <a
-                  href={ESPL_BUSINESS_INFO.googleMapsUrl}
+                  href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full"
@@ -98,7 +98,7 @@ export const ContactPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
                   <span>Operating Schedule:</span>
                   <span className="font-semibold text-white/90 font-mono text-xs">
-                    {ESPL_BUSINESS_INFO.openingHoursDisplay}
+                    {ARENAOS_BUSINESS_INFO.openingHoursDisplay}
                   </span>
                 </div>
                 <div className="flex justify-between">

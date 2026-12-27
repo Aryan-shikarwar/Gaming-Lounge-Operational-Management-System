@@ -4,11 +4,11 @@
  */
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase/client';
-import { ESPL_EXPERIENCES, type StationExperience } from '../config/esplData';
+import { ARENAOS_EXPERIENCES, type StationExperience } from '../config/arenaosData';
 
 export async function getStationExperiences(): Promise<StationExperience[]> {
   if (!isSupabaseConfigured()) {
-    return ESPL_EXPERIENCES;
+    return ARENAOS_EXPERIENCES;
   }
 
   try {
@@ -19,14 +19,14 @@ export async function getStationExperiences(): Promise<StationExperience[]> {
       .order('display_order', { ascending: true });
 
     if (catError || !categories || categories.length === 0) {
-      return ESPL_EXPERIENCES;
+      return ARENAOS_EXPERIENCES;
     }
 
     // Return mapped experiences or fallback
-    return ESPL_EXPERIENCES;
+    return ARENAOS_EXPERIENCES;
   } catch (err) {
     console.warn('Falling back to local station data:', err);
-    return ESPL_EXPERIENCES;
+    return ARENAOS_EXPERIENCES;
   }
 }
 

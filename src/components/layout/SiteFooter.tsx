@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ESPL_BUSINESS_INFO, ESPL_NAV_LINKS } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO, ARENAOS_NAV_LINKS } from '../../config/arenaosData';
 import { BrandLogo } from '../shared/BrandLogo';
 
 const CURRENT_YEAR = 2026;
@@ -30,7 +30,7 @@ export const SiteFooter: React.FC = () => {
               Explore Platform
             </h4>
             <ul className="space-y-2 text-sm text-foreground-muted">
-              {ESPL_NAV_LINKS.map((link) => (
+              {ARENAOS_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link to={link.href} className="hover:text-white transition-colors duration-150">
                     {link.label}
@@ -84,17 +84,17 @@ export const SiteFooter: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-display">
               Venue Details
             </h4>
-            {ESPL_BUSINESS_INFO.isAddressConfirmed ? (
+            {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
               <>
                 <div className="text-xs text-foreground-muted leading-relaxed space-y-1">
-                  <p className="font-semibold text-white">{ESPL_BUSINESS_INFO.venueName}</p>
-                  {ESPL_BUSINESS_INFO.addressLines.map((line) => (
+                  <p className="font-semibold text-white">{ARENAOS_BUSINESS_INFO.venueName}</p>
+                  {ARENAOS_BUSINESS_INFO.addressLines.map((line) => (
                     <p key={line}>{line}</p>
                   ))}
                 </div>
                 <div className="pt-2">
                   <a
-                    href={ESPL_BUSINESS_INFO.googleMapsUrl}
+                    href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary hover:text-blue-400 transition-colors"
@@ -114,7 +114,7 @@ export const SiteFooter: React.FC = () => {
 
         {/* Bottom Metadata Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground-subtle">
-          <p>© {CURRENT_YEAR} {ESPL_BUSINESS_INFO.name} — Gaming Lounge Operational Management System.</p>
+          <p>© {CURRENT_YEAR} {ARENAOS_BUSINESS_INFO.name} — Gaming Lounge Operational Management System.</p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <Link to="/contact" className="hover:text-foreground-muted transition-colors">
               Support & Inquiries

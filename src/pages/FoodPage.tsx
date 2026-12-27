@@ -7,14 +7,14 @@ import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Tabs } from '../components/ui/Tabs';
 import { Input } from '../components/ui/Input';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../config/arenaosData';
 import { getMenuItems } from '../services/menuService';
 import { formatINR } from '../lib/utils';
 import { useCart } from '../context/useCart';
 import { ShoppingBag, Plus, Minus, Check } from 'lucide-react';
 
 export const FoodPage: React.FC = () => {
-  const [items, setItems] = useState<MenuItem[]>(ESPL_MENU_ITEMS);
+  const [items, setItems] = useState<MenuItem[]>(ARENAOS_MENU_ITEMS);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState<'all' | 'mains' | 'sides' | 'desserts'>('all');
   const [vegOnly, setVegOnly] = useState(false);

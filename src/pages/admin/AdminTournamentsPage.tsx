@@ -31,7 +31,7 @@ import {
   type TournamentStandingItem
 } from '../../services/tournamentsService';
 import { fetchAdminGames } from '../../services/adminService';
-import type { GameItem } from '../../config/esplData';
+import type { GameItem } from '../../config/arenaosData';
 
 export const AdminTournamentsPage: React.FC = () => {
   const { showToast } = useToast();

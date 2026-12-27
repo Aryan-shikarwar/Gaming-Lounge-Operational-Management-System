@@ -5,11 +5,11 @@ import { SectionHeading } from '../../components/ui/SectionHeading';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '../../components/ui/Card';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
-import { ESPL_EXPERIENCES, type StationExperience } from '../../config/esplData';
+import { ARENAOS_EXPERIENCES, type StationExperience } from '../../config/arenaosData';
 import { getStationExperiences } from '../../services/stationsService';
 
 export const ExperiencePreview: React.FC = () => {
-  const [experiences, setExperiences] = useState<StationExperience[]>(ESPL_EXPERIENCES);
+  const [experiences, setExperiences] = useState<StationExperience[]>(ARENAOS_EXPERIENCES);
 
   useEffect(() => {
     getStationExperiences().then((data) => {

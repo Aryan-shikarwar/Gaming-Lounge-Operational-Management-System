@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { ESPL_NAV_LINKS, ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_NAV_LINKS, ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 import { Button } from '../ui/Button';
 import { IconButton } from '../ui/IconButton';
 import { BrandLogo } from '../shared/BrandLogo';
@@ -59,7 +59,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onCl
 
           {/* Links */}
           <nav className="flex flex-col gap-1.5 mt-6" aria-label="Mobile primary navigation">
-            {ESPL_NAV_LINKS.map((link) => (
+            {ARENAOS_NAV_LINKS.map((link) => (
               <NavLink
                 key={link.href}
                 to={link.href}
@@ -104,9 +104,9 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onCl
                 <span>Preview Mode — Demo Data</span>
               </div>
             )}
-            <p className="font-medium text-foreground-muted">{ESPL_BUSINESS_INFO.name} • {ESPL_BUSINESS_INFO.venueName}</p>
-            <p className="line-clamp-2">{ESPL_BUSINESS_INFO.addressLines[0]}</p>
-            <p>{ESPL_BUSINESS_INFO.city}, {ESPL_BUSINESS_INFO.state}</p>
+            <p className="font-medium text-foreground-muted">{ARENAOS_BUSINESS_INFO.name} • {ARENAOS_BUSINESS_INFO.venueName}</p>
+            <p className="line-clamp-2">{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
+            <p>{ARENAOS_BUSINESS_INFO.city}, {ARENAOS_BUSINESS_INFO.state}</p>
           </div>
         </div>
       </div>

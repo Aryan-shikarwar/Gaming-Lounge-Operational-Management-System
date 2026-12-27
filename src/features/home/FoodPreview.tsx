@@ -6,12 +6,12 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '../..
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Tabs } from '../../components/ui/Tabs';
-import { ESPL_MENU_ITEMS, type MenuItem } from '../../config/esplData';
+import { ARENAOS_MENU_ITEMS, type MenuItem } from '../../config/arenaosData';
 import { getMenuItems } from '../../services/menuService';
 import { formatINR } from '../../lib/utils';
 
 export const FoodPreview: React.FC = () => {
-  const [items, setItems] = useState<MenuItem[]>(ESPL_MENU_ITEMS);
+  const [items, setItems] = useState<MenuItem[]>(ARENAOS_MENU_ITEMS);
   const [activeTab, setActiveTab] = useState<'all' | 'mains' | 'sides' | 'desserts'>('all');
 
   useEffect(() => {
@@ -93,7 +93,7 @@ export const FoodPreview: React.FC = () => {
       <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
         <Link to="/food">
           <Button variant="primary" size="md" className="px-6">
-            View Full Menu ({ESPL_MENU_ITEMS.length} Items) →
+            View Full Menu ({ARENAOS_MENU_ITEMS.length} Items) →
           </Button>
         </Link>
         <Link to="/book">

@@ -9,7 +9,7 @@ import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { formatINR } from '../../lib/utils';
 import { type PosReceipt, maskPhoneNumber } from '../../services/adminService';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 
 export interface PosReceiptModalProps {
   isOpen: boolean;
@@ -79,13 +79,13 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
             {/* Header */}
             <div className="text-center space-y-1 border-b border-dashed border-zinc-300 pb-3">
               <div className="font-bold text-base tracking-widest text-black">
-                {ESPL_BUSINESS_INFO.name}
+                {ARENAOS_BUSINESS_INFO.name}
               </div>
               <div className="text-[10px] uppercase text-zinc-600 font-semibold">
                 Esports • Pool Lounge • Snack Bar
               </div>
               <div className="text-[9px] text-zinc-500 leading-tight max-w-xs mx-auto">
-                {ESPL_BUSINESS_INFO.fullAddress}
+                {ARENAOS_BUSINESS_INFO.fullAddress}
               </div>
             </div>
 
@@ -198,7 +198,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
             {/* Footer */}
             <div className="text-center text-[9px] text-zinc-500 pt-2 border-t border-dashed border-zinc-300">
               <div>Thank you for gaming with us!</div>
-              <div>Follow {ESPL_BUSINESS_INFO.instagramHandle} on Instagram</div>
+              <div>Follow {ARENAOS_BUSINESS_INFO.instagramHandle} on Instagram</div>
             </div>
           </div>
 

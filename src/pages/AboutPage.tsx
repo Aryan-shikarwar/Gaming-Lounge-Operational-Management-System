@@ -3,7 +3,7 @@ import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Card, CardHeader, CardTitle, CardContent } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
-import { ESPL_BUSINESS_INFO } from '../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../config/arenaosData';
 
 export const AboutPage: React.FC = () => {
   const facilities = [
@@ -77,10 +77,10 @@ export const AboutPage: React.FC = () => {
               Configured Venue Template
             </h4>
             <div className="text-sm text-foreground-muted space-y-1">
-              <p className="text-white font-bold text-base">{ESPL_BUSINESS_INFO.name} — {ESPL_BUSINESS_INFO.venueName}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
+              <p className="text-white font-bold text-base">{ARENAOS_BUSINESS_INFO.name} — {ARENAOS_BUSINESS_INFO.venueName}</p>
+              <p>{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
+              <p>{ARENAOS_BUSINESS_INFO.addressLines[1]}</p>
+              <p>{ARENAOS_BUSINESS_INFO.addressLines[2]}</p>
             </div>
           </Card>
         </div>

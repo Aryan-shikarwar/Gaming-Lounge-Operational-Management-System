@@ -3,7 +3,7 @@ import { Section } from '../../components/ui/Section';
 import { SectionHeading } from '../../components/ui/SectionHeading';
 import { Card, CardHeader, CardTitle, CardContent } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 
 export const LocationSection: React.FC = () => {
   return (
@@ -32,17 +32,17 @@ export const LocationSection: React.FC = () => {
                   Demo venue configuration
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
-                  {ESPL_BUSINESS_INFO.venueName}
+                  {ARENAOS_BUSINESS_INFO.venueName}
                 </h3>
                 <div className="mt-2 text-sm text-foreground-muted leading-relaxed space-y-0.5">
-                  <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
-                  <p className="text-white font-medium">{ESPL_BUSINESS_INFO.landmark}</p>
-                  <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
+                  <p>{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
+                  <p className="text-white font-medium">{ARENAOS_BUSINESS_INFO.landmark}</p>
+                  <p>{ARENAOS_BUSINESS_INFO.addressLines[2]}</p>
                 </div>
 
-                {ESPL_BUSINESS_INFO.isAddressConfirmed ? (
+                {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
                   <div className="mt-6">
-                    <a href={ESPL_BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                    <a href={ARENAOS_BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer">
                       <Button variant="primary" size="sm">Open in Google Maps</Button>
                     </a>
                   </div>
@@ -72,7 +72,7 @@ export const LocationSection: React.FC = () => {
             <CardContent className="p-0 pt-4 space-y-3 text-xs sm:text-sm">
               <div className="flex justify-between items-center">
                 <span className="text-foreground-muted">Operating hours:</span>
-                <span className="font-semibold text-white font-mono">{ESPL_BUSINESS_INFO.isHoursConfirmed ? ESPL_BUSINESS_INFO.openingHoursDisplay : 'Not configured for this demo'}</span>
+                <span className="font-semibold text-white font-mono">{ARENAOS_BUSINESS_INFO.isHoursConfirmed ? ARENAOS_BUSINESS_INFO.openingHoursDisplay : 'Not configured for this demo'}</span>
               </div>
               <p className="text-[11px] text-foreground-subtle italic border-t border-border/40 pt-2">
                 * Add verified venue hours before enabling customer-facing reservations.

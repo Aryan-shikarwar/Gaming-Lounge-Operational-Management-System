@@ -4,7 +4,7 @@ import { QrCodeView } from '../ui/QrCodeView';
 import { Badge } from '../ui/Badge';
 import { formatDateDisplay, formatTimeDisplay } from '../../lib/utils';
 import type { CustomerBookingRecord } from '../../services/customerAccountService';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 
 export interface DigitalTicketModalProps {
   isOpen: boolean;
@@ -139,7 +139,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
                   : 'Station will be assigned by lounge staff'}
               </span>
               <p className="text-[11px] text-foreground-subtle mt-0.5">
-                {ESPL_BUSINESS_INFO.venueName}, {ESPL_BUSINESS_INFO.addressLines[1]}
+                {ARENAOS_BUSINESS_INFO.venueName}, {ARENAOS_BUSINESS_INFO.addressLines[1]}
               </p>
             </div>
           </div>

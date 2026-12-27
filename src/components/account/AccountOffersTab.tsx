@@ -17,7 +17,7 @@ import {
   type OfferEligibilityResult
 } from '../../services/offersService';
 import { formatDateDisplay } from '../../lib/utils';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 
 interface AccountOffersTabProps {
   offers: OfferRow[];
@@ -68,7 +68,7 @@ export const AccountOffersTab: React.FC<AccountOffersTabProps> = ({ offers }) =>
           <Tag className="w-10 h-10 text-foreground-muted mx-auto mb-3 opacity-50" />
           <h3 className="text-base font-bold text-white">No Active Offers Currently Running</h3>
           <p className="text-xs text-foreground-muted max-w-md mx-auto mt-1 mb-4">
-            Follow <strong>{ESPL_BUSINESS_INFO.instagramHandle}</strong> or check back soon for seasonal bundles and tournament flash promotions.
+            Follow <strong>{ARENAOS_BUSINESS_INFO.instagramHandle}</strong> or check back soon for seasonal bundles and tournament flash promotions.
           </p>
           <Link to="/book">
             <Button variant="outline" size="sm" className="text-xs font-semibold">

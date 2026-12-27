@@ -27,7 +27,7 @@ import { cancelPendingBooking, bypassPaymentAndConfirmBooking, type BookingDetai
 import { PaymentBoundaryService, type PaymentOrderResponse } from '../../services/paymentBoundaryService';
 import { formatINR } from '../../lib/utils';
 import { useToast } from '../../components/ui/useToast';
-import { ESPL_BUSINESS_INFO } from '../../config/esplData';
+import { ARENAOS_BUSINESS_INFO } from '../../config/arenaosData';
 
 interface BookingConfirmedPassProps {
   booking: BookingDetails;
@@ -386,11 +386,11 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               <span>ESPL Lounge Location</span>
             </div>
             <p className="leading-relaxed text-[11px]">
-              {ESPL_BUSINESS_INFO.fullAddress}
+              {ARENAOS_BUSINESS_INFO.fullAddress}
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
-                href={ESPL_BUSINESS_INFO.googleMapsUrl}
+                href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-brand-cyan hover:bg-white/5 transition-colors"
