@@ -7,7 +7,7 @@ import { ArenaAtmosphere } from '../../components/shared/ArenaAtmosphere';
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 bg-background">
-      {/* Cinematic 3D Immersive ThreeUI Background Layer */}
+      {/* ArenaOS ambient background */}
       <ArenaAtmosphere variant="hero" opacity={0.85} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +60,7 @@ export const HeroSection: React.FC = () => {
               </Link>
             </div>
 
-            {/* Core Offerings Highlights (Verified Rates) */}
+            {/* Sample starting rates */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 w-full pt-6 border-t border-white/[0.08] text-xs sm:text-sm">
               <div className="flex items-center gap-2 text-slate-300">
                 <span className="text-emerald-400 font-bold">✓</span>
@@ -87,7 +87,7 @@ export const HeroSection: React.FC = () => {
                     Station Snapshot
                   </span>
                 </div>
-                <Badge variant="blue" size="sm">CONFIRMED RATES</Badge>
+                <Badge variant="blue" size="sm">SAMPLE RATES</Badge>
               </div>
 
               {/* Station Quick Preview Cards */}
