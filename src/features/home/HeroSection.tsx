@@ -2,13 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
-import { ESPLImmersiveBackground } from '../../components/shared/ESPLImmersiveBackground';
+import { ArenaAtmosphere } from '../../components/shared/ArenaAtmosphere';
 
 export const HeroSection: React.FC = () => {
   return (
     <section className="relative w-full overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28 lg:pt-20 lg:pb-32 bg-background">
       {/* Cinematic 3D Immersive ThreeUI Background Layer */}
-      <ESPLImmersiveBackground variant="hero" opacity={0.65} />
+      <ArenaAtmosphere variant="hero" opacity={0.85} />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
