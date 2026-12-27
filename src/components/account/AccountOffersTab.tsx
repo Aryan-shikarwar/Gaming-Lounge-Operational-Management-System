@@ -68,7 +68,7 @@ export const AccountOffersTab: React.FC<AccountOffersTabProps> = ({ offers }) =>
           <Tag className="w-10 h-10 text-foreground-muted mx-auto mb-3 opacity-50" />
           <h3 className="text-base font-bold text-white">No Active Offers Currently Running</h3>
           <p className="text-xs text-foreground-muted max-w-md mx-auto mt-1 mb-4">
-            Follow <strong>{ARENAOS_BUSINESS_INFO.instagramHandle}</strong> or check back soon for seasonal bundles and tournament flash promotions.
+            {ARENAOS_BUSINESS_INFO.instagramHandle ? <>Follow <strong>{ARENAOS_BUSINESS_INFO.instagramHandle}</strong> for updates, or check back for seasonal bundles.</> : 'Social links will appear here once they have been configured.'}
           </p>
           <Link to="/book">
             <Button variant="outline" size="sm" className="text-xs font-semibold">
