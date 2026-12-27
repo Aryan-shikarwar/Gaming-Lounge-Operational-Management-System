@@ -890,6 +890,16 @@ export async function bypassPaymentAndConfirmBooking(
   bookingCode: string,
   guestPhone?: string
 ): Promise<{ success: boolean; booking?: BookingDetails; message: string }> {
+  // This simulation is strictly for local preview mode. Once a Supabase
+  // backend is configured, only the server-side payment verification flow
+  // may transition a booking to paid or issue a live ticket.
+  if (isSupabaseConfigured()) {
+    return {
+      success: false,
+      message: 'Preview payment simulation is disabled for connected environments. Complete payment through the verified gateway flow.'
+    };
+  }
+
   // 1. Check demo/local storage
   let booking = findDemoBooking(bookingCode);
   if (!booking) {
@@ -927,7 +937,7 @@ export async function bypassPaymentAndConfirmBooking(
     return {
       success: true,
       booking,
-      message: 'Payment verified and marked as successful (Razorpay gateway bypassed).'
+      message: 'Preview payment simulated. No real payment was taken.'
     };
   }
 
