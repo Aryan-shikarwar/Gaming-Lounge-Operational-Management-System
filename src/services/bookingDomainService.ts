@@ -1,6 +1,6 @@
 /**
  * Authoritative Booking Domain Service
- * Production service layer for ESPL reservations, pricing integrity, and 10-minute holds.
+ * Production service layer for ArenaOS reservations, pricing integrity, and 10-minute holds.
  * 
  * CORE PRINCIPLE:
  * The frontend must NEVER be the authority for final price. Displayed estimates
@@ -586,7 +586,7 @@ export async function createPendingBooking(
 
     const totalAmount = baseStationAmount + addonsAmount + foodAmount;
     const randomCodeSuffix = Math.floor(1000 + Math.random() * 9000);
-    const bookingCode = `ESPL-BKG-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${randomCodeSuffix}`;
+    const bookingCode = `ARENAOS-BKG-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${randomCodeSuffix}`;
 
     const { data: bookingRow, error: insertError } = await db
       .from('bookings')
@@ -905,7 +905,7 @@ export async function bypassPaymentAndConfirmBooking(
     booking.ticketStatus = 'issued';
     if (!booking.ticketReference) {
       const rand = Math.floor(1000 + Math.random() * 9000);
-      booking.ticketReference = `PASS-${rand}-${(booking.categorySlug || 'ESPL').toUpperCase()}`;
+      booking.ticketReference = `PASS-${rand}-${(booking.categorySlug || 'ArenaOS').toUpperCase()}`;
     }
     if (!booking.verificationToken) {
       booking.verificationToken = Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
