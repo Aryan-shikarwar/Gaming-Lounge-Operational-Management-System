@@ -33,7 +33,7 @@ export interface CustomerMembershipStatus {
 }
 
 /**
- * Fetch all active membership / pass plans configured by ESPL management.
+ * Fetch all active membership / pass plans configured by ArenaOS management.
  * Returns an honest empty array if none exist in the database.
  */
 export async function getActiveMembershipPlans(): Promise<MembershipPlanRow[]> {
@@ -113,7 +113,7 @@ export async function getCustomerMembership(userId: string): Promise<CustomerMem
       membership: {
         id: row.id,
         planId: row.membership_id,
-        planName: row.plan?.name || 'ESPL Pass',
+        planName: row.plan?.name || 'ArenaOS Pass',
         description: row.plan?.description || null,
         hoursRemaining: row.hours_remaining ?? 0,
         startDate: row.start_date,
