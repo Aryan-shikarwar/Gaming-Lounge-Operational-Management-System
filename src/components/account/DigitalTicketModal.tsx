@@ -75,7 +75,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
 
               {booking.ticket?.tokenHash ? (
                 <QrCodeView
-                  value={`espl:token:${booking.ticket.tokenHash}`}
+                  value={`arenaos:token:${booking.ticket.tokenHash}`}
                   ticketReference={booking.ticket.ticketReference}
                   size={190}
                 />
