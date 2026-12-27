@@ -89,7 +89,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
               )}
 
               <p className="text-[11px] text-foreground-subtle max-w-xs leading-relaxed">
-                Scan with lounge staff at the 2nd Floor counter upon arrival. Present your reference code if camera scanning is unavailable.
+                Present the pass to authorized venue staff when you arrive. Use the booking reference if QR scanning is unavailable.
               </p>
             </div>
           ) : (
@@ -139,7 +139,7 @@ export const DigitalTicketModal: React.FC<DigitalTicketModalProps> = ({
                   : 'Station will be assigned by lounge staff'}
               </span>
               <p className="text-[11px] text-foreground-subtle mt-0.5">
-                {ARENAOS_BUSINESS_INFO.venueName}, {ARENAOS_BUSINESS_INFO.addressLines[1]}
+                {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? ARENAOS_BUSINESS_INFO.fullAddress : 'Venue address not configured in this demo'}
               </p>
             </div>
           </div>
