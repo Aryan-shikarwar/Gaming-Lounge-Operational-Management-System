@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Customer Cart Floating Action Button
+ * ArenaOS Platform — Customer Cart Floating Action Button
  * 
  * Floating bottom-right action trigger showing active cart count and subtotal.
  */
