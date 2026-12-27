@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Dedicated Kitchen Display System (KDS)
+ * ArenaOS Platform — Dedicated Kitchen Display System (KDS)
  * 
  * Route: /kitchen
  * 
