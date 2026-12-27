@@ -65,29 +65,25 @@ export const ContactPage: React.FC = () => {
           {/* Left Column: Venue Details */}
           <div className="lg:col-span-5 space-y-6">
             <Card variant="elevated" className="p-6 border-border/80">
-              <Badge variant="cyan" size="sm">CONFIGURABLE VENUE</Badge>
+              <Badge variant="cyan" size="sm">VENUE CONFIGURATION</Badge>
               <h3 className="text-xl font-bold text-white mt-2 font-display">
                 {ARENAOS_BUSINESS_INFO.venueName}
               </h3>
               <div className="mt-3 text-sm text-foreground-muted leading-relaxed space-y-1">
-                <p className="text-white font-medium">{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
-                <p>{ARENAOS_BUSINESS_INFO.addressLines[1]}</p>
-                <p>{ARENAOS_BUSINESS_INFO.landmark}</p>
-                <p>{ARENAOS_BUSINESS_INFO.addressLines[2]}</p>
+                {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
+                  <p className="text-white font-medium">{ARENAOS_BUSINESS_INFO.fullAddress}</p>
+                ) : (
+                  <p>Venue address is not configured for this preview. Add a verified address in Admin Settings before publishing.</p>
+                )}
               </div>
 
-              <div className="mt-6">
-                <a
-                  href={ARENAOS_BUSINESS_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full"
-                >
-                  <Button variant="primary" size="sm" className="w-full">
-                    Open in Google Maps ↗
-                  </Button>
-                </a>
-              </div>
+              {ARENAOS_BUSINESS_INFO.isAddressConfirmed && (
+                <div className="mt-6">
+                  <a href={ARENAOS_BUSINESS_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="w-full">
+                    <Button variant="primary" size="sm" className="w-full">Open in Google Maps ↗</Button>
+                  </a>
+                </div>
+              )}
             </Card>
 
             <Card variant="elevated" className="p-6 border-border/80">
@@ -98,12 +94,12 @@ export const ContactPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
                   <span>Operating Schedule:</span>
                   <span className="font-semibold text-white/90 font-mono text-xs">
-                    {ARENAOS_BUSINESS_INFO.openingHoursDisplay}
+                    {ARENAOS_BUSINESS_INFO.isHoursConfirmed ? ARENAOS_BUSINESS_INFO.openingHoursDisplay : 'Not configured'}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Reception Desk:</span>
-                  <span className="text-brand-cyan font-medium">Walk-ins welcome</span>
+                  <span className="text-brand-cyan font-medium">Venue contact not configured</span>
                 </div>
               </div>
               <p className="text-[11px] text-foreground-subtle italic border-t border-border/40 pt-3 mt-3">
