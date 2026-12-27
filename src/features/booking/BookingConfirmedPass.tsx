@@ -273,7 +273,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               {currentBooking.verificationToken ? (
                 /* High-entropy server-issued verified ticket credential */
                 <QrCodeView
-                  value={`espl:token:${currentBooking.verificationToken}`}
+                  value={`arenaos:token:${currentBooking.verificationToken}`}
                   ticketReference={currentBooking.ticketReference || currentBooking.bookingCode}
                   size={180}
                 />
@@ -368,7 +368,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
 
           {/* Loyalty XP Preview / Earned Badge */}
           <div className="flex justify-between items-center pt-1">
-            <span className="text-xs font-mono text-foreground-subtle">ESPL Loyalty XP:</span>
+            <span className="text-xs font-mono text-foreground-subtle">ArenaOS Loyalty XP:</span>
             {isConfirmed ? (
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-success/10 border border-status-success/30 text-status-success text-xs font-mono font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -383,7 +383,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
           <div className="p-3.5 rounded-xl bg-brand-primary/5 border border-brand-primary/20 text-xs space-y-2 text-foreground-subtle">
             <div className="flex items-center gap-1.5 text-foreground font-medium">
               <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
-              <span>ESPL Lounge Location</span>
+              <span>ArenaOS Lounge Location</span>
             </div>
             <p className="leading-relaxed text-[11px]">
               {ARENAOS_BUSINESS_INFO.fullAddress}
@@ -394,7 +394,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-brand-cyan hover:bg-white/5 transition-colors"
-                aria-label="Get directions to ESPL lounge on Google Maps"
+                aria-label="Get directions to ArenaOS lounge on Google Maps"
               >
                 <Navigation className="w-3 h-3" />
                 <span>Get Directions</span>
@@ -402,7 +402,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-[11px] font-medium text-foreground-subtle hover:text-foreground transition-colors"
-                aria-label="Contact ESPL Lounge Support"
+                aria-label="Contact ArenaOS Lounge Support"
               >
                 <HelpCircle className="w-3 h-3" />
                 <span>Help & Support</span>
@@ -450,7 +450,7 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
                 <ShieldCheck className="w-6 h-6 text-status-success mx-auto" />
                 <div className="font-semibold text-foreground text-sm">Pass Active & Confirmed</div>
                 <p className="text-xs text-foreground-subtle">
-                  Present your digital ticket above at the ESPL lounge reception desk.
+                  Present your digital ticket above at the ArenaOS lounge reception desk.
                 </p>
               </div>
             )}
