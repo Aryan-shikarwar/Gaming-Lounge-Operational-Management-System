@@ -6,6 +6,7 @@ import { formatINR } from '../../lib/utils';
 import { PaymentBoundaryService, type PaymentOrderResponse } from '../../services/paymentBoundaryService';
 import { bypassPaymentAndConfirmBooking, type BookingDetails } from '../../services/bookingDomainService';
 import { useToast } from '../../components/ui/useToast';
+import { isSupabaseConfigured } from '../../lib/supabase/client';
 
 export interface PaymentBoundaryModalProps {
   isOpen: boolean;
@@ -143,8 +144,9 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
       return;
     }
 
-    // When gateway credentials are not yet configured in production environment
-    await handleBypassPayment();
+    // Never turn a missing gateway/SDK into a successful payment. Keep the booking pending.
+    setIsProcessing(false);
+    setErrorMessage('Razorpay checkout is unavailable. No payment was attempted; your booking remains pending.');
   };
 
   const handleBypassPayment = async () => {
@@ -156,8 +158,8 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
     if (res.success && res.booking) {
       showToast({
         type: 'success',
-        title: 'Payment Confirmed',
-        message: 'Razorpay gateway bypassed. Your digital ticket is now active and confirmed!'
+        title: 'Preview Pass Activated',
+        message: 'Preview payment simulated. No real payment was taken.'
       });
       onStatusUpdated?.(res.booking);
       onClose();
@@ -261,16 +263,18 @@ export const PaymentBoundaryModal: React.FC<PaymentBoundaryModalProps> = ({
 
         {/* Action Controls */}
         <div className="space-y-2.5 pt-2">
-          {/* Direct Gateway Bypass CTA */}
-          <Button
-            variant="primary"
-            className="w-full justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 shadow-lg shadow-emerald-950/30"
-            disabled={isProcessing || isVerifying}
-            onClick={handleBypassPayment}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{isProcessing ? 'Confirming Payment...' : 'Bypass Gateway & Mark Payment Successful'}</span>
-          </Button>
+          {/* Local preview simulation only; never shown with a connected backend. */}
+          {!isSupabaseConfigured() && (
+            <Button
+              variant="primary"
+              className="w-full justify-center gap-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 shadow-lg shadow-emerald-950/30"
+              disabled={isProcessing || isVerifying}
+              onClick={handleBypassPayment}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>{isProcessing ? 'Simulating...' : 'Simulate Payment (Preview Only)'}</span>
+            </Button>
+          )}
 
           {paymentOrder?.isLiveGatewayReady ? (
             <Button
