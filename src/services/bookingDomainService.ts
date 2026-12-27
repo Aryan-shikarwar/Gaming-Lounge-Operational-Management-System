@@ -922,18 +922,6 @@ export async function bypassPaymentAndConfirmBooking(
     }
     saveDemoBooking(booking);
 
-    // Also attempt DB update if permitted
-    if (isSupabaseConfigured() && !booking.isDemo) {
-      try {
-        await db
-          .from('bookings')
-          .update({ status: 'confirmed', payment_status: 'paid' })
-          .eq('booking_code', bookingCode);
-      } catch {
-        // Local state updated
-      }
-    }
-
     return {
       success: true,
       booking,
