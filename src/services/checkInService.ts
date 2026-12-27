@@ -123,13 +123,14 @@ export function parseQrOrReference(input: string): {
   referenceValue?: string;
 } {
   const trimmed = input.trim();
-  if (trimmed.startsWith('espl:token:')) {
-    const raw = trimmed.replace('espl:token:', '').trim();
-    return { isToken: true, tokenValue: raw };
+  const normalized = trimmed.toLowerCase();
+  const tokenPrefix = ['arenaos:token:', 'espl:token:'].find((prefix) => normalized.startsWith(prefix));
+  if (tokenPrefix) {
+    return { isToken: true, tokenValue: trimmed.slice(tokenPrefix.length).trim() };
   }
-  if (trimmed.startsWith('espl:ticket:')) {
-    const raw = trimmed.replace('espl:ticket:', '').trim();
-    return { isToken: false, referenceValue: raw };
+  const ticketPrefix = ['arenaos:ticket:', 'espl:ticket:'].find((prefix) => normalized.startsWith(prefix));
+  if (ticketPrefix) {
+    return { isToken: false, referenceValue: trimmed.slice(ticketPrefix.length).trim() };
   }
 
   // If 64 hex characters, it is a CSPRNG token
@@ -192,7 +193,7 @@ export async function lookupTicketForStaff(input: string): Promise<TicketLookupR
     return {
       success: false,
       state: 'UNAUTHENTICATED',
-      message: 'Staff login required. Please sign in with an authorized ESPL staff account.'
+      message: 'Staff login required. Please sign in with an authorized ArenaOS staff account.'
     };
   }
 
@@ -200,7 +201,7 @@ export async function lookupTicketForStaff(input: string): Promise<TicketLookupR
     return {
       success: false,
       state: 'UNAUTHORIZED',
-      message: 'Access denied. Only authorized ESPL staff or lounge managers can inspect tickets.'
+      message: 'Access denied. Only authorized ArenaOS staff or lounge managers can inspect tickets.'
     };
   }
 
@@ -307,13 +308,13 @@ export async function lookupTicketForStaff(input: string): Promise<TicketLookupR
       rawTokenHash: 'mock-token-hash-64chars000000000000000000000000000000000000000000000000',
       ticket: {
         ticketId: 'mock-tck-id',
-        ticketReference: referenceValue || 'ESPL-TCK-9999-PS5',
+        ticketReference: referenceValue || 'ARENAOS-TCK-9999-PS5',
         tokenHash: 'mock-token-hash-64chars000000000000000000000000000000000000000000000000',
         ticketStatus: 'issued',
         issuedAt: new Date().toISOString(),
         expiresAt: new Date(Date.now() + 60 * 60000).toISOString(),
         bookingId: 'mock-bkg-id',
-        bookingCode: 'ESPL-BKG-9999-PS5',
+        bookingCode: 'ARENAOS-BKG-9999-PS5',
         categoryName: 'PlayStation 5',
         categorySlug: 'ps5',
         categoryId: '11111111-1111-1111-1111-111111111111',
@@ -591,7 +592,7 @@ export async function redeemTicketByStaff(params: RedemptionSubmissionParams): P
       success: false,
       state: 'UNAUTHORIZED',
       errorCode: 'UNAUTHORIZED',
-      message: 'Only authorized ESPL staff or lounge managers can redeem tickets.'
+      message: 'Only authorized ArenaOS staff or lounge managers can redeem tickets.'
     };
   }
 
@@ -628,8 +629,8 @@ export async function redeemTicketByStaff(params: RedemptionSubmissionParams): P
       success: true,
       state: 'VALID',
       checkinId: 'preview-checkin-id',
-      bookingCode: 'ESPL-BKG-PREVIEW',
-      ticketReference: 'ESPL-TCK-PREVIEW',
+      bookingCode: 'ARENAOS-BKG-PREVIEW',
+      ticketReference: 'ARENAOS-TCK-PREVIEW',
       stationId: params.stationId,
       checkedInAt: new Date().toISOString()
     };
