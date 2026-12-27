@@ -446,7 +446,7 @@ export const BookPage: React.FC = () => {
                 <Search className="w-3.5 h-3.5 text-foreground-subtle absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="ESPL-BKG-XXXX..."
+                  placeholder="ARENAOS-BKG-XXXX..."
                   value={searchCodeInput}
                   onChange={(e) => setSearchCodeInput(e.target.value)}
                   aria-label="Booking Reference Code"
