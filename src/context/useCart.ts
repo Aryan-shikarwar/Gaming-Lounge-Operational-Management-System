@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Customer Cart Hook
+ * ArenaOS Platform — Customer Cart Hook
  */
 
 import { useContext } from 'react';
