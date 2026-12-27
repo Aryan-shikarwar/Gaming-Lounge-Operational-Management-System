@@ -41,12 +41,12 @@ export const AdminSettingsPage: React.FC = () => {
             <div>
               <div className="text-foreground-subtle text-[11px]">Configured Address:</div>
               <div className="font-mono text-foreground leading-relaxed">
-                {ARENAOS_BUSINESS_INFO.fullAddress}
+                {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? ARENAOS_BUSINESS_INFO.fullAddress : 'Not configured — add a verified venue address.'}
               </div>
             </div>
             <div>
               <div className="text-foreground-subtle text-[11px]">Instagram Handle:</div>
-              <div className="font-mono text-brand-cyan">{ARENAOS_BUSINESS_INFO.instagramHandle}</div>
+              <div className="font-mono text-brand-cyan">{ARENAOS_BUSINESS_INFO.instagramHandle || 'Not configured'}</div>
             </div>
           </div>
         </Card>
@@ -65,8 +65,8 @@ export const AdminSettingsPage: React.FC = () => {
 
           <div className="p-4 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 space-y-2 text-xs">
             <div className="flex items-center justify-between font-bold text-brand-cyan">
-              <span>Active Default Window</span>
-              <span className="font-mono">{ARENAOS_BUSINESS_INFO.openingHoursDisplay}</span>
+              <span>Configured Hours</span>
+              <span className="font-mono">{ARENAOS_BUSINESS_INFO.isHoursConfirmed ? ARENAOS_BUSINESS_INFO.openingHoursDisplay : 'Not configured'}</span>
             </div>
             <p className="text-foreground-subtle leading-relaxed text-[11px]">
               Opening hours, last-booking cutoffs, and holiday overrides are managed via <code className="font-mono text-foreground">business_settings</code> in Supabase so any gaming lounge can customize its schedule.
