@@ -29,7 +29,7 @@ export const LocationSection: React.FC = () => {
 
               <div>
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-display">
-                  Sample Venue Template
+                  Demo venue configuration
                 </span>
                 <h3 className="text-xl font-bold text-white mt-1">
                   {ESPL_BUSINESS_INFO.venueName}
@@ -79,11 +79,11 @@ export const LocationSection: React.FC = () => {
             </CardHeader>
             <CardContent className="p-0 pt-4 space-y-3 text-xs sm:text-sm">
               <div className="flex justify-between items-center">
-                <span className="text-foreground-muted">Monday – Sunday:</span>
-                <span className="font-semibold text-white font-mono">11:00 AM – 11:00 PM</span>
+                <span className="text-foreground-muted">Operating hours:</span>
+                <span className="font-semibold text-white font-mono">{ESPL_BUSINESS_INFO.isHoursConfirmed ? ESPL_BUSINESS_INFO.openingHoursDisplay : 'Not configured for this demo'}</span>
               </div>
               <p className="text-[11px] text-foreground-subtle italic border-t border-border/40 pt-2">
-                * Walk-ins always welcome during operating hours. Advance online bookings guaranteed priority.
+                * Add verified venue hours before enabling customer-facing reservations.
               </p>
             </CardContent>
           </Card>
@@ -93,7 +93,7 @@ export const LocationSection: React.FC = () => {
               <CardTitle className="text-base">Front-Desk & Booking</CardTitle>
             </CardHeader>
             <CardContent className="p-0 text-xs sm:text-sm text-foreground-muted space-y-2">
-              <p>For urgent station queries or private group inquiries, visit our front desk at the Flagship Lounge.</p>
+              <p>Add a verified venue contact and location in Admin Settings before enabling front-desk enquiries.</p>
               <div className="pt-2">
                 <span className="text-[11px] font-mono text-brand-cyan bg-cyan-500/10 px-2.5 py-1 rounded border border-cyan-500/20 inline-block">
                   Advance online booking opens at /book
