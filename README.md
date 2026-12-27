@@ -1,5 +1,8 @@
 # ArenaOS — Gaming Lounge Operations
 
+**Live demo:** [arenaos-lounge.vercel.app](https://arenaos-lounge.vercel.app/)  
+**Repository:** [Gaming-Lounge-Operational-Management-System](https://github.com/Aryan-shikarwar/Gaming-Lounge-Operational-Management-System)
+
 ArenaOS is a management system for a gaming lounge that offers console gaming, pool, tournaments, and food service. It brings the customer booking journey and the staff's day-to-day operations into one application.
 
 The customer side handles reservations, digital passes, food orders, tournaments, and rewards. The staff and admin side covers check-in, kitchen order handling, point of sale, inventory, pricing, reporting, and venue settings.
@@ -103,6 +106,8 @@ Architecture, database, security, design-system, and QA notes live in [docs/](./
 
 Before using the application at a real venue, configure the backend, review access policies, test the booking and payment integrations, and verify the deployment environment.
 
-## License
+## Demo and licensing notes
 
-See the repository's license file for the applicable terms.
+The deployed site is a product demonstration. Preview mode is useful for exploring the interface, but it is not evidence that a live venue, payment gateway, or production database has been configured. Before using real customer or payment data, configure Supabase, apply and verify the migrations, deploy the required Edge Functions, review Row Level Security policies, and test each operational workflow.
+
+A license file is not currently included in this repository. Confirm the rights to inherited source, artwork, and other third-party assets before redistribution, and retain all applicable third-party notices.
