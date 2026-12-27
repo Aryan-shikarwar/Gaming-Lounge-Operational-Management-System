@@ -81,7 +81,7 @@ export const DailyClosingReportModal: React.FC<DailyClosingReportModalProps> = (
         {/* Scrollable Printable Container */}
         <div className="overflow-y-auto p-6 space-y-6">
           <div
-            id="espl-closing-report"
+            id="arenaos-closing-report"
             className="p-6 bg-surface-subtle border border-border/80 rounded-2xl space-y-6 font-mono text-xs text-foreground print:bg-white print:text-black print:border-none print:p-0"
           >
             {/* Top Venue Branding */}

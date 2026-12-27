@@ -49,13 +49,13 @@ export interface ClaimReferralResult {
  * Generate a deterministic customer referral code based on user ID and gamer tag.
  */
 export function generateCustomerReferralCode(userId: string, gamerTag?: string | null): string {
-  if (!userId) return 'ESPL-PLAYER';
+  if (!userId) return 'ARENAOS-PLAYER';
   const cleanId = userId.replace(/-/g, '').substring(0, 6).toUpperCase();
   if (gamerTag && gamerTag.trim().length >= 3) {
     const cleanTag = gamerTag.trim().replace(/[^a-zA-Z0-9]/g, '').substring(0, 10).toUpperCase();
-    return `ESPL-${cleanTag}-${cleanId.substring(0, 3)}`;
+    return `ARENAOS-${cleanTag}-${cleanId.substring(0, 3)}`;
   }
-  return `ESPL-REF-${cleanId}`;
+  return `ARENAOS-REF-${cleanId}`;
 }
 
 /**
@@ -66,7 +66,7 @@ export async function getCustomerReferralSummary(
   gamerTag?: string | null
 ): Promise<CustomerReferralSummary> {
   const code = generateCustomerReferralCode(userId, gamerTag);
-  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://espl.in';
+  const baseUrl = typeof window !== 'undefined' ? window.location.origin : 'https://arenaos-lounge.vercel.app';
   const link = `${baseUrl}/book?ref=${code}`;
 
   const defaultSummary: CustomerReferralSummary = {
@@ -93,7 +93,7 @@ export async function getCustomerReferralSummary(
       .maybeSingle();
 
     let isConfigured = false;
-    let rewardDesc = 'Referral reward rates pending configuration by ESPL management.';
+    let rewardDesc = 'Referral reward rates pending configuration by ARENAOS management.';
     const val = (settingsData as any)?.value;
     if (val && val.is_active && typeof val.referrer_reward_xp === 'number') {
       isConfigured = true;

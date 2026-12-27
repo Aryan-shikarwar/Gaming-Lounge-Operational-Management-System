@@ -142,7 +142,7 @@ export async function getPublishedTournaments(
       return {
         id: t.id,
         slug: t.slug || null,
-        title: t.title || 'ESPL Tournament',
+        title: t.title || 'ArenaOS Tournament',
         gameTitle: t.game_title || 'Competitive Gaming',
         gameId: t.game_id || null,
         description: t.description || null,
@@ -205,7 +205,7 @@ export async function getTournamentDetails(
     return {
       id: t.id,
       slug: t.slug || null,
-      title: t.title || 'ESPL Tournament',
+      title: t.title || 'ArenaOS Tournament',
       gameTitle: t.game_title || 'Competitive Gaming',
       gameId: t.game_id || null,
       description: t.description || null,
@@ -256,7 +256,7 @@ export async function getCustomerTournaments(userId: string): Promise<Tournament
         return {
           id: t.id,
           slug: t.slug || null,
-          title: t.title || 'ESPL Tournament',
+          title: t.title || 'ArenaOS Tournament',
           gameTitle: t.game_title || 'Competitive Gaming',
           gameId: t.game_id || null,
           description: t.description || null,

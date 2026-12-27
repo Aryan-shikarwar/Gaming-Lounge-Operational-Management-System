@@ -73,7 +73,7 @@ export const PosReceiptModal: React.FC<PosReceiptModalProps> = ({
 
           {/* Printable Receipt Paper Container */}
           <div
-            id="espl-thermal-receipt"
+            id="arenaos-thermal-receipt"
             className="p-5 rounded-2xl bg-white text-zinc-900 border border-zinc-200 font-mono text-xs space-y-3.5 shadow-inner"
           >
             {/* Header */}

@@ -1,6 +1,6 @@
 /**
  * Payment Gateway Boundary Service
- * Production architectural boundary for ESPL payment processing and gateway handoff.
+ * Production architectural boundary for ArenaOS payment processing and gateway handoff.
  * 
  * CRITICAL SECURITY INVARIANTS:
  * 1. The frontend must NEVER be able to mark payment as 'paid'. All monetary
@@ -160,7 +160,7 @@ export class PaymentBoundaryService {
       return {
         success: true,
         order: {
-          gatewayOrderId: `espl_boundary_${request.bookingCode.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+          gatewayOrderId: `arenaos_boundary_${request.bookingCode.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
           amount: request.amount,
           currency: 'INR',
           bookingCode: request.bookingCode,
