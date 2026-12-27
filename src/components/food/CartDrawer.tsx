@@ -1,5 +1,5 @@
 /**
- * ESPL Platform — Customer Cart Drawer Component
+ * ArenaOS Platform — Customer Cart Drawer Component
  * 
  * Mobile-first slide-out cart drawer with quantity steppers, fulfillment
  * location choices, item notes, stale-price warnings, and counter payment notice.
