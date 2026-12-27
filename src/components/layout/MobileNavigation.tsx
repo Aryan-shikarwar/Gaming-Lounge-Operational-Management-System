@@ -104,9 +104,15 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({ isOpen, onCl
                 <span>Preview Mode — Demo Data</span>
               </div>
             )}
-            <p className="font-medium text-foreground-muted">{ARENAOS_BUSINESS_INFO.name} • {ARENAOS_BUSINESS_INFO.venueName}</p>
-            <p className="line-clamp-2">{ARENAOS_BUSINESS_INFO.addressLines[0]}</p>
-            <p>{ARENAOS_BUSINESS_INFO.city}, {ARENAOS_BUSINESS_INFO.state}</p>
+            <p className="font-medium text-foreground-muted">{ARENAOS_BUSINESS_INFO.name}</p>
+            {ARENAOS_BUSINESS_INFO.isAddressConfirmed ? (
+              <>
+                <p className="line-clamp-2">{ARENAOS_BUSINESS_INFO.venueName}</p>
+                <p className="line-clamp-2">{ARENAOS_BUSINESS_INFO.fullAddress}</p>
+              </>
+            ) : (
+              <p>Venue location has not been configured for this preview.</p>
+            )}
           </div>
         </div>
       </div>
