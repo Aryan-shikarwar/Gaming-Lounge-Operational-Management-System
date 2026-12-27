@@ -14,12 +14,12 @@ export const SiteFooter: React.FC = () => {
           <div className="lg:col-span-2 flex flex-col space-y-4">
             <BrandLogo />
             <p className="text-sm text-foreground-muted leading-relaxed max-w-sm">
-              The premier esports, console gaming sanctuary, tournament-grade pool lounge, and artisan snack bar. Designed for competitive squads and casual hangouts.
+              One workspace for station bookings, point-of-sale, kitchen updates, tournaments, and member rewards. Venue details and sample pricing can be configured for each lounge.
             </p>
             <div className="pt-2 text-xs text-foreground-subtle space-y-1">
               <p className="text-slate-300 font-medium flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                Live Walk-in & Advance Online Reservations
+                Booking and in-venue service workflows
               </p>
             </div>
           </div>
@@ -82,27 +82,33 @@ export const SiteFooter: React.FC = () => {
           {/* Location & Directions Column */}
           <div className="flex flex-col space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white font-display">
-              Configurable Venue
+              Venue Details
             </h4>
-            <div className="text-xs text-foreground-muted leading-relaxed space-y-1">
-              <p className="font-semibold text-white">{ESPL_BUSINESS_INFO.venueName}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[0]}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[1]}</p>
-              <p>{ESPL_BUSINESS_INFO.addressLines[2]}</p>
-            </div>
-            <div className="pt-2">
-              <a
-                href={ESPL_BUSINESS_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary hover:text-blue-400 transition-colors"
-              >
-                <span>Get Driving Directions</span>
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            </div>
+            {ESPL_BUSINESS_INFO.isAddressConfirmed ? (
+              <>
+                <div className="text-xs text-foreground-muted leading-relaxed space-y-1">
+                  <p className="font-semibold text-white">{ESPL_BUSINESS_INFO.venueName}</p>
+                  {ESPL_BUSINESS_INFO.addressLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </div>
+                <div className="pt-2">
+                  <a
+                    href={ESPL_BUSINESS_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary hover:text-blue-400 transition-colors"
+                  >
+                    <span>Get Directions</span>
+                  </a>
+                </div>
+              </>
+            ) : (
+              <p className="text-xs text-foreground-muted leading-relaxed">
+                Venue address is not configured in this demo. Add a verified location in Admin Settings before publishing.
+              </p>
+            )}
+            <p className="pt-1 text-[10px] text-foreground-subtle">Displayed prices are editable sample values.</p>
           </div>
         </div>
 
