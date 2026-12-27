@@ -436,7 +436,7 @@ export async function createAdminOverrideBooking(payload: ManualOverridePayload)
     }
 
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const prefix = payload.overrideType === 'MAINTENANCE' ? 'ESPL-MAINT' : payload.overrideType === 'TECHNICAL_BLOCK' ? 'ESPL-TECH' : 'ESPL-MANUAL';
+    const prefix = payload.overrideType === 'MAINTENANCE' ? 'ARENAOS-MAINT' : payload.overrideType === 'TECHNICAL_BLOCK' ? 'ARENAOS-TECH' : 'ARENAOS-MANUAL';
     const bookingCode = `${prefix}-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${randomSuffix}`;
 
     const { data, error } = await db
@@ -1323,7 +1323,7 @@ export async function checkoutStationSession(
       stationId: payload.stationId,
       stationCode: 'BAY-SIM',
       stationName: 'Simulated Bay',
-      bookingCode: 'ESPL-BKG-SIM',
+      bookingCode: 'ARENAOS-BKG-SIM',
       checkedOutAt: new Date().toISOString(),
       durationMinutes: 60,
       actualDurationMinutes: 58,
@@ -1722,7 +1722,7 @@ export async function cancelBooking(
   if (!isSupabaseConfigured()) {
     return {
       success: true,
-      bookingCode: 'ESPL-PREVIEW',
+      bookingCode: 'ARENAOS-PREVIEW',
       message: 'Booking cancelled in preview mode.'
     };
   }
@@ -1828,7 +1828,7 @@ export async function createManualBooking(payload: ManualBookingPayload): Promis
   const paymentStatus = payload.paymentStatus || 'unpaid';
 
   if (!isSupabaseConfigured()) {
-    const bookingCode = `ESPL-MANUAL-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const bookingCode = `ARENAOS-MANUAL-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.floor(1000 + Math.random() * 9000)}`;
     const calc = calculateAuthoritativeBookingRate('ps5', payload.durationMinutes, extraControllers, hasSteeringWheel);
     return {
       success: true,
@@ -1903,7 +1903,7 @@ export async function createManualBooking(payload: ManualBookingPayload): Promis
     }
 
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const bookingCode = `ESPL-POS-${startTime.toISOString().slice(2, 10).replace(/-/g, '')}-${randomSuffix}`;
+    const bookingCode = `ARENAOS-POS-${startTime.toISOString().slice(2, 10).replace(/-/g, '')}-${randomSuffix}`;
     const nowIso = new Date().toISOString();
 
     const { data: insertedBooking, error: insErr } = await db
@@ -2060,7 +2060,7 @@ export async function recordCounterPosTransaction(
   if (!isSupabaseConfigured()) {
     const receipt: PosReceipt = {
       receiptNumber: receiptNum,
-      bookingCode: payload.categoryId ? `ESPL-POS-${receiptNum.slice(-4)}` : null,
+      bookingCode: payload.categoryId ? `ARENAOS-POS-${receiptNum.slice(-4)}` : null,
       orderCode: foodTotal > 0 ? `ORD-${receiptNum.slice(-4)}` : null,
       guestName: payload.guestName.trim(),
       guestPhone: payload.guestPhone.trim() || 'COUNTER-WALKIN',
