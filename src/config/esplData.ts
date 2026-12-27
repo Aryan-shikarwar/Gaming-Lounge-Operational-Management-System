@@ -85,6 +85,7 @@ export interface BusinessInfo {
   pincode: string;
   googleMapsQuery: string;
   googleMapsUrl: string;
+  isAddressConfirmed?: boolean;
   openingHoursDisplay: string;
   isHoursConfirmed: boolean;
   phoneDisplay: string;
@@ -123,31 +124,32 @@ export interface OfferConfig {
 
 export const ESPL_BUSINESS_INFO: BusinessInfo = {
   name: 'ArenaOS',
-  venueName: 'Flagship Gaming Lounge',
+  venueName: 'Demo Gaming Lounge',
   tagline: 'Esports • Pool Lounge • Snack Bar',
-  fullAddress: 'Suite 200, Central Gaming Hub, Tech District, Metro City 100001',
+  fullAddress: 'Venue address not configured',
   addressLines: [
-    'Flagship Gaming Lounge, Level 2',
-    'Central Gaming Hub, Tech District',
-    'Metro City 100001'
+    'Venue address not configured',
+    'Add verified location details in Admin Settings',
+    'Preview data — not a real venue'
   ],
-  landmark: 'Central Transit & Esports Plaza',
-  city: 'Metro City',
-  state: 'Tech District',
-  pincode: '100001',
-  googleMapsQuery: 'Central Gaming Hub, Tech District',
-  googleMapsUrl: 'https://maps.google.com/?q=Central+Gaming+Hub+Tech+District',
-  openingHoursDisplay: 'Open Daily: 11:00 AM – 11:00 PM',
-  isHoursConfirmed: true,
-  phoneDisplay: '+1 (555) 010-4820',
-  isPhoneConfirmed: true,
-  emailDisplay: 'hello@arenaos-lounge.example',
-  isEmailConfirmed: true,
-  instagramHandle: '@arenaos.lounge',
+  landmark: 'Not configured',
+  city: 'Not configured',
+  state: 'Not configured',
+  pincode: '',
+  googleMapsQuery: '',
+  googleMapsUrl: 'https://www.google.com/maps',
+  isAddressConfirmed: false,
+  openingHoursDisplay: 'Operating hours not configured',
+  isHoursConfirmed: false,
+  phoneDisplay: 'Phone number not configured',
+  isPhoneConfirmed: false,
+  emailDisplay: 'Email address not configured',
+  isEmailConfirmed: false,
+  instagramHandle: '',
   socials: {
-    instagram: 'https://instagram.com/arenaos.lounge',
-    discord: 'https://discord.gg/arenaos',
-    whatsapp: '#'
+    instagram: '',
+    discord: '',
+    whatsapp: ''
   }
 };
 
