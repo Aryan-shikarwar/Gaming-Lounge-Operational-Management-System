@@ -1,13 +1,7 @@
 /**
  * Payment Gateway Boundary Service
- * Production architectural boundary for ArenaOS payment processing and gateway handoff.
- * 
- * CRITICAL SECURITY INVARIANTS:
- * 1. The frontend must NEVER be able to mark payment as 'paid'. All monetary
- *    mutations and ticket issuance require cryptographic server-side validation.
- * 2. Razorpay production credentials are NOT exposed in client code.
- * 3. In the absence of live production payment credentials, the system safely
- *    maintains the pending booking hold state and NEVER fakes payment success.
+ * Payment order creation and verification are delegated to trusted server-side
+ * Supabase Edge Functions. The browser never creates orders or marks a booking paid.
  */
 
 import { getBookingByCode, type BookingDetails } from './bookingDomainService';
@@ -26,7 +20,7 @@ export interface PaymentOrderResponse {
   gatewayOrderId: string;
   amount: number;
   currency: 'INR';
-  keyId?: string; // Public Razorpay Key ID (VITE_RAZORPAY_KEY_ID) when configured
+  keyId?: string;
   bookingCode: string;
   status: 'order_created' | 'gateway_pending';
   isLiveGatewayReady: boolean;
@@ -67,9 +61,6 @@ export interface PollingOptions {
   onAttempt?: (attempt: number, maxAttempts: number) => void;
 }
 
-/**
- * Constant-time byte comparison for timing-attack resistance.
- */
 export function constantTimeEquals(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let result = 0;
@@ -81,9 +72,6 @@ export function constantTimeEquals(a: string, b: string): boolean {
 
 export { sha256Hex, generateTicketCredentialToken } from '../lib/ticketSecurity';
 
-/**
- * Verifies Razorpay HMAC-SHA256 signature against orderId|paymentId.
- */
 export async function verifyRazorpaySignature(
   orderId: string,
   paymentId: string,
@@ -93,35 +81,26 @@ export async function verifyRazorpaySignature(
   if (!orderId || !paymentId || !signature || !secret) return false;
   const payload = `${orderId}|${paymentId}`;
 
-  if (typeof crypto !== 'undefined' && crypto.subtle) {
-    const keyData = new TextEncoder().encode(secret);
-    const messageData = new TextEncoder().encode(payload);
+  if (typeof crypto === 'undefined' || !crypto.subtle) return false;
 
-    const cryptoKey = await crypto.subtle.importKey(
-      'raw',
-      keyData,
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
-    const signatureBuffer = await crypto.subtle.sign('HMAC', cryptoKey, messageData);
-    const expectedSignature = Array.from(new Uint8Array(signatureBuffer))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
+  const keyData = new TextEncoder().encode(secret);
+  const messageData = new TextEncoder().encode(payload);
+  const cryptoKey = await crypto.subtle.importKey(
+    'raw',
+    keyData,
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signatureBuffer = await crypto.subtle.sign('HMAC', cryptoKey, messageData);
+  const expectedSignature = Array.from(new Uint8Array(signatureBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
 
-    return constantTimeEquals(expectedSignature, signature);
-  }
-  return false;
+  return constantTimeEquals(expectedSignature, signature.toLowerCase());
 }
 
-
-
 export class PaymentBoundaryService {
-  /**
-   * Initializes a payment order for the booking hold.
-   * If Razorpay credentials are not yet configured in client environment,
-   * cleanly reports a safe gateway pending status without failing or faking payment.
-   */
   static async createPaymentOrder(
     request: PaymentOrderRequest
   ): Promise<{ success: boolean; order: PaymentOrderResponse }> {
@@ -147,37 +126,28 @@ export class PaymentBoundaryService {
 
         if (response.ok) {
           const data = await response.json();
-          if (data?.success && data?.order?.gatewayOrderId) {
-            return data;
-          }
+          if (data?.success && data?.order?.gatewayOrderId) return data;
         }
       } catch {
-        // A failed server handoff must remain pending; never fabricate a live order.
+        // Keep the booking pending if trusted order creation is unavailable.
       }
     }
 
-    // A browser-visible Razorpay key is not sufficient to create a valid order.
-    // Only the server-side Edge Function may create an order using secret credentials.
     return {
-      success: true,
+      success: false,
       order: {
-        gatewayOrderId: `arenaos_boundary_${request.bookingCode.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+        gatewayOrderId: '',
         amount: request.amount,
         currency: 'INR',
         bookingCode: request.bookingCode,
         status: 'gateway_pending',
         isLiveGatewayReady: false,
         message:
-          'Server-side payment order creation is not configured or is temporarily unavailable. No payment was attempted; your booking hold remains pending.'
+          'Server-side payment order creation is unavailable. No payment was attempted; your booking hold remains pending.'
       }
     };
   }
 
-  /**
-   * Checks the authoritative backend state of a booking to verify whether
-   * a server webhook or admin action has confirmed payment.
-   * NEVER marks payment as paid on the client!
-   */
   static async checkPaymentStatus(
     bookingCode: string,
     guestPhone?: string
@@ -198,25 +168,21 @@ export class PaymentBoundaryService {
       };
     }
 
-    const isPaid = res.booking.paymentStatus === 'paid';
     return {
-      isPaid,
+      isPaid: res.booking.paymentStatus === 'paid',
       status: res.booking.status,
       paymentStatus: res.booking.paymentStatus,
       booking: res.booking
     };
   }
 
-  /**
-   * Submits client payment signature to server Edge Function for cryptographic HMAC validation.
-   * In the absence of deployed live server function or secrets, cleanly returns rejection.
-   * CRITICAL: Client NEVER marks payment as paid!
-   */
   static async verifyPayment(
     verification: PaymentVerificationRequest
   ): Promise<PaymentVerificationResponse> {
-    const supabaseUrl = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || null;
-    const anonKey = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) || null;
+    const supabaseUrl =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || null;
+    const anonKey =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) || null;
 
     if (supabaseUrl && anonKey) {
       try {
@@ -224,33 +190,26 @@ export class PaymentBoundaryService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'apikey': anonKey,
-            'Authorization': `Bearer ${anonKey}`
+            apikey: anonKey,
+            Authorization: `Bearer ${anonKey}`
           },
           body: JSON.stringify(verification)
         });
 
-        if (response.ok) {
-          const data = await response.json();
-          return data;
-        }
+        if (response.ok) return await response.json();
       } catch {
-        // Fall back to server webhook boundary message
+        // The server verification boundary is unavailable; fail closed below.
       }
     }
 
     return {
       success: false,
       paymentStatus: 'failed',
-      message: 'Client cannot self-certify payment. Server-side payment webhook or signature verification is required.'
+      message:
+        'Client cannot self-certify payment. Server-side payment verification is required.'
     };
   }
 
-  /**
-   * Polls the backend for authoritative payment confirmation with bounded retry limits.
-   * Stops immediately upon reaching any terminal state (confirmed, expired, cancelled, failed).
-   * Does NOT make the client the authority.
-   */
   static async pollBookingPaymentStatus(
     bookingCode: string,
     guestPhone?: string,
@@ -262,30 +221,25 @@ export class PaymentBoundaryService {
     attemptsUsed: number;
     message: string;
   }> {
-    const maxAttempts = options?.maxAttempts ?? 15; // 15 attempts (~37.5 seconds total)
-    const intervalMs = options?.intervalMs ?? 2500;  // 2.5 second polling interval
+    const maxAttempts = Math.max(1, Math.min(options?.maxAttempts ?? 15, 30));
+    const intervalMs = Math.max(250, Math.min(options?.intervalMs ?? 2500, 10000));
 
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       options?.onAttempt?.(attempt, maxAttempts);
-
       const statusRes = await this.checkPaymentStatus(bookingCode, guestPhone);
 
       if (statusRes.booking) {
         const currentStatus = statusRes.booking.status;
-
-        // Terminal Confirmed
         if (currentStatus === 'confirmed' && statusRes.booking.paymentStatus === 'paid') {
           return {
             isConfirmed: true,
             terminalStateReached: true,
             booking: statusRes.booking,
             attemptsUsed: attempt,
-            message: 'Payment verified authoritatively by server.'
+            message: 'Payment verified by the server.'
           };
         }
-
-        // Terminal Failed / Cancelled / Expired
-        if (currentStatus === 'cancelled' || currentStatus === 'expired') {
+        if (['cancelled', 'expired', 'no_show'].includes(currentStatus)) {
           return {
             isConfirmed: false,
             terminalStateReached: true,
@@ -296,7 +250,6 @@ export class PaymentBoundaryService {
         }
       }
 
-      // If not final attempt, wait interval before next check
       if (attempt < maxAttempts) {
         await new Promise((resolve) => setTimeout(resolve, intervalMs));
       }
@@ -306,13 +259,11 @@ export class PaymentBoundaryService {
       isConfirmed: false,
       terminalStateReached: false,
       attemptsUsed: maxAttempts,
-      message: 'Payment verification timed out. If your bank account was debited, your pass will confirm automatically via webhook.'
+      message:
+        'Payment verification timed out. Check the authoritative booking status before retrying.'
     };
   }
 
-  /**
-   * Refund requests must be handled via authorized staff channels
-   */
   static async refundPayment(
     _request: RefundRequest
   ): Promise<RefundResponse> {
