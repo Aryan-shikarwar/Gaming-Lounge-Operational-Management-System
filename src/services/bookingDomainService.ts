@@ -444,8 +444,8 @@ export async function createPendingBooking(
   if (payload.isDemo || !isSupabaseConfigured()) {
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
     const dateStr = start.toISOString().slice(2, 10).replace(/-/g, '');
-    const bookingCode = `DEMO-BKG-${dateStr}-${randomSuffix}`;
-    const ticketReference = `DEMO-TCK-${randomSuffix}-${payload.categorySlug.toUpperCase()}`;
+    const bookingCode = `DEMO-ARENAOS-BKG-${dateStr}-${randomSuffix}`;
+    const ticketReference = `DEMO-ARENAOS-TCK-${randomSuffix}-${payload.categorySlug.toUpperCase()}`;
 
     let token = '';
     if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
