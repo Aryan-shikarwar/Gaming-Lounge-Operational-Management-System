@@ -23,7 +23,7 @@ import { BookingHoldTimer } from './BookingHoldTimer';
 import { XpPreviewBadge } from './XpPreviewBadge';
 import { QrCodeView } from '../../components/ui/QrCodeView';
 import { PaymentBoundaryModal } from './PaymentBoundaryModal';
-import { cancelPendingBooking, bypassPaymentAndConfirmBooking, type BookingDetails } from '../../services/bookingDomainService';
+import { cancelPendingBooking, type BookingDetails } from '../../services/bookingDomainService';
 import { PaymentBoundaryService, type PaymentOrderResponse } from '../../services/paymentBoundaryService';
 import { formatINR } from '../../lib/utils';
 import { useToast } from '../../components/ui/useToast';
@@ -130,28 +130,6 @@ export const BookingConfirmedPass: React.FC<BookingConfirmedPassProps> = ({
         type: 'error',
         title: 'Payment Gateway Error',
         message: 'Unable to initialize checkout handoff. Please try again.'
-      });
-    }
-  };
-
-  const handleBypassPaymentAndConfirm = async () => {
-    setIsInitializingPayment(true);
-    const res = await bypassPaymentAndConfirmBooking(currentBooking.bookingCode, currentBooking.guestPhone);
-    setIsInitializingPayment(false);
-
-    if (res.success && res.booking) {
-      showToast({
-        type: 'success',
-        title: 'Preview Pass Activated',
-        message: 'Preview payment simulated. No real payment was taken.'
-      });
-      setUpdatedBooking(res.booking);
-      onRefresh?.();
-    } else {
-      showToast({
-        type: 'error',
-        title: 'Confirmation Failed',
-        message: res.message || 'Could not confirm booking.'
       });
     }
   };
