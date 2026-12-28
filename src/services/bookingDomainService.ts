@@ -15,13 +15,20 @@ import { sha256Hex } from '../lib/ticketSecurity';
 // Safe internal database client wrapper for dynamic queries & RPC execution
 const db = supabase as any;
 
-const DEMO_BOOKINGS_STORAGE_KEY = 'espl_demo_bookings';
+const DEMO_BOOKINGS_STORAGE_KEY = 'arenaos_demo_bookings';
+const LEGACY_DEMO_BOOKINGS_STORAGE_KEY = 'espl_demo_bookings';
 
 export function getStoredDemoBookings(): BookingDetails[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = sessionStorage.getItem(DEMO_BOOKINGS_STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
+    const current = sessionStorage.getItem(DEMO_BOOKINGS_STORAGE_KEY);
+    if (current) return JSON.parse(current);
+
+    // Migrate existing preview bookings once without invalidating old customer passes.
+    const legacy = sessionStorage.getItem(LEGACY_DEMO_BOOKINGS_STORAGE_KEY);
+    if (!legacy) return [];
+    sessionStorage.setItem(DEMO_BOOKINGS_STORAGE_KEY, legacy);
+    return JSON.parse(legacy);
   } catch {
     return [];
   }
