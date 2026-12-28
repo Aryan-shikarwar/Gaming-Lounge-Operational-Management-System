@@ -48,7 +48,7 @@ export function assertSafeQrPayload(val: string): { isSafe: boolean; reason?: st
   }
 
   // Reject predictable sequential booking codes or short references (e.g. ARENAOS-BKG-1234 or short codes)
-  if (/^(?:ESPL|ARENAOS)-(?:BKG|TCK)-\d{3,6}$/i.test(trimmed)) {
+  if (/^(?:(?:ESPL|ARENAOS)-(?:BKG|TCK)-\d{3,6}|DEMO-(?:ESPL|ARENAOS)-(?:BKG|TCK)-\d{3,6})$/i.test(trimmed)) {
     return { isSafe: false, reason: 'Security Guard: Predictable booking/ticket code cannot be used as QR credential. High-entropy verification token required.' };
   }
 
