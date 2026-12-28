@@ -74,7 +74,7 @@ function assertSafeQrPayload(val) {
   if (/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i.test(trimmed)) {
     return { isSafe: false, reason: 'Security Guard: Database UUIDs cannot be used directly as ticket credentials.' };
   }
-  if (/^ESPL-(BKG|TCK)-\d{3,6}$/i.test(trimmed)) {
+  if (/^(?:(?:ESPL|ARENAOS)-(?:BKG|TCK)-\d{3,6}|DEMO-(?:ESPL|ARENAOS)-(?:BKG|TCK)-\d{3,6})$/i.test(trimmed)) {
     return { isSafe: false, reason: 'Security Guard: Predictable booking/ticket code cannot be used as QR credential. High-entropy verification token required.' };
   }
   if (trimmed.length < 16) {
